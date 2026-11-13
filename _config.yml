@@ -1,0 +1,15 @@
+title: CYCLOPS
+description: >-
+  Calabi–Yau Curve-counting: Links Of Physics and Sheaves.
+  Notes on progress in the CYCLOPS collaboration.
+baseurl: "/cyclops-public"
+url: "https://cyclops-collab.github.io"
+theme: minima
+permalink: /blog/:year/:month/:day/:title/
+exclude:
+  - notes
+  - data
+  - code
+  - RESULTS.md
+  - README.md
+  - LICENSE
