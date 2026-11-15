@@ -1,4 +1,4 @@
-# CYCLOPS — Calabi–Yau Curve-counting: Links Of Physics and Sheaves
+# CYCLOPS — Calabi–Yau Counts: Links Of Physics and Sheaves
 
 Public repository of the CYCLOPS collaboration, a small group of physicists and mathematicians working on
 enumerative invariants of **compact** Calabi–Yau threefolds:
