@@ -7,9 +7,9 @@ enumerative invariants of **compact** Calabi–Yau threefolds:
 - rank-zero (D4-D2-D0) invariants;
 - the relations between them.
 
-Many of the results collected here were obtained with the help of AI tools. They are released early, and each carries
-an explicit **validation status**. Validation then proceeds in public, and every step is credited to whoever carried
-it out.
+Many of the results collected here were obtained with the help of AI tools. Each document states its **stage**, and makes clear which
+statements are proven and which are conjectural. Results are posted here once they have been vetted internally, and
+every later step of checking, correction or explanation is credited to whoever carried it out.
 
 **Blog:** <https://cyclops-collab.github.io/cyclops-public/>
 
@@ -17,21 +17,21 @@ it out.
 
 | Folder | Contents |
 |---|---|
-| [`notes/`](notes/) | Research drafts on selected projects (LaTeX source and PDF) |
+| [`notes/`](notes/) | Preliminary drafts on selected projects (LaTeX source and PDF) |
 | [`data/`](data/) | Tables of invariants in machine-readable form |
 | [`code/`](code/) | Code used to produce the results |
-| [`RESULTS.md`](RESULTS.md) | Register of results, with their validation status |
+| [`RESULTS.md`](RESULTS.md) | Register of results, with the stage of each document |
 | [`_posts/`](_posts/) | Blog posts (rendered by GitHub Pages) |
 
-## Validation labels
+## Stages of a document
 
-| Label | Meaning |
+| Stage | Meaning |
 |---|---|
-| `announced` | computed and stated precisely; basic sanity checks only |
-| `cross-checked` | reproduced independently, by another member or by a different method or code |
-| `understood` | accompanied by a conceptual explanation |
-| `proven` | a mathematical proof is available (for statements of a mathematical nature) |
-| `corrected` / `retracted` | found to be wrong, with an explanation of what went wrong |
+| preliminary draft | vetted internally by the collaboration and presented carefully, but not yet in final form |
+| final draft | suitable for posting on arXiv, Hexagonmath or another channel |
+| published | posted on arXiv or another channel, and possibly published in a journal |
+
+Errors found in a document posted here are corrected in a new version, explained in its version history.
 
 ## Licence
 
