@@ -1,0 +1,42 @@
+{
+ "2": {
+  "P_terms": 28,
+  "Zbar_terms": 28,
+  "full_recursion_s": 0.0,
+  "reduced_recursion_s": 0.0,
+  "P_reconstructed_equal": true,
+  "lcs_series_equal": true,
+  "gv_equal": true,
+  "stored_gv_mismatch": 0
+ },
+ "3": {
+  "P_terms": 216,
+  "Zbar_terms": 188,
+  "full_recursion_s": 0.05,
+  "reduced_recursion_s": 0.06,
+  "P_reconstructed_equal": true,
+  "lcs_series_equal": true,
+  "gv_equal": true,
+  "stored_gv_mismatch": 0
+ },
+ "4": {
+  "P_terms": 944,
+  "Zbar_terms": 728,
+  "full_recursion_s": 1.04,
+  "reduced_recursion_s": 0.91,
+  "P_reconstructed_equal": true,
+  "lcs_series_equal": true,
+  "gv_equal": true,
+  "stored_gv_mismatch": 0
+ },
+ "5": {
+  "P_terms": 3044,
+  "Zbar_terms": 2100,
+  "full_recursion_s": 13.28,
+  "reduced_recursion_s": 8.69,
+  "P_reconstructed_equal": true,
+  "lcs_series_equal": true,
+  "gv_equal": true,
+  "stored_gv_mismatch": 0
+ }
+}

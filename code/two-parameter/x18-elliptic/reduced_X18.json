@@ -1,0 +1,117 @@
+{
+ "mode": "reduced",
+ "fast": true,
+ "params": {
+  "M": 56,
+  "NA13": 24,
+  "NB13": 40,
+  "NBG": 22,
+  "NBR": 22,
+  "N": 24,
+  "pairs": [
+   [
+    "1/3",
+    "1/5"
+   ],
+   [
+    "1/4",
+    "2/7"
+   ]
+  ]
+ },
+ "time": {
+  "points": 99.10593628883362,
+  "involution charts": 11.524553060531616,
+  "total": 242.4791259765625
+ },
+ "genus": {
+  "2": {
+   "unknowns": 39,
+   "rank": 39,
+   "consistent": true,
+   "rank gap+reg+const": 39,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 0.0,
+    "gap0": 0.2,
+    "gap1": 0.2,
+    "reg2": 0.2,
+    "reg3": 0.0,
+    "inv0": 0.3,
+    "inv1": 0.4,
+    "solve": 0.0,
+    "gv": 0.0,
+    "total": 1.3
+   }
+  },
+  "3": {
+   "unknowns": 135,
+   "rank": 135,
+   "consistent": true,
+   "rank gap+reg+const": 135,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 0.1,
+    "gap0": 0.8,
+    "gap1": 0.8,
+    "reg2": 1.3,
+    "reg3": 0.1,
+    "inv0": 1.5,
+    "inv1": 1.9,
+    "solve": 0.1,
+    "gv": 0.0,
+    "total": 6.6
+   }
+  },
+  "4": {
+   "unknowns": 290,
+   "rank": 290,
+   "consistent": true,
+   "rank gap+reg+const": 289,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 0.9,
+    "gap0": 3.3,
+    "gap1": 3.2,
+    "reg2": 5.8,
+    "reg3": 0.5,
+    "inv0": 6.4,
+    "inv1": 7.7,
+    "solve": 0.4,
+    "gv": 0.1,
+    "total": 28.2
+   }
+  },
+  "5": {
+   "unknowns": 503,
+   "rank": 503,
+   "consistent": true,
+   "rank gap+reg+const": 502,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 7.2,
+    "gap0": 10.1,
+    "gap1": 9.8,
+    "reg2": 18.8,
+    "reg3": 1.7,
+    "inv0": 20.4,
+    "inv1": 24.4,
+    "solve": 1.1,
+    "gv": 0.5,
+    "total": 94.1
+   }
+  }
+ }
+}

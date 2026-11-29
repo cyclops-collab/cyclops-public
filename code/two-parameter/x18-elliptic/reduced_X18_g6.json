@@ -1,0 +1,139 @@
+{
+ "mode": "reduced",
+ "fast": true,
+ "params": {
+  "M": 56,
+  "NA13": 24,
+  "NB13": 46,
+  "NBG": 24,
+  "NBR": 22,
+  "N": 24,
+  "pairs": [
+   [
+    "1/3",
+    "1/5"
+   ],
+   [
+    "1/4",
+    "2/7"
+   ]
+  ]
+ },
+ "time": {
+  "points": 135.4488639831543,
+  "involution charts": 11.524317264556885,
+  "total": 569.1955471038818
+ },
+ "genus": {
+  "2": {
+   "unknowns": 39,
+   "rank": 39,
+   "consistent": true,
+   "rank gap+reg+const": 39,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 0.0,
+    "gap0": 0.2,
+    "gap1": 0.2,
+    "reg2": 0.3,
+    "reg3": 0.0,
+    "inv0": 0.3,
+    "inv1": 0.4,
+    "solve": 0.0,
+    "gv": 0.0,
+    "total": 1.5
+   }
+  },
+  "3": {
+   "unknowns": 135,
+   "rank": 135,
+   "consistent": true,
+   "rank gap+reg+const": 135,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 0.1,
+    "gap0": 1.0,
+    "gap1": 1.0,
+    "reg2": 1.8,
+    "reg3": 0.1,
+    "inv0": 1.5,
+    "inv1": 1.9,
+    "solve": 0.1,
+    "gv": 0.0,
+    "total": 7.4
+   }
+  },
+  "4": {
+   "unknowns": 290,
+   "rank": 290,
+   "consistent": true,
+   "rank gap+reg+const": 289,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 0.9,
+    "gap0": 3.8,
+    "gap1": 3.7,
+    "reg2": 7.7,
+    "reg3": 0.5,
+    "inv0": 5.9,
+    "inv1": 7.4,
+    "solve": 0.4,
+    "gv": 0.1,
+    "total": 30.4
+   }
+  },
+  "5": {
+   "unknowns": 503,
+   "rank": 503,
+   "consistent": true,
+   "rank gap+reg+const": 502,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 6.4,
+    "gap0": 11.1,
+    "gap1": 11.1,
+    "reg2": 24.4,
+    "reg3": 1.6,
+    "inv0": 19.6,
+    "inv1": 24.0,
+    "solve": 1.2,
+    "gv": 0.5,
+    "total": 99.9
+   }
+  },
+  "6": {
+   "unknowns": 774,
+   "rank": 774,
+   "consistent": true,
+   "rank gap+reg+const": 773,
+   "f_equal_stored": true,
+   "gv_mismatch_stored": [],
+   "nonintegral": [],
+   "vanishing_violated": [],
+   "time": {
+    "recursion": 37.0,
+    "gap0": 30.1,
+    "gap1": 27.1,
+    "reg2": 62.9,
+    "reg3": 4.8,
+    "inv0": 51.0,
+    "inv1": 61.1,
+    "solve": 2.8,
+    "gv": 1.5,
+    "total": 278.3
+   }
+  }
+ }
+}
