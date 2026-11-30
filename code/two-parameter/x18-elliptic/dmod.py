@@ -164,3 +164,35 @@ class DModule:
                 e = [sp.Integer(1) if k == n else sp.Integer(0) for k in range(6)]
                 P[m, n] = sp.factor(self.pair(BASIS[m], e))
         return P
+
+
+# ---------------------------------------------------------------- cache of A, P, Q (dmod_cache.pkl)
+_CACHE = None
+
+
+def build_cache():
+    """A (Gauss-Manin), P (pairing), Q = P^{-1} and the reduction rules, with Y = hat C_122 = Delta_3^2/Delta_1
+    (normalization kappa_122 = 1).  About one minute with sympy."""
+    dm = DModule(maxdeg=4)
+    dm.set_Y(D3 ** 2 / D1)
+    P = dm.P_matrix()
+    Q = sp.ImmutableMatrix(P.inv().applyfunc(lambda e: sp.factor(sp.cancel(e))))
+    return {"A": dm.A, "P": P, "Q": Q, "rule": dm.rule}
+
+
+def load_cache():
+    """The cache dict; built by build_cache() and written to dmod_cache.pkl next to this file on first use.
+    The pickle is not distributed: only a file written locally by this function is loaded."""
+    global _CACHE
+    if _CACHE is None:
+        import os, pickle
+        fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dmod_cache.pkl")
+        if os.path.exists(fn):
+            with open(fn, "rb") as fh:
+                _CACHE = pickle.load(fh)
+        else:
+            print("dmod: building dmod_cache.pkl (about one minute, done once)", flush=True)
+            _CACHE = build_cache()
+            with open(fn, "wb") as fh:
+                pickle.dump(_CACHE, fh)
+    return _CACHE

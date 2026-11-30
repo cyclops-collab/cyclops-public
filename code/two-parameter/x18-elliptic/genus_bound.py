@@ -8,7 +8,7 @@ plane curve B of degree b, d2 = a b, and lies in the elliptic surface S = pi^-1(
 Conjecture: n^g_beta = 0 for g > g_max(beta), and n^{g_max}_beta = (-1)^dim e(M) when M = (linear system on S) x
 (space of base curves) is the full moduli space.
 """
-import json, subprocess, os, sys
+import json, subprocess, os, sys, tempfile
 TAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data", "two-parameter", "GVTables_X18.m")
 
 
@@ -19,7 +19,7 @@ def gmax(d1, d2):
 
 
 def load():
-    js = "/tmp/x18_gv_%d.json" % os.getpid()
+    js = os.path.join(tempfile.gettempdir(), "x18_gv_%d.json" % os.getpid())
     code = 'Get["%s"]; Export["%s", Map[ToString, GVTab, {3}], "JSON"];' % (TAB, js)
     subprocess.run(["wolframscript", "-code", code], check=True, capture_output=True)
     T = json.load(open(js)); os.remove(js)

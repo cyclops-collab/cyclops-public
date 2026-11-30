@@ -3,7 +3,7 @@
 Exact-arithmetic direct integration of the BCOV holomorphic anomaly equations for the two-parameter elliptic
 fibration X_18(1,1,1,6,9) -> P^2, in the special polynomial ring of Alim-Laenge / Alim-Scheidegger-Yau-Zhou,
 with the holomorphic ambiguity fixed from boundary conditions. Warm-up for two-parameter models, and a sibling
-of `code/one-parameter/reduced-recursion` (one parameter). Report: `elliptic-fibration-x18.tex` / `elliptic-fibration-x18.pdf`.
+of `code/one-parameter/reduced-recursion` (one parameter). Report: the preliminary draft `notes/two-parameter/x18-elliptic/elliptic-fibration-x18.pdf`.
 
 References: CFKM = Candelas, Font, Katz, Morrison, hep-th/9403187; ASYZ = Alim, Scheidegger, Yau, Zhou,
 arXiv:1205.1784; HKK = Huang, Katz, Klemm, arXiv:1501.04891.
@@ -44,7 +44,7 @@ functions are exactly these tensors, except s^k_ij which picks up delta^k_i delt
 ## Method (see the report for details)
 1. `lcs.py`: Frobenius periods at the LCS point, mirror map, genus-0 GV.
 2. `dmod.py`: D-module of the PF system (sympy): Gauss-Manin matrices, Yukawa couplings, the symplectic form Q(z)
-   (cached in `dmod_cache.pkl`).
+   (cached in `dmod_cache.pkl`, built by `dmod.load_cache()` on first use, about one minute; not distributed).
 3. `ring.py`, `holo.py`, `asyz_data.py`: generators S^ij, S^i, S, K_i in ASYZ's gauge; their holomorphic limits;
    the h-functions are recomputed and agree with ASYZ (4.2)-(4.5) except h^{22}_1 = -60 z1 (1 + 27 z2) (sign typo).
 4. `bcov.py`: genus 1 (F^(1) = -25 log w0 - 1/2 log det(dt/dx) - 17/4 x1 - 3/2 x2 - 1/12 log(Delta_1 Delta_2)),
@@ -191,5 +191,5 @@ python3 reduced_run.py       # genus 2..5 in 242 s, reduced recursion + fast eva
 python3 genus6.py            # genus 6 from the stored f^(2..5) (about 12 min; 1.5 min with all blocks cached)
 python3 reduced_run.py gmax=6 out=reduced_X18_g6.json   # genus 2..6 from scratch in 569 s
 python3 export.py            # tables_X18.tex, table_g4/g5/g6_X18.tex, GVTables_X18.m
-pdflatex elliptic-fibration-x18.tex      # (twice)
+python3 genus_bound.py       # genus bound on data/two-parameter/GVTables_X18.m (needs wolframscript)
 ```

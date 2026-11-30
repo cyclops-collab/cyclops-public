@@ -14,6 +14,7 @@ Regularity conditions away from the conifold divisors.
 """
 import os, pickle
 import sympy as sp
+import dmod
 from flint import fmpq, fmpq_poly, fmpq_mat
 from series2 import Ser2
 from ratfun import RF
@@ -25,7 +26,7 @@ _Q = None
 def Q_sym():
     global _Q
     if _Q is None:
-        _Q = pickle.load(open(os.path.join(HERE, "dmod_cache.pkl"), "rb"))["Q"]
+        _Q = dmod.load_cache()["Q"]
     return _Q
 
 

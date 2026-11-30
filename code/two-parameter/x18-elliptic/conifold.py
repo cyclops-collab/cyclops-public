@@ -12,6 +12,7 @@ A Lagrangian frame {X^0, X_c, X^2} of holomorphic periods is chosen with the sym
 """
 import pickle, os
 import sympy as sp
+import dmod
 from flint import fmpq, fmpq_poly, fmpz_mat, fmpq_mat, fmpz
 from series2 import Ser2, poly_inv
 from ratfun import Evaluator
@@ -152,7 +153,7 @@ _QCACHE = None
 def Q_at(z1v, z2v):
     global _QCACHE
     if _QCACHE is None:
-        _QCACHE = pickle.load(open(os.path.join(HERE, "dmod_cache.pkl"), "rb"))["Q"]
+        _QCACHE = dmod.load_cache()["Q"]
     z1, z2 = sp.symbols("z1 z2")
     Qm = _QCACHE.subs({z1: sp.Rational(int(z1v.p), int(z1v.q)), z2: sp.Rational(int(z2v.p), int(z2v.q))})
     return [[fmpq(int(sp.Rational(Qm[i, j]).p), int(sp.Rational(Qm[i, j]).q)) for j in range(6)] for i in range(6)]

@@ -18,6 +18,7 @@ usage: python3 normalization.py [dps=40]
 import sys, os, pickle
 from fractions import Fraction
 import sympy as sp
+import dmod
 from mpmath import mp, mpf, mpc, pi, zeta, log, matrix, lu_solve, nstr, fabs, polyroots, identify
 from flint import fmpq
 import model
@@ -111,7 +112,7 @@ def initial_W(z1, z2, L1, L2, N, sgn):
 # ---------------------------------------------------------------- transport along a ray
 def ray_system(P1, P2):
     """M(s) = (A1 + A2)(s P)/s as (numerator matrix of polynomial coefficient lists, denominator coefficients)."""
-    A = pickle.load(open(os.path.join(HERE, "dmod_cache.pkl"), "rb"))["A"]
+    A = dmod.load_cache()["A"]
     z1, z2, s = sp.symbols("z1 z2 s")
     sub = {z1: sp.Rational(P1) * s, z2: sp.Rational(P2) * s}
     Ms = sp.Matrix(6, 6, lambda m, n: sp.cancel((A[0][m][n] + A[1][m][n]).subs(sub) / s))

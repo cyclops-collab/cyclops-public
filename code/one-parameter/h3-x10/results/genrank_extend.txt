@@ -1,0 +1,44 @@
+PT(19,-83): x=19, alpha=6.5526, b1=4.3307, b2=8.7746
+  (A) holds
+  (D) b1 < 5: True
+  (C) wall c=4, y=0, slope 27/4: (4,): Omega_4,1(197/24) = 0 (AFKPS Thm 4)
+  => formula holds: True
+PT(18,-76): x=18, alpha=6.3333, b1=4.3057, b2=8.3609
+  (A) fails; (A'): integers in [r' b2, (1+r') b1] for r' = none
+  (D) b1 < 5: True
+  (C) wall c=4, y=0, slope 13/2: (4,): Omega_4,2(47/6) = 0 (AFKPS Thm 4); (3, 1): Chern bound excludes (needs m1<=-1<0); (2, 2): Chern bound excludes (needs m1<=-2<0); (2, 1, 1): Chern bound excludes (needs m1<=-2<0); (1, 1, 1, 1): Chern bound excludes (needs m1<=-2<0)
+  => formula holds: True
+PT(20,-91): x=20, alpha=6.8250, b1=4.2597, b2=9.3903
+  (A) holds
+  (D) b1 < 5: True
+  (B) wall c=3, y=4, slope 41/6: (3,): m1<=-13, F' below its BMT line (alpha'=4.875 > 3.833)
+  (C) wall c=4, y=0, slope 7: (4,): Chern bound excludes (needs m1<=-1<0); (2, 2): Chern bound excludes (needs m1<=-3<0)
+  => formula holds: True
+PT(21,-100): x=21, alpha=7.1429, b1=4.1395, b2=10.1463
+  (A) holds
+  (D) b1 < 5: True
+  (B) wall c=3, y=4, slope 43/6: (3,): m1<=-15, F' below its BMT line (alpha'=5.625 > 4.167)
+  (C) wall c=4, y=0, slope 29/4: (4,): Chern bound excludes (needs m1<=-3<0)
+  => formula holds: True
+PT(21,-99): x=21, alpha=7.0714, b1=4.2421, b2=9.9008
+  (A) holds
+  (D) b1 < 5: True
+  (B) wall c=3, y=4, slope 43/6: (3,): m1<=-14, F' below its BMT line (alpha'=5.250 > 4.167)
+  (C) wall c=4, y=0, slope 29/4: (4,): Chern bound excludes (needs m1<=-2<0)
+  => formula holds: True
+PT(21,-98): x=21, alpha=7.0000, b1=4.3542, b2=9.6458
+  (A) holds
+  (D) b1 < 5: True
+  (B) wall c=2, y=9, slope 7: (2,): m1<=-32, F' below its BMT line (alpha'=5.333 > 5.000)
+  (B) wall c=3, y=4, slope 43/6: (3,): m1<=-13, F' below its BMT line (alpha'=4.875 > 4.167)
+  (C) wall c=4, y=0, slope 29/4: (4,): Chern bound excludes (needs m1<=-1<0)
+  (C) wall c=4, y=1, slope 7: (4,): m1<=-4, F' below its BMT line (alpha'=6.000 > 3.000); (2, 2): m1<=-6, F' below its BMT line (alpha'=9.000 > 3.000)
+  => formula holds: True
+PT(21,-97): x=21, alpha=6.9286, b1=4.4780, b2=9.3791
+  (A) holds
+  (D) b1 < 5: True
+  (B) wall c=2, y=9, slope 7: (2,): m1<=-31, F' below its BMT line (alpha'=5.167 > 5.000)
+  (B) wall c=3, y=4, slope 43/6: (3,): m1<=-12, F' below its BMT line (alpha'=4.500 > 4.167)
+  (C) wall c=4, y=0, slope 29/4: (4,): Omega_4,1(197/24) = 0 (AFKPS Thm 4)
+  (C) wall c=4, y=1, slope 7: (4,): m1<=-3, F' below its BMT line (alpha'=4.500 > 3.000); (2, 2): m1<=-5, F' below its BMT line (alpha'=7.500 > 3.000)
+  => formula holds: True

@@ -1,0 +1,198 @@
+%======================================================================
+\section{Walls of the four non-polar classes}\label{app:nonpolar}
+%======================================================================
+This appendix does for the four non-polar classes of Section~\ref{sec:nonpolar} what Appendix~\ref{app:walls} does for
+the polar ones, following the note \texttt{quintic-2H-nonpolar-coefficients}. The script \texttt{nonpolar\_walls.py}
+evaluates every layer below and checks that the totals agree with the expanded PT formulas of that note
+(\texttt{nonpolar.py}) and with $h_2$. Notation and conventions are those of Appendix~\ref{app:walls}.
+
+\paragraph{Structure.} For $v_{d,j}$, $u=10-j$, the two-centre walls ($h>0$) are as in Appendix~\ref{app:walls}, with one
+new wall at $d=0$: $h=\tfrac1{10}$, $(a,z)=(2,2)$, between a D6 and an anti-D6 each carrying a conic, present for
+$j\ge6$. Below them, write $B_r(d,u)=J_{b=0,w=0^+}(r,2,d,u)$ for the invariant on the small positive vertical ray, so that
+$J_{d,j}=A_{d,j}+B_0(d,u)$, with $A_{d,j}$ the sum of the two-centre jumps. The last wall ($h=0$) expresses $B_0$, through
+the rigid-ray identity, in terms of the cores $U_r=B_r(d,u)$ of non-zero rank. For these four classes only $U_{\pm1}$
+and the rank-three term $T(u)=5[z^{5-u}]D(z)^3+\DT(0,1)[z^{6-u}]D(z)^3$ enter.
+
+\paragraph{Subsidiary walls of the rank $\pm1$ cores.} $U_1$ and $U_{-1}$ are followed up the ray $b=0$ to large volume,
+where twisting by $\mp2H$ makes them an ideal sheaf and a stable pair. The walls they cross bind them to a D4-brane of
+unit charge, of invariant $Y(s,p)$, eq.~\eqref{eq:Ydef}:
+\begin{itemize}
+\item $U_1$: walls at $w=\tfrac{5-d-2a}5$, factors $(1,1,\tfrac52-a,5-a-m)$ and $(0,1,d-\tfrac52+a,p)$, $p=u-5+a+m$, so
+\begin{equation}\label{eq:B1np}
+B_1(d,u)=\DT(10-d,2d-u-5)-\sum_{2a<5-d}\sum_m\epsilon(p+5-d-2a)\,\DT(a,m)\,Y(d-\tfrac52+a,p);
+\end{equation}
+\item $U_{-1}$: walls at $w=\tfrac{5+d-2k}5$, factors $(0,1,d+\tfrac52-k,p)$ and $(-1,1,k-\tfrac52,5-k-n)$, $p=u-5+k+n$, so
+\begin{equation}\label{eq:Bm1np}
+B_{-1}(d,u)=\PT(10+d,-u-5-2d)-\sum_{2k<5+d}\sum_n\epsilon(p+d+5-2k)\,Y(d+\tfrac52-k,p)\,\PT(k,n),
+\end{equation}
+\end{itemize}
+with $\epsilon(k)=(-1)^{k-1}k$. Each $Y(s,p)$ is reduced, by twisting by $H$ and charge conjugation, to
+$s\in\{\tfrac12,\tfrac32,\tfrac52\}$, and written below in this normalized form.
+
+\paragraph{Subsidiary walls of the D4-branes.} $Y(s,p)$ is obtained from the auxiliary rank $-1$ class $y=(-1,2,T,Q)$
+on $b=0$, $T=s+\tfrac52$, $Q=T+5+p$, whose large-volume invariant is $\PT(10+T,-10-3T-p)$ (twist by $2H$). Descending
+from large volume, $y$ crosses the walls $w=\tfrac{T+5-2k}5$, $k\ge0$, with factors $(0,1,T+\tfrac52-k,p'+T-k)$ and
+$(-1,1,k-\tfrac52,5+p-p'+k)$ of pairing $K=p'+2T+5-3k$. The wall $k=0$ (vacuum) gives the term $(-1)^{a-1}aY(s,p)$, the
+others products $Y(s-k,p')\PT(k,p'-p-2k)$. At $T=4$ there is one more wall, $w=\tfrac1{15}$, with factors a point ideal and
+$(-2,1,\tfrac32,3)$ of invariant $\PT(1,1)$, which gives $E_4(Q)$. Below the lowest wall, the invariant $V_T(Q)$ at small
+height is a proper-factor invariant of the polar walls. Hence the triangular recursion
+\begin{equation}\label{eq:Yrec}
+\begin{aligned}
+Y(s,p)=\frac{(-1)^{a-1}}a\Big[&\PT(10+T,-10-3T-p)-V_T(Q)-E_T(Q)\\
+&-\sum_{k\ge1,\,2k<T+5}\ \sum_{p'}\epsilon(K)\,Y(s-k,p')\,\PT(k,p'-p-2k)\Big],
+\end{aligned}
+\end{equation}
+$a=2T+5+p$, solved from the upper cutoffs downwards. All values used are in Table~\ref{tab:Y}. Every input is a PT or DT
+invariant of degree at most 15; none of the non-polar coefficients being tested enters. The entries $Y(\tfrac12,p)$,
+$0\le p\le2$, and $Y(\tfrac32,p)$, $0\le p\le3$, coincide with the values obtained for $v_{3,5}$ and $v_{4,5}$ in
+Appendix~\ref{app:walls} (where the recursion reduces to its vacuum term or to the rigid-ray polynomials).
+
+\begin{small}\begin{longtable}{rrl>{\raggedright\arraybackslash}p{4.3cm}lr}
+\caption{The hyperplane invariants $Y(s,p)=J_\infty(0,1,s,p)$ entering the four non-polar classes, from the recursion~\eqref{eq:Yrec}: $T=s+\tfrac52$, $Q=T+5+p$, $a=2T+5+p$, leading input $\PT(10+T,-10-3T-p)$, and the small-height and extra terms $V_T(Q)$, $E_T(Q)$ (zero when not shown). $Y(s,p)=0$ for $p>2,3,5$ at $s=\tfrac12,\tfrac32,\tfrac52$.}\label{tab:Y}\\
+\toprule $s$ & $p$ & leading input & $V_T(Q)$ & $E_T(Q)$ & $Y(s,p)$\\\midrule\endfirsthead
+\toprule $s$ & $p$ & leading input & $V_T(Q)$ & $E_T(Q)$ & $Y(s,p)$\\\midrule\endhead
+$\tfrac{1}{2}$ & $-3$ & $\PT(13,-16)$ & $V_3(5)$ &  & $1374043315791020500$\\
+$\tfrac{1}{2}$ & $-2$ & $\PT(13,-17)$ & $10\PT(2,2)+13\PT(1,1)^2$ &  & $22258695264509625$\\
+$\tfrac{1}{2}$ & $-1$ & $\PT(13,-18)$ &  &  & $217571250023750$\\
+$\tfrac{1}{2}$ & $0$ & $\PT(13,-19)$ &  &  & $953712511250$\\
+$\tfrac{1}{2}$ & $1$ & $\PT(13,-20)$ &  &  & $441969250$\\
+$\tfrac{1}{2}$ & $2$ & $\PT(13,-21)$ &  &  & $-1218500$\\
+$\tfrac{3}{2}$ & $-2$ & $\PT(14,-20)$ & $35\PT(1,1)$ & $-12\DT(0,1)\PT(1,1)$ & $52559194851824125$\\
+$\tfrac{3}{2}$ & $-1$ & $\PT(14,-21)$ &  & $-14\PT(1,1)$ & $577727215123000$\\
+$\tfrac{3}{2}$ & $0$ & $\PT(14,-22)$ &  &  & $3102750380125$\\
+$\tfrac{3}{2}$ & $1$ & $\PT(14,-23)$ &  &  & $3777474000$\\
+$\tfrac{3}{2}$ & $2$ & $\PT(14,-24)$ &  &  & $-1138500$\\
+$\tfrac{3}{2}$ & $3$ & $\PT(14,-25)$ &  &  & $8625$\\
+$\tfrac{5}{2}$ & $-2$ & $\PT(15,-23)$ & $28\DT(5,-3)-248\DT(0,2)-110\DT(0,1)^2$ &  & $277591744202815875$\\
+$\tfrac{5}{2}$ & $-1$ & $\PT(15,-24)$ & $36\DT(5,-4)-370\DT(0,1)$ &  & $3756542229485475$\\
+$\tfrac{5}{2}$ & $0$ & $\PT(15,-25)$ & $45\PT(5,-5)-280$ &  & $28096675153255$\\
+$\tfrac{5}{2}$ & $1$ & $\PT(15,-26)$ &  &  & $75474060100$\\
+$\tfrac{5}{2}$ & $2$ & $\PT(15,-27)$ &  &  & $5817125$\\
+$\tfrac{5}{2}$ & $3$ & $\PT(15,-28)$ &  &  & $58500$\\
+$\tfrac{5}{2}$ & $4$ & $\PT(15,-29)$ &  &  & $-800$\\
+$\tfrac{5}{2}$ & $5$ & $\PT(15,-30)$ &  &  & $5$\\
+\bottomrule\end{longtable}\end{small}
+
+The input $V_3(5)$, needed only for $Y(\tfrac12,-3)$ and hence only for $v_{2,6}$, is the small-height invariant of the rank $-1$ class $(-1,2,3,5)$, i.e.\ $B_{-1}(3,5)$ of the polar class $v_{3,5}$. The rigid-ray polynomial $(1+z^{-1})^5(f_1z+f_2z^2)$ of Appendix~\ref{app:v35} gives
+\begin{equation}\label{eq:V35}
+V_3(5)=10\big(B_1-H_1\big)-40B_2+H_{-1}=20408058750,
+\end{equation}
+where the half-brackets of the two $c=1$ rays $z\PT(1,1)(1+z^{-1})^3$ and $z\DT(1,2)(1-z^{-1})^2$ are
+\begin{equation}\label{eq:V35H}
+H_1=\tfrac{13}{2}\PT(1,1)\DT(1,2),\qquad H_{-1}=14\PT(1,1)\DT(1,2),
+\end{equation}
+with $B_1$, $B_2$ those of~\eqref{eq:sub353} and~\eqref{eq:sub354}.
+
+\subsection{\texorpdfstring{$v_{0,6}$ \ ($\mu=0$, $\hq=-\tfrac{1}{6}$)}{v(0,6)}}\label{app:np06}
+Path: $b=-\tfrac1{16}$, $w$ decreasing to $-\tfrac1{500}$, below the last wall $w=0$ (extended first tilt). Below $w=0$ a semistable object has $h^0(E)\ge u-3=1$, while $\mathrm{Hom}(\cO_X,E)=0$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=0$, negative branch): one positive-$c$ factor $(r,2,0,u)$, $-3\le r\le3$, with point modifications of trivial bundles. The rigid $\cO_X$-ray gives $\sum_rU_rz^r=(1-z)^4(\alpha z^{-3}+\beta z^{-2}+\gamma z^{-1})$, $U_r=B_r(0,4)$, hence $B_0=-\tfrac52U_{-3}+5U_3-\tfrac32U_1$. The rank-three cores reach large volume: $U_{-3}=0$ (shifted duality to rank-3 pairs of Euler label $\le4$, which do not exist) and $U_3=T(4)$ (higher-rank DT/PT with the $\PP^4$ and $X$ families of rank-3 pairs). Jump $\Delta J=B_0(0,4)=5T(4)-\tfrac32U_1=452359992900$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{10}$), two-centre wall, $(a,z)=(2,2)$: $A=(1,1,\tfrac{1}{2},3-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m=1$, $n=1$; $\langle A,B\rangle=5$. Jump $\Delta J=5\DT(2,1)\PT(2,1)=1855927812500$. This wall is absent for polar classes.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{3}{10}$), two-centre wall, $(a,z)=(1,1)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=4$, $1\le m\le 3$; $\langle A,B\rangle=7$. Jump $\Delta J=7\big(\DT(1,1)\PT(1,3)+\DT(1,2)\PT(1,2)+\DT(1,3)\PT(1,1)\big)=1082548906250$.
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=6$, $0\le m\le 6$; $\langle A,B\rangle=9$. Jump $\Delta J=9\DT(0,6)=529532082000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T(4)&=5[z^{1}]D(z)^3+\DT(0,1)[z^{2}]D(z)^3=35703000\label{eq:np060}\\
+U_{1}=B_{1}(0,4)&=\DT(10,-9)+4Y(\tfrac{5}{2},-1)-5\DT(0,1)Y(\tfrac{5}{2},0)\nonumber\\
+&\quad+6\DT(0,2)Y(\tfrac{5}{2},1)-7\DT(0,3)Y(\tfrac{5}{2},2)+8\DT(0,4)Y(\tfrac{5}{2},3)\nonumber\\
+&\quad-9\DT(0,5)Y(\tfrac{5}{2},4)+10\DT(0,6)Y(\tfrac{5}{2},5)+4\DT(1,1)Y(\tfrac{3}{2},1)\nonumber\\
+&\quad-5\DT(1,2)Y(\tfrac{3}{2},2)+6\DT(1,3)Y(\tfrac{3}{2},3)-3\DT(2,1)Y(\tfrac{1}{2},2)\nonumber\\
+&=-301454318600\label{eq:np061}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{0,6}&=9\DT(0,6)\\
+&\quad+7\big(\DT(1,1)\PT(1,3)+\DT(1,2)\PT(1,2)+\DT(1,3)\PT(1,1)\big)\\
+&\quad+5\DT(2,1)\PT(2,1)\\
+&\quad+5T(4)-\tfrac32U_1\\
+&=3920368793650.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+\subsection{\texorpdfstring{$v_{0,7}$ \ ($\mu=0$, $\hq=-\tfrac{7}{6}$)}{v(0,7)}}\label{app:np07}
+Path: $b=-\tfrac1{16}$, $w$ decreasing to $-\tfrac1{500}$, below the last wall $w=0$. Here $h^0(E)\ge u-3=0$ gives no contradiction, and the lower rank-zero coefficient is kept in the Hall identity; the extraction below determines $B_0$ whatever its value. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=0$, negative branch): as for $v_{0,6}$ with $u=3$; the polynomial is $(1+z)^3(\alpha z^{-3}+\beta z^{-2}+\gamma z^{-1}+\delta)$, hence $B_0=\tfrac34(U_{-1}+U_1)-\tfrac54(U_{-3}+U_3)$, with $U_{-3}=0$ and $U_3=T(3)$. Jump $\Delta J=B_0(0,3)=\tfrac34(U_1+U_{-1})-\tfrac54T(3)=1285324558825750$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{10}$), two-centre wall, $(a,z)=(2,2)$: $A=(1,1,\tfrac{1}{2},3-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=3$, $1\le m\le 2$; $\langle A,B\rangle=4$. Jump $\Delta J=-4\big(\DT(2,1)\PT(2,2)+\DT(2,2)\PT(2,1)\big)=-311145802750000$. This wall is absent for polar classes.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{3}{10}$), two-centre wall, $(a,z)=(1,1)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=5$, $1\le m\le 4$; $\langle A,B\rangle=6$. Jump $\Delta J=-6\big(\DT(1,1)\PT(1,4)+\DT(1,2)\PT(1,3)+\DT(1,3)\PT(1,2)+\DT(1,4)\PT(1,1)\big)=-57428570625000$.
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=7$, $0\le m\le 7$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(0,7)=-11243832080000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T(3)&=5[z^{2}]D(z)^3+\DT(0,1)[z^{3}]D(z)^3=7021292500\label{eq:np070}\\
+U_{1}=B_{1}(0,3)&=\DT(10,-8)-3Y(\tfrac{5}{2},-2)+4\DT(0,1)Y(\tfrac{5}{2},-1)\nonumber\\
+&\quad-5\DT(0,2)Y(\tfrac{5}{2},0)+6\DT(0,3)Y(\tfrac{5}{2},1)-7\DT(0,4)Y(\tfrac{5}{2},2)\nonumber\\
+&\quad+8\DT(0,5)Y(\tfrac{5}{2},3)-9\DT(0,6)Y(\tfrac{5}{2},4)+10\DT(0,7)Y(\tfrac{5}{2},5)\nonumber\\
+&\quad-3\DT(1,1)Y(\tfrac{3}{2},0)+4\DT(1,2)Y(\tfrac{3}{2},1)-5\DT(1,3)Y(\tfrac{3}{2},2)\nonumber\\
+&\quad+6\DT(1,4)Y(\tfrac{3}{2},3)+2\DT(2,1)Y(\tfrac{1}{2},1)-3\DT(2,2)Y(\tfrac{1}{2},2)\nonumber\\
+&=826733308665500\label{eq:np071}\\
+U_{-1}=B_{-1}(0,3)&=\PT(10,-8)-3Y(\tfrac{5}{2},-2)-3Y(\tfrac{3}{2},0)\PT(1,1)\nonumber\\
+&\quad+4Y(\tfrac{3}{2},1)\PT(1,2)-5Y(\tfrac{3}{2},2)\PT(1,3)+6Y(\tfrac{3}{2},3)\PT(1,4)\nonumber\\
+&\quad+2Y(\tfrac{1}{2},1)\PT(2,1)-3Y(\tfrac{1}{2},2)\PT(2,2)\nonumber\\
+&=887044471923000\label{eq:np072}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{0,7}&=-8\DT(0,7)\\
+&\quad-6\big(\DT(1,1)\PT(1,4)+\DT(1,2)\PT(1,3)+\DT(1,3)\PT(1,2)+\DT(1,4)\PT(1,1)\big)\\
+&\quad-4\big(\DT(2,1)\PT(2,2)+\DT(2,2)\PT(2,1)\big)\\
+&\quad+\tfrac34(U_1+U_{-1})-\tfrac54T(3)\\
+&=905506353370750.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+\subsection{\texorpdfstring{$v_{1,6}$ \ ($\mu=1$, $\hq=-\tfrac{13}{60}$)}{v(1,6)}}\label{app:np16}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac1{160}-\tfrac1{500}$, below the last wall $W_1:\ w=\tfrac b{10}$. Below $W_1$ the section-loss bounds give $r\ge u-3=1$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{160}$, last wall $W_1$): factors $(r,2,1,4)$, $r=1,2$, with $S^r$, or two $c=1$ factors of label 2 and rank one. With $G_r=U_r-H_r$, $\sum_rG_rz^r=(1-z^{-1})^4(f_1z+f_2z^2)$, so $G_0=-G_1-\tfrac12G_{-1}$. The primitive rank series $\DT(2,1)z(1-z^{-1})^2$ at $c=1$, $u=2$ gives $H_0=-2\DT(2,1)^2$, $H_{\pm1}=2\DT(2,1)^2$, so $B_0=-U_1-\tfrac12U_{-1}+\DT(2,1)^2$. Jump $\Delta J=B_0(1,4)=-U_1-\tfrac12U_{-1}+\DT(2,1)^2=711077807875$.
+\item $h=\tfrac{1}{5}$ ($w=\tfrac{33}{160}$), two-centre wall, $(a,z)=(1,2)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=3$, $1\le m\le 2$; $\langle A,B\rangle=6$. Jump $\Delta J=-6\big(\DT(1,1)\PT(2,2)+\DT(1,2)\PT(2,1)\big)=-2131140468750$.
+\item $h=\tfrac{2}{5}$ ($w=\tfrac{13}{32}$), two-centre wall, $(a,z)=(0,1)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=5$, $0\le m\le 4$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(1,5)=-1253814065000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+U_{1}=B_{1}(1,4)&=\DT(9,-7)-3Y(\tfrac{3}{2},-1)+4\DT(0,1)Y(\tfrac{3}{2},0)\nonumber\\
+&\quad-5\DT(0,2)Y(\tfrac{3}{2},1)+6\DT(0,3)Y(\tfrac{3}{2},2)-7\DT(0,4)Y(\tfrac{3}{2},3)\nonumber\\
+&\quad-3\DT(1,1)Y(\tfrac{1}{2},1)+4\DT(1,2)Y(\tfrac{1}{2},2)\nonumber\\
+&=-226591020875\label{eq:np160}\\
+U_{-1}=B_{-1}(1,4)&=\PT(11,-11)-5Y(\tfrac{3}{2},-2)-5Y(\tfrac{5}{2},1)\PT(1,1)\nonumber\\
+&\quad+6Y(\tfrac{5}{2},2)\PT(1,2)-7Y(\tfrac{5}{2},3)\PT(1,3)+8Y(\tfrac{5}{2},4)\PT(1,4)\nonumber\\
+&\quad-9Y(\tfrac{5}{2},5)\PT(1,5)+4Y(\tfrac{3}{2},2)\PT(2,1)-5Y(\tfrac{3}{2},3)\PT(2,2)\nonumber\\
+&=-226602449000\label{eq:np161}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{1,6}&=-8\DT(1,5)\\
+&\quad-6\big(\DT(1,1)\PT(2,2)+\DT(1,2)\PT(2,1)\big)\\
+&\quad-U_1-\tfrac12U_{-1}+\DT(2,1)^2\\
+&=-2673876725875.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+\subsection{\texorpdfstring{$v_{2,6}$ \ ($\mu=2$, $\hq=-\tfrac{11}{30}$)}{v(2,6)}}\label{app:np26}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac2{160}-\tfrac1{500}$, below the last wall $W_2:\ w=\tfrac b5$. Below $W_2$, $r\ge u-3=1$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{80}$, last wall $W_2$): a single positive-$c$ factor (odd $c$ is excluded by the lattice) with copies of $S$; no half-bracket. As for $v_{1,6}$, $B_0=-U_1-\tfrac12U_{-1}$. Jump $\Delta J=B_0(2,4)=-U_1-\tfrac12U_{-1}=-755137315500$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{9}{80}$), two-centre wall, $(a,z)=(1,3)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,\tfrac{1}{2},2-n)$, $m+n=2$, $1\le m\le 2$; $\langle A,B\rangle=5$. Jump $\Delta J=5\big(\DT(1,1)\PT(3,1)+\DT(1,2)\PT(3,0)\big)=6293919453125$.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{5}{16}$), two-centre wall, $(a,z)=(0,2)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=4$, $0\le m\le 3$; $\langle A,B\rangle=7$. Jump $\Delta J=7\DT(2,4)=5639996255250$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+U_{1}=B_{1}(2,4)&=\DT(8,-5)+2Y(\tfrac{1}{2},-1)-3\DT(0,1)Y(\tfrac{1}{2},0)\nonumber\\
+&\quad+4\DT(0,2)Y(\tfrac{1}{2},1)-5\DT(0,3)Y(\tfrac{1}{2},2)+2\DT(1,1)Y(\tfrac{1}{2},1)\nonumber\\
+&\quad-3\DT(1,2)Y(\tfrac{1}{2},2)\nonumber\\
+&=502478424500\label{eq:np260}\\
+U_{-1}=B_{-1}(2,4)&=\PT(12,-13)+6Y(\tfrac{1}{2},-3)+6Y(\tfrac{3}{2},0)\PT(1,1)\nonumber\\
+&\quad-7Y(\tfrac{3}{2},1)\PT(1,2)+8Y(\tfrac{3}{2},2)\PT(1,3)-9Y(\tfrac{3}{2},3)\PT(1,4)\nonumber\\
+&\quad-5Y(\tfrac{5}{2},2)\PT(2,1)+6Y(\tfrac{5}{2},3)\PT(2,2)-7Y(\tfrac{5}{2},4)\PT(2,3)\nonumber\\
+&\quad+8Y(\tfrac{5}{2},5)\PT(2,4)-3Y(\tfrac{3}{2},2)\PT(3,0)+4Y(\tfrac{3}{2},3)\PT(3,1)\nonumber\\
+&=505317782000\label{eq:np261}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{2,6}&=7\DT(2,4)\\
+&\quad+5\big(\DT(1,1)\PT(3,1)+\DT(1,2)\PT(3,0)\big)\\
+&\quad-U_1-\tfrac12U_{-1}\\
+&=11178778392875.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.

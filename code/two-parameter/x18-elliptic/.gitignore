@@ -1,0 +1,4 @@
+# local caches and outputs written by the scripts
+__pycache__/
+*.pkl
+*.log

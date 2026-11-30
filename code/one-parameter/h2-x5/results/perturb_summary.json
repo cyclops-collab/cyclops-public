@@ -1,0 +1,124 @@
+{
+ "Om2[qh=35/6,mu=0]": {
+  "violated": 1,
+  "relations": [
+   "PT(30,-75) r=2"
+  ]
+ },
+ "Om2[qh=29/6,mu=0]": {
+  "violated": 1,
+  "relations": [
+   "PT(30,-74) r=2"
+  ]
+ },
+ "Om2[qh=23/6,mu=0]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=17/6,mu=0]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=11/6,mu=0]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=347/60,mu=1]": {
+  "violated": 2,
+  "relations": [
+   "PT(29,-71) r=2",
+   "PT(31,-79) r=2"
+  ]
+ },
+ "Om2[qh=287/60,mu=1]": {
+  "violated": 2,
+  "relations": [
+   "PT(29,-70) r=2",
+   "PT(31,-78) r=2"
+  ]
+ },
+ "Om2[qh=227/60,mu=1]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=167/60,mu=1]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=107/60,mu=1]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=169/30,mu=2]": {
+  "violated": 3,
+  "relations": [
+   "PT(28,-67) r=2",
+   "PT(32,-81) r=2",
+   "PT(32,-82) r=2"
+  ]
+ },
+ "Om2[qh=139/30,mu=2]": {
+  "violated": 1,
+  "relations": [
+   "PT(32,-82) r=2"
+  ]
+ },
+ "Om2[qh=109/30,mu=2]": {
+  "violated": 1,
+  "relations": [
+   "PT(32,-81) r=2"
+  ]
+ },
+ "Om2[qh=79/30,mu=2]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=49/30,mu=2]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=323/60,mu=3]": {
+  "violated": 1,
+  "relations": [
+   "PT(27,-63) r=2"
+  ]
+ },
+ "Om2[qh=263/60,mu=3]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=203/60,mu=3]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=143/60,mu=3]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=151/30,mu=4]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=121/30,mu=4]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=91/30,mu=4]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=67/12,mu=5]": {
+  "violated": 1,
+  "relations": [
+   "PT(25,-56) r=2"
+  ]
+ },
+ "Om2[qh=55/12,mu=5]": {
+  "violated": 0,
+  "relations": []
+ },
+ "Om2[qh=43/12,mu=5]": {
+  "violated": 0,
+  "relations": []
+ }
+}

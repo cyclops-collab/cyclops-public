@@ -25,7 +25,7 @@ def rf_from_zbar(num, g):
 
 
 def expected_zero(b, g):
-    """Genus bounds of report sec. 4.5 (curves of base degree <= 2, curves in E = P^2)."""
+    """Genus bounds of the draft, subsection "Constant map and vanishing invariants" (curves of base degree <= 2, curves in E = P^2)."""
     d1, d2 = b
     if d2 == 0:
         return d1 >= 1 and g >= 2

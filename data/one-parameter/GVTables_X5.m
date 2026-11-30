@@ -211,7 +211,7 @@ h1Tab = {
 };
 (* ---- end of MSW series ---- *)
 (* ---- Rank-two MSW (D4-D2-D0) generating series ---- *)
-(* From the CYCLOPS preliminary draft h2-x5 (notes/one-parameter/h2-x5; S. Feyzbakhsh, B. Pioline, "Rank 2 MSW invariants
+(* From the CYCLOPS preliminary draft h2-x5 (notes/one-parameter/h2-x5; S. Feyzbakhsh, A. Klemm, B. Pioline, "Rank 2 MSW invariants
    for the quintic threefold"), with the mock modular ansatz of AGMP (arXiv:2204.02207, Section 5) and AFKP
    (arXiv:2312.12629): the 36 polar terms are those obtained there by wall-crossing; they satisfy the one linear
    constraint of mock modularity and fix h_2 uniquely. kappa = 5, c2.H = 50, D4 charge 2,
