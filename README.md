@@ -17,7 +17,6 @@ We study the invariants that count curves and D-branes on compact Calabi–Yau t
 - **rank-zero (D4-D2-D0) invariants**, whose generating series are predicted by S-duality of string theory to be
   (mock) modular forms. **Modular invariance** turns a finite number of polar terms, computable from
   Gopakumar–Vafa and Pandharipande–Thomas invariants, into infinitely many invariants, and provides stringent checks.
-  The topological string amplitudes themselves have modular properties in the complex structure moduli space.
 
 ## Philosophy
 
