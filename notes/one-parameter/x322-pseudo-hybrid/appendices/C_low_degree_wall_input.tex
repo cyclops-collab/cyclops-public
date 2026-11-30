@@ -1,0 +1,217 @@
+\subsection{A genus bound for curves of degree at most twelve}
+\label{syn:speciality-low-degree}
+
+The ordinary wall theorem of \cite{Alexandrov:2023zjb}, in the form
+of Corollary~\ref{syn:ordinary-wall-unconditional}, needs a genus bound
+only through degree twelve; the same bound controls the D4 sheaves associated with curves of degrees four and
+five. We obtain it from speciality vanishing, a
+hyperplane-section estimate and, for nonreduced curves, a filtration
+by a nilpotent global function. Here $I_C$ is the ideal sheaf of $C$
+in $X$, and $p_a(C)=1-\chi(\mathcal O_C)$ is its arithmetic genus.
+A pure curve has no nonzero subsheaf of its structure sheaf supported
+at finitely many points. All slopes are measured with respect to $H$,
+and Chern-character intersection products are integrated over $X$.
+
+\begin{lemma}[The degree-twelve speciality threshold]
+\label{syn:speciality-threshold}
+Let $C\subset X_{3,2,2}$ be a pure one-dimensional closed subscheme
+of degree $d\leq12$. If $H^1(C,\mathcal O_C(2H))\ne0$, then
+$C$ is the complete intersection of two hyperplanes with $X$.
+In particular, every such curve not contained in a hyperplane has
+$H^1(C,\mathcal O_C(2H))=0$.
+\end{lemma}
+\begin{proof}
+Calabi--Yau duality and Kodaira vanishing identify
+\[
+ \operatorname{Ext}^1_X(I_C(2H),\mathcal O_X)
+       =H^2(X,I_C(2H))^*
+       =H^1(C,\mathcal O_C(2H))^*.
+\]
+Choose a nonzero class and its nonsplit extension
+\[
+ 0\longrightarrow\mathcal O_X\longrightarrow E
+       \longrightarrow I_C(2H)\longrightarrow0.
+\]
+To prove $\operatorname{Hom}(E,\mathcal O_X)=0$, note that
+\[
+ \operatorname{Hom}(I_C(2H),\mathcal O_X)=H^0(\mathcal O_X(-2H))=0,
+\]
+and the connecting homomorphism
+$\operatorname{Hom}(\mathcal O_X,\mathcal O_X)\to
+\operatorname{Ext}^1(I_C(2H),\mathcal O_X)$ sends $1$ to that
+nonzero class. The sheaf $E$ is torsion-free. Put $R=E^{**}$. The induced section
+$\mathcal O_X\to R$ has no divisorial zeros, since $E$ and $R$
+agree in codimension one and the original quotient is torsion-free.
+Its quotient is torsion-free as well. Indeed a torsion subsheaf
+supported in codimension at least two would lift to an extension
+of that torsion sheaf by $\mathcal O_X$; the corresponding global
+$\operatorname{Ext}^1$ vanishes by codimension. Splitting would put
+nonzero torsion in $R$, which is impossible. Thus
+\[
+ 0\longrightarrow\mathcal O_X\longrightarrow R
+       \longrightarrow I_D(2H)\longrightarrow0
+\]
+for a closed subscheme $D\subset C$. To see the inclusion, take double
+duals of the induced rank-one map: both double duals are
+$\mathcal O_X(2H)$, so after a scalar identification the map is the
+ideal inclusion $I_C\subset I_D$. The depth lemma and reflexivity
+of $R$ show that $I_D$ has depth at least two at closed points.
+Consequently $D$ is pure one-dimensional or empty. In particular
+$\deg D\leq d$.
+
+Set $F=R(-H)$. Its Chern characters satisfy
+\[
+ \operatorname{rk}(F)=2,\qquad c_1(F)=0,\qquad
+ H\operatorname{ch}_2(F)=12-\deg D.
+\]
+We claim $F$ is slope-semistable. If not, saturating a destabilizing
+rank-one subsheaf, so that its quotient in $F$ is torsion-free, gives
+a line bundle $\mathcal O_X(kH)$ with
+$k\geq1$. The line-bundle assertion follows from the depth lemma:
+a saturated rank-one subsheaf of a reflexive sheaf is reflexive.
+Twisting gives $\mathcal O_X((k+1)H)\to R$. Its composition to
+$I_D(2H)$ is nonzero, since it cannot factor through $\mathcal O_X$.
+Hence $H^0(I_D((1-k)H))\ne0$, forcing $k=1$ and $D=\varnothing$.
+Then $R=\mathcal O_X\oplus\mathcal O_X(2H)$ because
+$H^1(\mathcal O_X(-2H))=0$. Restricting morphisms along $E\hookrightarrow R$ gives an injection
+$\operatorname{Hom}(R,\mathcal O_X)\hookrightarrow
+\operatorname{Hom}(E,\mathcal O_X)=0$, whereas the split $R$
+has a nonzero projection to $\mathcal O_X$. This contradiction
+proves semistability.
+
+Classical Bogomolov now gives $\deg D\geq12$. Thus
+$d=\deg D=12$ and $F$ has zero discriminant. A stable such $F$
+is excluded by Lemma~\ref{syn:ranktwo-tilt-exclusion}, which uses
+only Bogomolov's inequality and its equality case. If $F$ is strictly
+semistable, it has a saturated rank-one subsheaf, necessarily
+$\mathcal O_X$, with torsion-free quotient $I_Z$. Vanishing of its second Chern
+intersection forces $Z$ to be zero-dimensional.
+Calabi--Yau duality gives
+$\operatorname{Ext}^1(I_Z,\mathcal O_X)=H^2(I_Z)^*=0$,
+so $F=\mathcal O_X\oplus I_Z$. Reflexivity forces $Z$ to be empty.
+Therefore $F=\mathcal O_X^2$ and $R=\mathcal O_X(H)^2$.
+The original section consists of two linear forms, independent
+since the section has no divisorial zero;
+its zero scheme $D$ is their complete intersection with $X$.
+Since $D\subset C$ and the degrees agree, the kernel of
+$\mathcal O_C\twoheadrightarrow\mathcal O_D$ is zero-dimensional.
+Purity of $C$ forces this kernel to vanish, so $C=D$.
+\end{proof}
+
+For $d=1,\ldots,12$, define the integers $B_d$ by
+\begin{equation}
+\begin{array}{c|rrrrrrrrrrrr}
+ d&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+ B_d&0&0&1&1&2&4&4&5&7&8&10&13.
+\end{array}
+\label{syn:refined-bound-table}
+\end{equation}
+Theorem~\ref{syn:all-low-degree-curves} will prove these arithmetic-genus
+upper bounds.
+
+\begin{lemma}[Curves with only constant global functions]
+\label{syn:connected-constant-functions}
+Let $C\subset X$ be a pure curve of degree $1\leq d\leq12$, with
+$h^0(\mathcal O_C)=1$. Then $p_a(C)\leq B_d$.
+\end{lemma}
+\begin{proof}
+Suppose $C$ lies in a hyperplane $S$. The sheaf $A=I_{C/S}(H)$ has
+surface degree $12-d$ and Euler characteristic $p_a(C)-d+6$.
+Corollary~\ref{syn:surface-euler-bounds} gives
+\[
+ p_a(C)-d+6\leq U_{\min(d,12-d)},\qquad
+ p_a(C)\leq d-6+U_{\min(d,12-d)}=B_d.
+\]
+
+Otherwise choose a general hyperplane surface $S$ and put $Z=C\cap S$.
+Its length is $d$. Since $h^0(\mathcal O_C)=1$ and
+$H^1(\mathcal O_X)=0$, one has $H^1(I_C)=0$.
+The restriction sequence for $I_C(H)$ therefore gives
+$H^0(S,I_{Z/S}(H))=0$. Thus $Z$ imposes six independent conditions
+on linear forms in the ambient $\mathbb P^5$ of $S$, so $d\geq6$.
+Choose a linear form nonvanishing on $Z$. Multiplication by it shows
+that quadrics impose at least six independent conditions on $Z$;
+these products of linear forms lift from $S$ to $X$.
+By Lemma~\ref{syn:speciality-threshold}, $H^1(\mathcal O_C(2H))=0$.
+The sequence
+\[
+ 0\longrightarrow\mathcal O_C(H)\longrightarrow\mathcal O_C(2H)
+       \longrightarrow\mathcal O_Z(2H)\longrightarrow0
+\]
+therefore gives $h^1(\mathcal O_C(H))\leq d-6$.
+Noncontainment in a hyperplane gives $h^0(\mathcal O_C(H))\geq7$.
+Riemann--Roch then gives
+\[
+ p_a(C)-d+6\leq h^1(\mathcal O_C(H))\leq d-6,
+ \qquad p_a(C)\leq2d-12.
+\]
+For $d=6,\ldots,12$, these bounds are $0,2,4,6,8,10,12$,
+no greater than the entries $B_d$.
+\end{proof}
+
+\begin{theorem}[A uniform genus bound through degree twelve]
+\label{syn:all-low-degree-curves}
+Every pure curve $C\subset X$ of degree $1\leq d\leq12$ satisfies
+$p_a(C)\leq B_d$, with $B_d$ defined in
+\eqref{syn:refined-bound-table}. Consequently every rank-one
+torsion-free $I_Z$ with $c_1=0$ and $H[Z_1]=d\leq12$, where $Z_1$ is the
+maximal pure one-dimensional subscheme of $Z$, satisfies
+\[
+ \operatorname{ch}_3(I_Z)\leq\frac{d^2}{18}+\frac d3.
+\]
+\end{theorem}
+\begin{proof}
+Put $a(d)=B_d-1$. The finite table is superadditive:
+$a(u+v)\geq a(u)+a(v)$ whenever $u,v\geq1$ and $u+v\leq12$.
+The maxima of $B_u+B_{d-u}-1$ over $1\leq u<d$ are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ d&2&3&4&5&6&7&8&9&10&11&12\\\hline
+ \max_u(B_u+B_{d-u}-1)&-1&-1&0&0&1&3&3&4&6&7&9.
+\end{array}
+\]
+Each is no greater than $B_d$, proving the asserted superadditivity.
+
+We induct on $d$. A pure degree-one curve is a line, so the preceding
+lemma supplies the base case. It also handles every higher-degree curve
+with $h^0(\mathcal O_C)=1$.
+Suppose $A=H^0(\mathcal O_C)$ has dimension greater than one.
+It is a finite-dimensional commutative $\mathbb C$-algebra.
+An idempotent is a global function $u$ with $u^2=u$. If it is neither
+zero nor one, it splits $C$ into nonempty disjoint pure curves
+of smaller positive degrees, to which induction applies.
+Otherwise this finite algebra is local, meaning that it has a unique
+maximal ideal. That ideal is nonzero and nilpotent, so choose
+$0\ne f\in A$ with $f^r=0$ for some positive integer $r$.
+Filter $\mathcal O_C$ by the ideals
+$f^i\mathcal O_C$. Its successive nonzero quotients are
+\[
+ M_i=\frac{f^i\mathcal O_C}{f^{i+1}\mathcal O_C}
+   \simeq\frac{\mathcal O_C}{\operatorname{Ann}(f^i)+f\mathcal O_C}.
+\]
+Here $\operatorname{Ann}(f^i)$ is the ideal of local functions that
+annihilate $f^i$. Thus each $M_i$ is a structure sheaf of a closed
+subscheme and a quotient of $M_0=\mathcal O_C/f\mathcal O_C$. Purity of $C$ makes the
+nonzero ideal $f\mathcal O_C$ one-dimensional, so
+$\deg M_0<d$. Each positive-dimensional $M_i$ therefore has degree
+$d_i<d$. Remove its maximal zero-dimensional torsion ideal, namely its largest
+subsheaf supported at finitely many points. The
+quotient is a pure curve structure sheaf of the same degree.
+This removal can only decrease Euler characteristic. Induction gives
+$\chi(M_i)\geq-a(d_i)$; zero-dimensional factors have nonnegative
+Euler characteristic. The positive degrees sum to $d$.
+Superadditivity now yields
+\[
+ \chi(\mathcal O_C)=\sum_i\chi(M_i)
+       \geq-\sum_i a(d_i)\geq-a(d)=1-B_d.
+\]
+Superadditivity also gives this inequality for the disconnected
+decomposition. Hence $p_a(C)\leq B_d$.
+
+Finally the displayed table satisfies
+$B_d\leq\lfloor d^2/18+d/3\rfloor+1$ in each degree.
+A zero-dimensional defect in $Z$ raises
+$\chi(\mathcal O_Z)$ and lowers $\operatorname{ch}_3(I_Z)$,
+so the rank-one boundary inequality follows as well. At degree zero
+it is simply $-\operatorname{length}(Z)\leq0$.
+\end{proof}

@@ -1,0 +1,1167 @@
+\section{Global reconstruction, wall crossing and the geometric indices}
+\label{syn:app-global}
+This appendix proves the boundary rank count and the geometric D4
+indices, including completeness on singular supports. The genus bound
+through degree twelve and the primitive rank-zero sheaf estimate
+prove the restricted inequalities needed by the ordinary wall theorem
+(Corollary~\ref{syn:ordinary-wall-unconditional}), from which we derive
+support bounds and wall equations. As in Section~\ref{syn:d4}, a wall
+is \emph{ordinary} when its charge lies in the strict range
+$\alpha>f(x)$ of \cite[Appendix~A.7]{Alexandrov:2023zjb}; $f$ is
+recalled in \eqref{syn:eq:d4-wall-bound}.
+Numerical conversion and modular uniqueness appear in
+Appendix~\ref{syn:app-modular}, and independent checks in
+Appendix~\ref{syn:app-kkv-near-bound}.
+Throughout, threefold intersection products and top-degree Chern characters
+written as numbers mean their integrals over $X$.
+We abbreviate the quadratic genus cutoff $\Gamma_{\mathrm{std}}$ of
+\eqref{syn:Castelnuovo} by $\Gamma$. For a coherent sheaf $F$,
+$\chi(F)=\sum_i(-1)^ih^i(F)$ is its cohomological Euler characteristic;
+$\chi(X)$ and Euler characteristics of moduli spaces are topological
+Euler characteristics.
+
+\subsection{Proof of the boundary rank count}
+\label{cyc:appendices-C-global-proofs:subsection:1682}
+\begin{proposition}[Independent conditions on the ambiguity]
+\label{syn:boundary-rank-proposition}
+For an integer $g\geq2$, fix all lower-genus amplitudes and parametrize the genus-$g$ ambiguity
+by \eqref{syn:ambiguity}. Prescribe the constant-map term
+\eqref{syn:constantmap}, the conifold gap conditions, the GV invariants
+$\GV_{d}^{(g)}$ for $d=1,\ldots,D$, and the first $K$ coefficients of the
+principal part at infinity (cf.\ \eqref{syn:opposite-triangles}),
+with $D,K\in\Z_{\geq0}$ and $K\leq\lceil(g-1)/3\rceil$.
+If the equations are consistent, the ranks added successively by
+these four sets of conditions, in this order, are
+\[
+ 1,\qquad 2g-2,\qquad C=\min(D,g-1),\qquad
+ I=\min(K,g-1-C).
+\]
+Their common homogeneous kernel has dimension
+$\max(0,g-1-D-K)$.
+\end{proposition}
+\begin{proof}
+In a conifold flat coordinate, the period and coordinate changes are
+analytic and invertible. Preserving the gap is therefore equivalent to
+regularity of $p_g/(1-432z)^{2g-2}$ at $z=1/432$, hence to divisibility
+of $p_g$ by the full denominator. The numerator degree bound leaves an
+arbitrary polynomial of degree at most $g-1$. The constant map removes
+its constant term, giving \eqref{syn:residual}.
+The gap conditions have rank $2g-2$, and the constant polynomial
+survives them. Thus the constant-map condition has rank one
+independently of the gap, including in the order stated above.
+
+Since $Q=z+O(z^2)$ and $\varpi_0=1+O(z)$, the variation
+$\varpi_0^{2g-2}z^r$ first changes the GV invariant of degree $r$,
+with coefficient one. The single-cover
+GV term at fixed genus likewise has coefficient one, and the other
+terms use fixed lower genera or smaller degree. The first $C$ GV
+equations thus determine the coefficients with $r=1,\ldots,C$ by
+unit lower-triangular elimination.
+
+In the change to the infinity polarization, the terms built from
+fixed lower genera cancel between the two solutions. The remaining
+variation has the period weight of Section~\ref{syn:setup}, so the
+leading exponent of the $r$th monomial is $4g-4-6r$. All corrections add positive multiples of six. The
+equation for the coefficient of $s^{2-2g+6j}$, which belongs to the
+singular family $j$ of the boundary expansion at infinity
+(Section~\ref{syn:recursion}), consequently involves only
+$r\geq g-1-j$, with
+nonzero coefficient of $r=g-1-j$. The first $K$ such equations fix
+previously undetermined coefficients from the opposite end until no
+coefficient remains. This gives the stated new rank $I$ and the kernel
+dimension. Any further equation is a consistency check.
+\end{proof}
+In the proposition, $K$ is the supplied consecutive prefix, denoted
+$K_g$ in \eqref{syn:rankcount}. Table~\ref{syn:all-counts} instead uses
+all $m_g=\lceil(g-1)/3\rceil$ available infinity coefficients, setting
+$K=m_g$; some recorded fits impose a shorter prefix.
+
+\begingroup\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}rrrrrrrrrr@{}}
+\caption{Independent boundary counts for genera two through forty-one. $N=3g-2$
+is the number of coefficients of $p_g$ in \eqref{syn:ambiguity}; CM and
+Gap are the ranks of the constant-map and conifold-gap conditions;
+$D$ counts consecutive forced curve zeros, $C$ their rank after constant
+map and gap, $m_g=\lceil(g-1)/3\rceil$ counts all available coefficients
+of the principal part at infinity, and $I$ is their new rank.
+\(R=d_g^{\mathrm{rem}}\) is the remaining dimension before the last
+column, and Extra is the rank added by the further input below.
+The additional rank comes from $\GV_{24}^{(37)}=133$ and the wall values at
+$g=39,40,41$. At $g=2$ and $g=10$ the column $D$ includes the sharper
+zeros $\GV_{2}^{(2)}=\GV_{10}^{(10)}=0$; the standard cutoff \eqref{syn:Castelnuovo}
+gives $D=1$ and $9$ there, with the same $C$.}\label{syn:all-counts}\\
+\toprule
+$g$&$N$&CM&Gap&$D$&$C$&$m_g$&$I$&$R$&Extra\\\midrule
+\endfirsthead
+\toprule
+$g$&$N$&CM&Gap&$D$&$C$&$m_g$&$I$&$R$&Extra\\\midrule
+\endhead
+2&4&1&2&2&1&1&0&0&0\\
+3&7&1&4&3&2&1&0&0&0\\
+4&10&1&6&4&3&1&0&0&0\\
+5&13&1&8&5&4&2&0&0&0\\
+6&16&1&10&6&5&2&0&0&0\\
+7&19&1&12&7&6&2&0&0&0\\
+8&22&1&14&8&7&3&0&0&0\\
+9&25&1&16&9&8&3&0&0&0\\
+10&28&1&18&10&9&3&0&0&0\\
+11&31&1&20&10&10&4&0&0&0\\
+12&34&1&22&11&11&4&0&0&0\\
+13&37&1&24&11&11&4&1&0&0\\
+14&40&1&26&12&12&5&1&0&0\\
+15&43&1&28&13&13&5&1&0&0\\
+16&46&1&30&13&13&5&2&0&0\\
+17&49&1&32&14&14&6&2&0&0\\
+18&52&1&34&15&15&6&2&0&0\\
+19&55&1&36&15&15&6&3&0&0\\
+20&58&1&38&16&16&7&3&0&0\\
+21&61&1&40&16&16&7&4&0&0\\
+22&64&1&42&17&17&7&4&0&0\\
+23&67&1&44&17&17&8&5&0&0\\
+24&70&1&46&18&18&8&5&0&0\\
+25&73&1&48&18&18&8&6&0&0\\
+26&76&1&50&19&19&9&6&0&0\\
+27&79&1&52&19&19&9&7&0&0\\
+28&82&1&54&20&20&9&7&0&0\\
+29&85&1&56&20&20&10&8&0&0\\
+30&88&1&58&21&21&10&8&0&0\\
+31&91&1&60&21&21&10&9&0&0\\
+32&94&1&62&21&21&11&10&0&0\\
+33&97&1&64&22&22&11&10&0&0\\
+34&100&1&66&22&22&11&11&0&0\\
+35&103&1&68&23&23&12&11&0&0\\
+36&106&1&70&23&23&12&12&0&0\\
+37&109&1&72&23&23&12&12&1&1\\
+38&112&1&74&24&24&13&13&0&0\\
+39&115&1&76&24&24&13&13&1&1\\
+40&118&1&78&25&25&13&13&1&1\\
+41&121&1&80&25&25&14&14&1&1\\
+\bottomrule
+\end{longtable}
+\endgroup
+At genus 13 some fits replace a pole condition with the known extremal
+value $\GV_{12}^{(13)}=21$, without adding independent rank. All rows
+assume fixed lower genera and consistent inhomogeneous data. At genus
+forty-two, two further conditions suffice:
+
+\begin{corollary}[The next genus has sufficient input]
+\label{syn:next-genus-proof}
+Assume the same ansatz \eqref{syn:ambiguity} for the holomorphic
+ambiguity, the same boundary laws at infinity and the same wall
+relations as in the main text, and fix all amplitudes through genus 41.
+The existing values $\GV_{26}^{(42)}=0$ and $\GV_{27}^{(42)}=101632272$ give
+uniqueness of a genus-42 amplitude satisfying these conditions.
+\end{corollary}
+\begin{proof}
+With $D_{42}=25$ and fourteen infinity conditions,
+Proposition~\ref{syn:boundary-rank-proposition} leaves the monomials
+$z^{26},z^{27}$. The two consecutive GV values fix their coefficients
+by the same proposition's unit-triangular argument. The last pole
+family is $j=13$, whose regular matching uses only genera through
+$3j-3=36$, already fixed here. This proves uniqueness whenever the
+inhomogeneous conditions are consistent; Section~\ref{syn:results}
+reports the construction and its checks.
+\end{proof}
+
+\subsection{Sheaves on hyperplane surfaces}
+\label{syn:spinor:rankzero-bound-section}
+We first reduce the primitive D4 problem to rank-one sheaves on
+hyperplane surfaces, then establish their section and Euler bounds.
+A two-dimensional sheaf is pure when every nonzero subsheaf also has
+two-dimensional support.
+
+\begin{lemma}[Normality of every hyperplane support]
+\label{syn:spinor:normal-supports}
+Every hyperplane section of a smooth $X_{3,2,2}\subset\mathbb P^6$
+is an integral normal surface with at most isolated singularities.
+\end{lemma}
+\begin{proof}
+The Lefschetz theorem gives $\operatorname{Pic}(X)=\mathbb ZH$.
+Ampleness of $H$ then makes every nonzero effective divisor have class
+$kH$ with $k>0$.
+If $H=\sum_i a_iD_i$ with $D_i\sim k_iH$ and $a_i,k_i\geq1$, then
+$\sum_i a_ik_i=1$, so there is a single component of multiplicity one.
+A Cartier divisor on a smooth variety has no embedded points, so the
+hyperplane section is integral.
+
+The twisted normal bundle is
+\[
+ \mathcal E=N_{X/\mathbb P^6}(-1)
+ =\mathcal O_X(2)\oplus\mathcal O_X(1)^{\oplus2}.
+\]
+It is ample, being a sum of positive line bundles. The Euler and normal
+sequences give a surjection from a trivial rank-seven bundle to
+$\mathcal E$. Its projective bundle $\mathbb P(\mathcal E)$, using
+one-dimensional quotients, is the incidence space of pairs $(p,L)$
+where the hyperplane $L$ contains the projective tangent space of $X$
+at $p$. Projection $q$ to the dual projective space satisfies
+$q^*\mathcal O(1)=\mathcal O_{\mathbb P(\mathcal E)}(1)$, which is
+ample. A positive-dimensional projective fiber would contain a curve
+on which this line bundle has degree zero, contradicting ampleness.
+Thus $q$ is finite. Its fiber over $L$ is exactly the singular locus
+of $X\cap L$, which is consequently finite. This is also
+\cite[Proposition~6.3.5 and Example~6.3.6]{LazarsfeldPositivityII}.
+
+A hyperplane section is a local complete intersection, hence
+Cohen--Macaulay: the depth of each local ring equals its dimension.
+Depth is the maximal length of a sequence of local functions vanishing
+at the point, each acting as a nonzerodivisor after the preceding ones
+have been set to zero.
+In particular it satisfies Serre's condition $S_2$, which requires
+depth at least the smaller of two and the local dimension.
+Its isolated singularities make it regular in codimension one,
+which is Serre's condition $R_1$. Together $S_2$ and $R_1$ imply
+normality.
+\end{proof}
+
+\begin{lemma}[Reduction to a hyperplane surface]
+\label{syn:primitive-surface-reduction}
+Every pure two-dimensional sheaf $G$ with $\operatorname{ch}_1(G)=H$
+is uniquely $i_*F$, where $i:S\hookrightarrow X$ is an integral normal
+hyperplane surface and $F$ is rank-one torsion-free on $S$.
+Conversely, every such $F$ gives a pure Gieseker-stable sheaf $i_*F$.
+Writing $q=\deg_H(F)$ for the degree of its first Chern class against
+$H|_S$, the character dictionary is
+\begin{equation}
+ H\operatorname{ch}_2(i_*F)=q-6,\qquad
+ \operatorname{ch}_3(i_*F)=\chi(F)-5.
+ \label{syn:surface-character-dictionary}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The effective support cycle of $G$ has class $H$. As in
+Lemma~\ref{syn:spinor:normal-supports}, primitivity and
+$\operatorname{Pic}(X)=\mathbb ZH$ give a single hyperplane surface
+$S$ with generic multiplicity one. Its defining section annihilates
+$G$ at the generic point of $S$. The image of multiplication by that
+section has smaller-dimensional support, so purity makes it zero
+everywhere. Thus $G$ is a sheaf on $S$, uniquely $i_*F$; multiplicity
+one gives rank one and purity gives torsion-freeness. Normality is
+Lemma~\ref{syn:spinor:normal-supports}.
+
+Conversely, torsion-freeness on the integral surface makes $i_*F$
+pure. Any nonzero proper subsheaf has the same generic rank and a
+nonzero quotient of dimension at most one. Subtracting its positive
+Hilbert polynomial strictly decreases the reduced Hilbert polynomial,
+which proves Gieseker stability. The pushforward Riemann--Roch formula
+in degree four gives $H\operatorname{ch}_2(i_*F)=q-H^3/2=q-6$.
+Threefold Riemann--Roch gives
+$\chi(F)=\operatorname{ch}_3(i_*F)+c_2(X)H/12
+=\operatorname{ch}_3(i_*F)+5$, proving the second identity.
+\end{proof}
+
+For a rank-one reflexive sheaf $R$ on a normal surface $S$, put
+$\deg_H(R):=\int_S H|_S\,c_1(R)$; equivalently this is the degree on a general
+smooth hyperplane curve avoiding the finitely many points where $R$
+is not a line bundle. Reflexive means that $R\to R^{**}$ is an
+isomorphism, with $R^*=\mathcal Hom(R,\mathcal O_S)$. A reflexive sheaf
+on a normal surface is maximal Cohen--Macaulay, meaning that its depth
+at each point equals the dimension of the local ring. Consequently
+$\mathcal Ext^{j}_S(R,\omega_S)=0$ for $j>0$ and Serre duality gives
+$h^i(R)=h^{2-i}(\mathcal Hom_S(R,\omega_S))$. Taking the
+double dual fills possible point defects of a torsion-free sheaf.
+Here $\mathcal Hom$ and $\mathcal Ext$ denote sheaves of local
+homomorphisms and extensions; $\operatorname{Hom}$ and
+$\operatorname{Ext}$ instead describe morphisms and extension classes
+of sheaves on the whole variety.
+Twisting by $\mathcal O_X(kH)$ replaces $q=\deg_H R$ by $q+12k$, and
+canonical duality $R\mapsto R^D:=\mathcal Hom_S(R,\omega_S)$, with
+$\omega_S=\mathcal O_S(H)$, replaces it by $12-q$ and preserves $\chi$.
+Each charge sector therefore has a representative with $0\leq q\leq6$;
+we call it the normalized representative, and its image under canonical
+duality the canonically dual representative.
+The needed section bounds are
+\begin{equation}
+ \deg_H(R)\leq6\ \Longrightarrow\ h^0(S,R)\leq2,
+ \qquad
+ \deg_H(R)\leq5\ \Longrightarrow\ h^0(S,R)\leq1.
+ \label{syn:eq:spinor-section-bounds}
+\end{equation}
+
+\begin{lemma}[Gonality implies both section bounds]
+\label{syn:spinor:gonality-criterion}
+Every integral normal hyperplane section $S$ of $X$ satisfies
+\eqref{syn:eq:spinor-section-bounds}.
+\end{lemma}
+\begin{proof}
+Given a rank-one reflexive sheaf $R$, choose a general smooth hyperplane
+curve $C$ avoiding the finitely many singular points of $S$ and the
+non-locally-free points of $R$. Bertini guarantees such choices.
+This is a smooth complete-intersection curve of degrees $2,2,3$ in
+$\mathbb P^4$. The complete-intersection gonality bound of
+\cite[Exercise~4.12]{LazarsfeldLinearSeries} gives
+$\operatorname{gon}(C)\geq(2-1)\cdot2\cdot3=6$.
+Here gonality is the minimum degree of a nonconstant map to
+$\mathbb P^1$. The restriction $R|_C$ is a line bundle of degree
+$d=\deg_H(R)$. For $d\leq6$, a section of $R(-H)$ is impossible
+because its degree $d-12$ is negative. Thus restriction injects
+$H^0(S,R)$ into $H^0(C,R|_C)$.
+Any line bundle of degree at most five with two sections gives a pencil
+of degree at most five after deleting the base divisor, contradicting
+gonality. If a degree at most six line bundle had three sections,
+subtracting any point would leave two sections at degree at most five,
+again impossible.
+\end{proof}
+
+\begin{lemma}[Clifford index of the hyperplane curve]
+\label{syn:cubic:clifford-four}
+A smooth complete-intersection curve $C$ of type $(2,2,3)$ in
+$\mathbb P^4$ has Clifford index four.
+\end{lemma}
+\begin{proof}
+Adjunction gives genus $13$, degree $12$ and
+$\omega_C=\mathcal O_C(2H)$. Its gonality is at least six by the
+complete-intersection gonality bound. Recall that the Clifford index
+of a special line bundle $B$ with $h^0(B),h^1(B)\geq2$ is
+$\deg B-2(h^0(B)-1)$; the curve's index is their minimum.
+Suppose the minimum were $c\leq3$. A bundle computing it and its
+canonical dual have no base points, since removing one would lower
+the index. Choose the one of degree $d\leq g-1=12$, and write
+$h^0(B)=r+1$. Classical Clifford's theorem gives $c\geq0$,
+so $2r\leq d=2r+c\leq2r+3$.
+If $r=1$, this gives a pencil of degree at most five, impossible.
+
+For $r\geq2$, the complete linear series of $B$ maps $C$ to a
+nondegenerate curve in $\mathbb P^r$. This map has some degree
+$\delta$. If $\delta=2$, the image has degree at most $r+1$ and
+normalization of genus at most one by Castelnuovo. Composing its
+degree at most two pencil with the double cover would give a pencil
+on $C$ of degree at most four. If $\delta\geq3$, the inequalities
+$\delta r\leq d\leq2r+3$ imply $\delta=3$, $r=2$ or $3$; the
+image is then a rational normal curve and gives a degree-three pencil.
+Thus the map is birational.
+
+For $r=3,4,5,6$, Castelnuovo's maximum genera at the respective
+largest degrees $9,11,12,12$ are $12,12,10,7$, all less than $13$.
+Larger $r$ is excluded by $2r\leq d\leq12$.
+For $r=2$, a plane image of degree at most six has genus at most ten.
+The only remaining possibility is a plane septic; its arithmetic genus
+is fifteen, so a genus-thirteen normalization requires a singular
+point. Projection from that point gives a pencil of degree at most
+$7-2=5$, again impossible.
+We have proved Clifford index at least four. The complete-intersection
+resolution gives five sections of $\mathcal O_C(H)$, of degree twelve;
+its canonical
+dual is itself. Its index is $12-2\cdot4=4$, proving equality.
+\end{proof}
+
+\begin{proposition}[Primitive D4 Euler bounds and all polar zeros]
+\label{syn:cubic:all-polar-zeros}
+Let $F$ be a rank-one torsion-free sheaf on a hyperplane support of
+$X$, and suppose its surface degree $q=\deg_H(F)$, defined before
+\eqref{syn:eq:spinor-section-bounds}, lies in $\{0,\ldots,6\}$.
+Then its Euler characteristic has the following bounds:
+\[
+\begin{array}{c|rrrrrrr}
+q&0&1&2&3&4&5&6\\\hline
+\chi(F)\text{ upper bound}&7&5&4&4&3&3&4.
+\end{array}
+\]
+Consequently the nine polar positions
+\[
+\begin{gathered}
+ (1,59/24),\quad (2,17/6),\quad(2,11/6),\quad(3,17/8),\\
+ (4,7/3),\quad(4,4/3),\quad(5,59/24),\quad(5,35/24),\quad(6,5/2)
+\end{gathered}
+\]
+have empty large-volume sheaf moduli spaces and hence zero indices.
+Here each pair denotes $(\mu,\widehat q_0)$ in the conventions of
+\eqref{syn:D4-series}. No BMT inequality is used.
+\end{proposition}
+\begin{proof}
+Normality follows from Lemma~\ref{syn:spinor:normal-supports}.
+Put $R=F^{**}$ and $\ell=\operatorname{length}(R/F)$, so
+$\chi(F)=\chi(R)-\ell$ and both sheaves have the same degree.
+It suffices to prove the table for the reflexive hull $R$, whose degree
+is still $q$.
+
+Choose a general smooth hyperplane curve avoiding the singular and
+non-locally-free points. The restriction has genus thirteen and
+Clifford index four by Lemma~\ref{syn:cubic:clifford-four}.
+Lemma~\ref{syn:spinor:gonality-criterion} gives $h^0(R)\leq1$ for $q\leq5$ and
+$h^0(R)\leq2$ for $q=6$.
+
+If $h^0(R)=0$, restriction injects the sections of its canonical dual
+$R^D$ into those of a line bundle of degree $12-q$ on the curve.
+For $q>0$ the restriction kernel has negative degree. For $q=0$,
+a section of the degree-zero kernel $R^*$ would force $R$ to be
+trivial, contradicting $h^0(R)=0$. Clifford index four gives
+\[
+ \chi(R)\leq h^0(R^D)
+ \leq \left\lfloor\frac{12-q-4}{2}\right\rfloor+1.
+\]
+These values are $5,4,4,3,3,2,2$. The inequality is automatic if
+there is at most one section; otherwise the degree is at most $g-1$
+and Riemann--Roch gives at least two first cohomology classes, so the
+definition of Clifford index applies.
+
+If $h^0(R)>0$ and $q=0$, the section vanishes on an effective Weil
+divisor of degree zero, which is empty since $H$ is ample; reflexivity
+extends the resulting isomorphism across finitely many points, so
+$R=\mathcal O_S$ and $\chi(R)=7$.
+For $1\leq q\leq5$, the unique section expresses $R$ as
+$\mathcal O_S(D)$ for an effective Weil divisor $D$.
+The reflexive ideal $\mathcal O_S(-D)$ is maximal Cohen--Macaulay;
+its quotient defines a pure Cohen--Macaulay curve scheme on $S$.
+Since $h^0(\mathcal O_S(H))=6$, the sections of $\mathcal O_S(H)$ are
+the linear forms on $\mathbb P^5\supset S$, and canonical-dual
+sections are exactly the linear forms vanishing on this scheme. At
+degree one it spans at least a line, giving at most four independent
+such forms. At degrees two and three it cannot be contained
+scheme-theoretically in a line, since a pure curve subscheme of a
+line has degree one; hence at most three independent forms vanish on it.
+At degrees four and five it cannot be planar, since a pure plane
+curve of degree greater than three would force both quadrics and the
+cubic to vanish on its plane, placing a plane in $X$; this is
+impossible because every surface in $X$ has class $kH$ and degree
+$12k$. Thus at most two independent forms vanish on it in these degrees.
+Adding the one section of $R$ gives the bounds $5,4,4,3,3$.
+For $q=6$, gonality bounds both $R$ and $R^D$ by two sections,
+so $\chi(R)\leq4$.
+
+Subtracting the point-defect length gives the same bounds for $F$.
+The dictionary \eqref{syn:surface-character-dictionary} and the charge
+formulas give
+\[
+ \mu\equiv q\pmod{12},\qquad
+ \widehat q_0=\chi(F)-\frac52-\frac{(q-6)^2}{24}.
+\]
+Lemma~\ref{syn:primitive-surface-reduction} covers every pure sheaf
+with $\operatorname{ch}_1=H$, and twisting and
+canonical duality of the reflexive hull
+(Corollary~\ref{syn:surface-euler-bounds}) bring every $\mu$ to
+$0\leq q\leq6$. Comparing the allowed polar Euler characteristics with
+the table gives precisely the nine stated empty positions.
+\end{proof}
+
+For the stability statements below, $b\in\mathbb R$ twists Chern
+characters by $e^{-bH}$, and $w$ is the second real tilt-stability
+coordinate, with admissible region $w>b^2/2$
+\cite[Appendix~A.7]{Alexandrov:2023zjb}. Equivalently the positive
+tilt parameter has square $2w-b^2$. These coordinates describe
+stability conditions; the ratios $x,\alpha$ used later label charges.
+
+\begin{proposition}[Primitive rank-zero sheaf estimate]
+\label{syn:spinor:sharp-rankzero-bound}
+Let $G$ be a pure two-dimensional sheaf on $X$ with
+$\operatorname{ch}_1(G)=H$, and write
+$d=H\operatorname{ch}_2(G)$, $e=\operatorname{ch}_3(G)$. Then
+\begin{equation}
+ e\leq\frac{d^2}{24}+\frac12.
+ \label{syn:eq:spinor-sharp-rankzero-bound}
+\end{equation}
+For this rank-zero character, the Bayer--Macr\`i--Toda (BMT)
+quadratic form \cite{Bayer:2011xb} is
+\[
+ Q_{b,w}(G):=2\kappa^2\left(w-\frac d\kappa b\right)
+                  +4d^2-6\kappa e,\qquad \kappa=H^3=12.
+\]
+It is therefore nonnegative on the entire line of slope $d/12$ whose
+intersections with $w=b^2/2$ have separation one, regardless of tilt
+semistability on that line.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{syn:primitive-surface-reduction}, write $G=i_*F$.
+Replacing $F$ by its reflexive hull raises $e$ by the nonnegative
+point-defect length, without changing $d$, so it suffices to bound
+the hull.
+
+For a rank-one reflexive surface sheaf of degree $q$, canonical duality
+preserves its Euler characteristic and replaces $q$ by $12-q$.
+In threefold characters it sends $(d,e)$ to $(-d,e)$, with
+$d=q-6$ and $e=\chi-5$. A twist by $kH$ sends these to
+$(d+12k,e+kd+6k^2)$. Both operations preserve $e-d^2/24$.
+We may consequently normalize $0\leq q\leq6$. The upper bounds of
+Proposition~\ref{syn:cubic:all-polar-zeros} are no larger than
+\[
+ \left\lfloor\frac{(q-6)^2}{24}+\frac{11}{2}\right\rfloor
+ =7,6,6,5,5,5,5\quad(q=0,\ldots,6).
+\]
+This proves the charge estimate.
+Finally, substituting the width-one line
+$w=(d/\kappa)b+1/8-d^2/(2\kappa^2)$ into the displayed quadratic form gives
+\[
+ Q_{b,w}(G)=\frac{\kappa^2}{4}+3d^2-6\kappa e\geq0.
+\]
+This proves the stated inequality on the width-one line; it is the
+primitive rank-zero sheaf estimate required in
+\cite[Appendix~A.7, Remark~3(i)]{Alexandrov:2023zjb}.
+\end{proof}
+
+The same bounds extend to torsion-free sheaves of surface degree up
+to twelve:
+
+\begin{corollary}[Euler bounds in every surface degree]
+\label{syn:surface-euler-bounds}
+Let $A$ be a rank-one torsion-free sheaf on a hyperplane section $S$
+of $X$ with $q=\deg_H(A)\in\{0,\ldots,12\}$. Then
+\[
+ \chi(A)\leq U_{\min(q,12-q)},\qquad
+ (U_0,U_1,\ldots,U_6)=(7,5,4,4,3,3,4).
+\]
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{syn:spinor:normal-supports}, $S$ is integral and normal.
+The reflexive hull $R=A^{**}$ has the same degree, and
+$\chi(R)=\chi(A)+\operatorname{length}(R/A)\geq\chi(A)$. If $q>6$,
+replace $R$ by its canonical dual, which is reflexive of degree
+$12-q$ with the same Euler characteristic. Only the reflexive hull is
+dualized. Proposition~\ref{syn:cubic:all-polar-zeros} now applies.
+\end{proof}
+
+\subsection{The Bogomolov inequality and rank-two Chern characters}
+\label{syn:bogomolov-preliminaries}
+For a torsion-free sheaf $U$ of positive rank, slope stability is
+measured with respect to $H$, using the normalized slope
+$\mu_H(U)=H^2c_1(U)/(12\operatorname{rk}U)$, with $H^3=12$.
+Stability requires every subsheaf of smaller positive rank to have
+strictly smaller slope; semistability permits equality.
+For rank $r$, the discriminant is
+$\overline\Delta_H(U)=(H^2c_1(U))^2-2rH^3\,H\operatorname{ch}_2(U)$.
+Classical Bogomolov states $\overline\Delta_H(U)\geq0$ for
+slope-semistable torsion-free sheaves. Its equality case gives the
+following common input for the curve and rank-two arguments.
+
+\begin{lemma}[Strict discriminant inequality on $X$]
+\label{syn:ranktwo-tilt-exclusion}
+If $U$ is a slope-stable torsion-free sheaf of rank $r>1$ on $X$, then
+\[
+ \overline\Delta_H(U)>0.
+\]
+\end{lemma}
+\begin{proof}
+Classical Bogomolov gives a nonnegative discriminant. Suppose it is
+zero. The reflexive hull $U^{**}$ is still slope-stable. The quotient
+$U^{**}/U$ has dimension at most one and an effective curve cycle, so
+$H\operatorname{ch}_2(U^{**})\geq H\operatorname{ch}_2(U)$, while $c_1$ is
+unchanged. Thus the hull's discriminant is at most that of $U$.
+Bogomolov forces it to be zero as well. Because $\operatorname{Pic}(X)=\mathbb ZH$, one has
+$\overline\Delta_H(U^{**})=12H(c_1(U^{**})^2-2r\operatorname{ch}_2(U^{**}))$.
+Thus its vanishing is the usual intersection-discriminant equality.
+The equality case makes this stable reflexive sheaf locally free and
+projectively flat: the induced connection on its projective bundle is flat \cite[Corollary~3]{BandoSiu1994}; see also the equality
+argument in \cite[proof of Theorem~5.1]{LLMS2018}. The Lefschetz theorem
+makes the smooth complete intersection $X$ simply connected, so this
+projective connection has trivial monodromy. Its projective bundle is trivial, so
+$U^{**}\simeq L^{\oplus r}$ for a line bundle $L$. This contradicts
+slope stability when $r>1$.
+\end{proof}
+
+\begin{lemma}[The third Chern class and point singularities]
+\label{syn:ranktwo-local-ext}
+Let $R$ be reflexive of rank two with $c_1(R)=H$, and put
+$d=H\operatorname{ch}_2(R)$, $e=\operatorname{ch}_3(R)$. Then
+\begin{equation}
+ \operatorname{length}\mathcal{E}xt^1(R,\mathcal O_X)=2e-d+2=c_3(R)\geq0.
+ \label{syn:eq:ranktwo-local-ext-length}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a smooth threefold a reflexive sheaf has local projective dimension
+at most one, and $\mathcal{E}xt^1(R,\mathcal O_X)$ is supported at its
+finitely many singular points.  Write $R^*=\mathcal Hom(R,\mathcal O_X)$
+for the sheaf dual. The derived dual
+$\mathrm R\mathcal Hom_X(R,\mathcal O_X)$ also records higher local
+Ext sheaves. Rank two and $\det R=\mathcal O_X(H)$ give
+$R^*\cong R(-H)$.  In the Grothendieck group, the derived dual
+therefore satisfies
+\[
+ [\mathrm R\mathcal Hom_X(R,\mathcal O_X)]=[R(-H)]-[\mathcal{E}xt^1(R,\mathcal O_X)].
+\]
+Here $\mathcal{E}xt^1$ is the local Ext sheaf supported at the singular
+points; its length $\ell$ is a nonnegative integer. It is distinct
+from the global extension group used in the universal extension.  Comparing third Chern
+characters gives $-e=e-d+2-\ell$, since $H^3=12$.
+Hence $\ell=2e-d+2$.  The Chern-character identity with
+$Hc_2(R)=6-d$ gives the same number as $c_3(R)$.
+\end{proof}
+
+\input{appendices/C_low_degree_wall_input}
+
+\input{appendices/C_rigid_presentations}
+
+\input{appendices/C_unit_d4_indices}
+
+\input{appendices/C_conic_completeness}
+
+\input{appendices/C_cubic_index}
+
+\subsection{The spinor sector}
+\label{cyc:appendices-C-global-proofs:subsection:24096}
+With $X=\mathcal T\cap\{G_3=0\}$ as in the cubic sector, write $Q_\lambda$
+for the quadric at parameter $\lambda$ in the pencil of linear
+combinations of the two quadratic equations. A generic pencil has seven singular members:
+its determinant has degree seven, and its roots are simple. Each has
+rank six and a vertex outside $\mathcal T$, since a vertex in $\mathcal T$ would make
+$\mathcal T$ singular. Projection from that vertex identifies the quadric
+with a cone over a smooth quadric fourfold. There are two families
+of maximal $\PP^3$ generators, each parametrized by $\PP^3$.
+Their intersections with $X$ are canonical degree-six, genus-four
+curves, obtained as complete intersections of a quadric and a cubic
+inside the generator. Thus the family of these canonical curves consists of
+fourteen copies of $\PP^3$, one for each singular member and ruling, and has signed Euler characteristic $-56$.
+
+For a fixed singular quadric and a choice of ruling, its positively
+normalized rank-two spinor sheaf restricts to a globally generated bundle $V$
+on $X$, with determinant $\mathcal O_X(H)$ and four global sections.
+Away from the cone vertex, this sheaf is the pullback of a spinor
+bundle on $Q^4\simeq\operatorname{Gr}(2,4)$. The two base bundles are
+the dual tautological subbundle and the tautological quotient bundle,
+both of rank two \cite{AddingtonSpinor}. The vertex lies outside
+$X$, so the restriction is locally free. Choose a two-dimensional section space
+$W\subset H^0(X,V)$. The quotient
+\begin{equation}
+ 0\longrightarrow W\otimes\mathcal O_X
+ \longrightarrow V\longrightarrow i_*F\longrightarrow0
+ \label{syn:eq:spinor-D4-presentation}
+\end{equation}
+is supported on a hyperplane surface $i:S\hookrightarrow X$, which is
+integral by Lemma~\ref{syn:spinor:normal-supports}. The presentation makes $F$ pure, meaning
+that it has no subsheaf supported in smaller dimension. Its rank on
+$S$ is one, so $F$ and its point-defect kernels are stable sheaves.
+Its parameter space is $\operatorname{Gr}(2,4)\simeq Q^4$, of
+dimension four and Euler characteristic six. On a smooth surface,
+$F\simeq\mathcal O_S(E)$ for one of the ruling classes, with
+$H E=6$, $E^2=0$ and $\chi(F)=4$. In this representative
+$q_1=H\operatorname{ch}_2(i_*F)=0$, so $\mu=6$ in
+\eqref{syn:D4-charges}, and $\widehat q_0=\chi(F)-60/24=3/2$.
+The fourteen parameter spaces consequently have Euler characteristic
+$14\cdot6=84$.
+For the point quotients below, $k_p$ denotes the skyscraper sheaf of
+length one supported at $p$. In the notation $\PP(V^*)$, a point of
+the fiber is a line in $V_p^*$, equivalently a one-dimensional quotient
+of $V_p$.
+
+\begin{proposition}[Spinor point-quotient parameter spaces]
+\label{syn:wall:spinor-euler}
+Fix one of the fourteen spinor bundles $V$ above, and write
+$G=i_*F$ for the quotient in \eqref{syn:eq:spinor-D4-presentation}.
+The parameter space $\mathcal Q_V$ of pairs consisting of its section
+plane $W$ and a length-one quotient $G\twoheadrightarrow k_p$ is a
+$\PP^2$ bundle over $\PP(V^*)\to X$. It is smooth of dimension six,
+with $\chi(\mathcal Q_V)=6\chi(X)=-864$. The sum of the ordinary
+Euler characteristics for the fourteen choices is $-12096$.
+\end{proposition}
+\begin{proof}
+Choose $p\in X$ and a quotient $\ell:V_p\twoheadrightarrow\mathbb C$,
+a $\mathbb P^1$ choice. Since $V$ is globally generated, composing
+$H^0(X,V)\to V_p$ with $\ell$ gives a surjection whose kernel has
+dimension three. The quotient descends through $G$ precisely when
+$W$ lies in this kernel, so the choices are
+$\operatorname{Gr}(2,3)\simeq\mathbb P^2$. Consequently $\mathcal Q_V$
+is a $\mathbb P^2$ bundle over $\mathbb P(V^*)\to X$, smooth of
+dimension six, and
+\begin{equation}
+ \chi(\mathcal Q_V)=3\cdot2\chi(X)=-864,\qquad
+ 14\chi(\mathcal Q_V)=-12096.
+ \label{syn:eq:unused-polar-Quot-Euler}
+\end{equation}
+
+This parameter space includes the extra choices at non-locally-free
+surface sheaves. A quotient $F\twoheadrightarrow k_p$ is parametrized
+by $\mathbb P\operatorname{Hom}(F,k_p)$: a point when $F$ is locally
+free, but a $\mathbb P^1$ when $F$ has two local generators. The latter
+occurs when the support hyperplane cuts the pencil quadric in rank
+four and $p$ lies on its vertex line. For fixed $p$, ordinary
+point-on-support incidence is a tangent hyperplane section of $Q^4$,
+a nodal quadric threefold with Euler characteristic
+$1+\chi(Q^2)=5$. The true quotient space replaces its vertex by
+$\mathbb P^1$, increasing the Euler characteristic to six. Locally this
+is the small resolution of the node; the global bundle calculation
+above also establishes smoothness and dimension.
+\end{proof}
+
+In the next proof, $\operatorname{Ext}^1$ is the tangent space
+to sheaf deformations and $\operatorname{Ext}^2$ contains their
+obstructions.
+
+\begin{proposition}[Smooth components from the spinor presentations]
+\label{syn:wall:spinor-components}
+For the spinor bundles above, the Grassmannian of sheaves $G=i_*F$
+and the point-quotient parameter space $\mathcal Q_V$ identify with
+smooth proper components of the stable-sheaf moduli spaces containing
+these presentations. Their complex dimensions are four and six,
+respectively. Thus these fourteen components contribute $84$ to the
+leading spinor index and $-12096$ to its length-one-defect index.
+\end{proposition}
+\begin{proof}
+First, $V$ is rigid and simple. The projection
+$\pi:\mathcal T\to Q^4$ is a double cover with
+$\pi_*\mathcal O_{\mathcal T}=\mathcal O_{Q^4}\oplus\mathcal O_{Q^4}(-1)$.
+For a positively normalized spinor bundle $\Sigma$ on $Q^4$,
+$\operatorname{End}(\Sigma)$ has only its scalar cohomology in degree
+zero, and $\operatorname{End}(\Sigma)(-1)$ is acyclic. These are the
+standard spinor cohomology vanishings \cite{Ottaviani1988}; on
+$Q^4\simeq\operatorname{Gr}(2,4)$ they also follow directly from the
+tautological bundles. Therefore $\pi^*\Sigma$ is exceptional on $\mathcal T$,
+meaning that its only self-extension is the scalar endomorphism in
+degree zero.
+Since $X$ is anticanonical in $\mathcal T$, its restriction $V$ has
+\begin{equation}
+\label{cyc:appendices-C-global-proofs:equation:5}
+ \operatorname{Ext}^i_X(V,V)=
+ \begin{cases}\mathbb C,&i=0,3,\\0,&i=1,2,\end{cases}
+ \qquad H^0(X,V)=\mathbb C^4,\qquad H^{i>0}(X,V)=0.
+\end{equation}
+The same cohomology shows $H^0(X,V(-1))=0$; together with
+$\operatorname{Pic}(X)=\mathbb ZH$ this gives slope stability of $V$.
+Here Ext groups of surface sheaves are computed after pushforward to
+$X$. Put $B=W\otimes\mathcal O_X$. The presentation gives
+$H^0(G)=\mathbb C^2$, $H^1(G)=0$, and $H^2(G)=\mathbb C^2$.
+Applying $\operatorname{Hom}(V,-)$ gives
+$\operatorname{Hom}(V,G)=\mathbb C$ and
+$\operatorname{Ext}^1(V,G)=0$, since
+$\operatorname{Ext}^{i}(V,B)=W\otimes H^{3-i}(X,V)^*=0$ for
+$i=0,1,2$ by Calabi--Yau duality.
+In the sequence obtained by applying $\operatorname{Hom}(-,G)$,
+the map from $\operatorname{Hom}(V,G)$ to
+$\operatorname{Hom}(B,G)$ is zero: its generator is the quotient map,
+whose composition with $B\hookrightarrow V$ is zero. Therefore
+$\operatorname{Ext}^1(G,G)\simeq\operatorname{Hom}(B,G)=\mathbb C^4$.
+The universal extension determined by
+$\operatorname{Ext}^1(G,\mathcal O_X)\simeq\mathbb C^2$ recovers
+$V$ and $W$. Hence the Grassmannian has no identifications or missing
+infinitesimal deformations in this component.
+
+For the point defect, put $A=\ker(V\twoheadrightarrow k_p)$.
+The stable rank-two sheaf $A$ has $h^0(A)=3$ and no higher
+cohomology. At the point $p$, its local module is
+$\mathcal O_{X,p}\oplus\mathfrak m_p$, where $\mathfrak m_p$ is
+the maximal ideal. Resolving $\mathfrak m_p$ by the Koszul resolution of the smooth
+threefold point and using $\operatorname{Ext}^1(V,V)=0$ gives
+\begin{equation}
+\label{cyc:appendices-C-global-proofs:equation:6}
+ 0\longrightarrow\mathbb C\longrightarrow
+ \operatorname{Ext}^1(A,A)\longrightarrow\mathbb C^3
+ \longrightarrow0.
+\end{equation}
+Consequently the smooth dimension-four space
+$\operatorname{Quot}(V,1)=\PP(V^*)$ accounts for all infinitesimal
+deformations of $A$ in its component. Here $\operatorname{Quot}(V,1)$
+parametrizes length-one quotient sheaves of $V$. Its point quotient is recovered
+uniquely because $\operatorname{Hom}(A,V)=\mathbb C$.
+
+Put $G'=i_*\ker(F\twoheadrightarrow k_p)$. Then
+$h^0(G')=1$, $h^1(G')=0$, $h^2(G')=2$, and its presentation is
+$0\to\mathcal O_X^2\to A\to G'\to0$. Calabi--Yau duality and
+the cohomology of $A$ imply
+$\operatorname{Ext}^1(A,\mathcal O_X)=
+\operatorname{Ext}^2(A,\mathcal O_X)=0$.
+The first application of $\operatorname{Hom}(A,-)$ to
+$0\to\mathcal O_X^2\to A\to G'\to0$ gives
+$\operatorname{Ext}^1(A,G')\simeq\operatorname{Ext}^1(A,A)$.
+As for $G$, the generator of $\operatorname{Hom}(A,G')$ has zero
+composition with $\mathcal O_X^2\hookrightarrow A$. Applying $\operatorname{Hom}(-,G')$ therefore gives
+\begin{equation}
+\label{cyc:appendices-C-global-proofs:equation:7}
+ 0\longrightarrow\mathbb C^2\longrightarrow
+ \operatorname{Ext}^1(G',G')\longrightarrow\mathbb C^4
+ \longrightarrow0.
+\end{equation}
+Thus the tangent dimension is six, exactly the dimension of the smooth
+Quot parameter space constructed above. The universal extension by
+$\operatorname{Ext}^1(G',\mathcal O_X)\simeq\mathbb C^2$ recovers
+$A$ and its two-dimensional section space. This identifies the
+parameter spaces with moduli components, including at the exceptional
+quotient fibers. Each parameter space is smooth, proper and
+irreducible of dimension $n=4$ or $6$, and functorial recovery makes
+its map to the separated moduli space injective; its image is
+therefore closed of dimension $n$. The tangent spaces computed above
+have dimension $n$ at every image point, so the moduli space is smooth
+of dimension $n$ there and the image is a connected component. A
+bijective proper morphism onto a smooth variety in characteristic
+zero is an isomorphism by Zariski's Main Theorem. The fourteen choices are distinct, since
+the section zero-loci recover the singular quadric and its ruling;
+a generator cannot lie in two pencil members without lying in $\mathcal T$,
+which has no $\PP^3$ for a generic pencil. Their dimension is even, so the
+Behrend sign is positive and their index is
+\eqref{syn:eq:unused-polar-Quot-Euler}.
+\end{proof}
+
+To prove completeness, we fill point defects, bound their length and
+reconstruct the spinor bundle from a universal extension. This argument
+allows singular supports and singular degree-six zero curves.
+\begin{theorem}[Completeness of both spinor sectors on normal supports]
+\label{syn:spinor:global-reduction}
+Let $X=\mathcal T\cap\{G_3=0\}\subset\mathbb P^6$ be smooth, with
+$\mathcal T=Q_1\cap Q_2$ smooth; its pencil then has exactly seven singular
+members, each of rank six. Let $S\in|H|$ be any hyperplane support, which is integral and normal by
+Lemma~\ref{syn:spinor:normal-supports}. Then every rank-one torsion-free sheaf
+$F$ on $S$ with $\deg_H(F)=6$ and $\chi(F)=4$ belongs to the leading
+spinor family. Every such sheaf with $\chi(F)=3$ is the kernel of a
+length-one quotient of a sheaf in that leading family.
+Consequently the fourteen spinor components and
+their length-one Quot spaces exhaust the two charge sectors, yielding
+$\Omega_{1,6}(3/2)=84$ and $\Omega_{1,6}(1/2)=-12096$ with the virtual
+weights of Propositions~\ref{syn:wall:spinor-euler}
+and~\ref{syn:wall:spinor-components}.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{syn:spinor:gonality-criterion} establishes
+\eqref{syn:eq:spinor-section-bounds} for every such normal surface.
+On the normal surface, put $R=F^{**}$ and
+$\ell=\operatorname{length}(R/F)$. This length is finite. The canonical
+dual $R^D=\mathcal Hom_S(R,\omega_S)$ is again rank-one reflexive,
+of degree $12-6=6$, since $\omega_S=\mathcal O_S(H)$.
+Serre duality and \eqref{syn:eq:spinor-section-bounds} give
+$h^0(R),h^2(R)\leq2$, hence $\chi(R)\leq4$.
+If $\chi(F)=4$, it follows that $\ell=0$ and
+$h^0(F)=h^2(F)=2$, $h^1(F)=0$. In particular $F$ is reflexive.
+If $\chi(F)=3$, then $\ell=0$ or one. The latter case is the required
+length-one defect of a reflexive sheaf with Euler characteristic four.
+It remains to classify the reflexive case and exclude Euler
+characteristic three.
+
+For reflexive $F$ with Euler characteristic three, either $h^2(F)=2$
+already, or canonical duality replaces $F$ by $F^D$ with that property.
+Indeed $h^0(F)+h^2(F)\geq3$ and both terms are at most two. Reflexive
+sheaves on the normal Gorenstein surface are maximal Cohen--Macaulay;
+canonical duality reverses their cohomology and preserves Euler
+characteristic. Thus in both cases under consideration it suffices to
+handle a reflexive $F$ with $h^2(F)=2$.
+
+Put $G=i_*F$, where $i:S\hookrightarrow X$. The universal extension is
+\begin{equation}
+ 0\longrightarrow\mathcal O_X^2\longrightarrow A
+ \longrightarrow G\longrightarrow0.
+ \label{syn:eq:spinor-universal-extension}
+\end{equation}
+The term universal means that its two extension classes form a basis of
+$\operatorname{Ext}^1_X(G,\mathcal O_X)
+=H^0(S,F^D)=\mathbb C^2$. The two sections of $F^D$ have no common
+divisorial zero: dividing out such a positive-degree effective Weil
+divisor would produce a rank-one reflexive sheaf of degree at most
+five with two sections, contrary to \eqref{syn:eq:spinor-section-bounds}.
+At the generic point of every curve on $S$, the surface is regular and
+$F$ is a line bundle; one extension class is therefore a local unit.
+The elementary presentation over the ambient regular local ring shows
+that $A$ is locally free there. It is also locally free away from $S$
+and at the generic point of $S$.
+At closed points, $G$ has depth two and the depth lemma gives
+$\operatorname{depth}A\geq2$. These facts imply that $A$ is reflexive
+of rank two on the smooth threefold.
+
+Write $x=\operatorname{ch}_3(A)$. The sheaf $G$ has
+$\operatorname{ch}_1(G)=H$, $H\operatorname{ch}_2(G)=6-H^3/2=0$ and
+$\chi(G)=\operatorname{ch}_3(G)+c_2(X)H/12
+=\operatorname{ch}_3(G)+5$. Hence
+\[
+ \operatorname{rk}A=2,\quad c_1(A)=H,\quad
+ Hc_2(A)=6,\quad x=\chi(F)-5.
+\]
+Lemma~\ref{syn:ranktwo-local-ext}, with $d=0$ and $e=x$, gives
+\[
+ \operatorname{length}\mathcal Ext_X^1(A,\mathcal O_X)=2x+2=c_3(A).
+\]
+For $\chi(F)=3$ this length would be $-2$, a contradiction. That
+excludes the reflexive Euler-characteristic-three case (and its
+canonical dual). For $\chi(F)=4$ it is zero, so
+$T=\mathcal Ext_X^1(A,\mathcal O_X)=0$. Auslander--Buchsbaum on the smooth threefold shows
+that $A$ is locally free.
+
+In this leading case, \eqref{syn:eq:spinor-universal-extension} gives
+$h^0(A)=4$. Also $h^0(A(-H))=0$, since $F(-H)$ has negative degree
+and cannot have a section. With $\operatorname{Pic}(X)=\mathbb ZH$,
+no nonzero section of $A$ can have a divisorial zero. Its zero scheme
+$E$ is consequently a locally complete intersection curve of degree
+$Hc_2(A)=6$; it is nonempty because this degree is nonzero. Adjunction
+gives $\omega_E=\mathcal O_E(H)$ and arithmetic genus four. The section
+sequence gives $h^0(I_E(H))=3$, so its scheme-theoretic linear span
+is $\Lambda\simeq\mathbb P^3$.
+
+We can identify this curve without assuming that it is reduced or
+irreducible. If the restrictions of $Q_1,Q_2$ to $\Lambda$ were
+independent with no common factor, their intersection would be a
+degree-four curve and could not contain $E$. If they shared a linear
+factor, their intersection is a plane with a residual line, including
+the possible embedded-line case. Cutting by the cubic gives a plane
+cubic and at most one residual line, of total degree at most four.
+More explicitly, if their ideal is $L(\ell_1,\ell_2)$, the quotient
+onto the plane $L=0$ has kernel $\mathcal O_{\ell_1=\ell_2=0}(-1)$;
+the cubic does not vanish identically on the plane, since $X$ contains
+no plane. This proves the degree bound even in the embedded case.
+The restrictions cannot both vanish, since a smooth intersection of
+two quadrics in $\mathbb P^6$ has no $\mathbb P^3$: such a divisor
+would have degree one, contrary to $\operatorname{Pic}(\mathcal T)=\mathbb ZH$
+and $H^4|_{\mathcal T}=4$.
+
+Thus the restrictions are proportional, and $\Lambda$ lies on a pencil
+member $Q_\lambda$. A smooth quadric in $\mathbb P^6$ contains no
+$\mathbb P^3$, so $Q_\lambda$ is singular, hence of rank six, and
+$\Lambda$ is one of its maximal generators. For $\mu\neq\lambda$ the
+quadric surface $\mathcal T\cap\Lambda=Q_\mu\cap\Lambda$ is proper, since $\mathcal T$
+contains no $\mathbb P^3$. The cubic cannot vanish identically on a
+component of this quadric surface: that would place a surface of degree at most two in
+$X$, contrary to $\operatorname{Pic}(X)=\mathbb ZH$ and degree $12$
+for its primitive divisor. Thus the intersection is proper.
+Its intersection with $X$ is a $(2,3)$ complete intersection
+of degree six and genus four. The inclusion of $E$ in this complete intersection is equality.
+The surjection from the complete intersection's structure sheaf to
+$\mathcal O_E$ has a zero-dimensional kernel because their degrees
+agree. Their equal Euler characteristics make the length of this
+kernel zero.
+Since $\operatorname{Ext}^1(I_E(H),\mathcal O_X)\simeq
+H^1(\omega_E)^*=\mathbb C$, there is a unique nonsplit
+Hartshorne--Serre extension of $I_E(H)$ by $\mathcal O_X$, and the
+locally free $A$ is nonsplit. The spinor bundle attached to this
+generator's ruling is such an extension: its sections, pulled back
+from the dual tautological rank-two subbundle on
+$\operatorname{Gr}(2,4)$ through the cone,
+vanish exactly on $X\cap\Lambda$ for $\Lambda$ in that ruling.
+Therefore $A$ is that spinor bundle, and
+\eqref{syn:eq:spinor-universal-extension} is its leading presentation.
+This proves both classifications.
+\end{proof}
+
+\input{appendices/C_ranktwo_exclusion}
+
+\input{appendices/C_low_degree_d4_indices}
+
+\subsection{The precise wall-crossing range and correction terms}
+\label{cyc:appendices-C-global-proofs:subsection:41760}
+Only in the wall formulas of this appendix, $Q$ denotes the integer
+curve degree called $d$ in the main text; it is not the exponentiated
+large-volume coordinate of \eqref{syn:GV-conversion}.
+When needed below, that large-volume coordinate is written $Q_{\rm LR}$.
+We write $\operatorname{PT}(Q,m)$ for the stable-pair invariant of
+curve degree $Q$ and Euler characteristic $m$. For the variables
+$x=Q/12$ and $\alpha=-3m/(2Q)$ in \eqref{syn:D4-representative}, the
+wall theorem of \cite[Appendix~A.7]{Alexandrov:2023zjb} applies when $\alpha>f(x)$,
+where
+\begin{equation}
+ f(x)=\begin{cases}
+ x+\frac12,&0<x<1,\\
+ \sqrt{2x+\frac14},&1\leq x<\frac{15}{8},\\
+ \frac23x+\frac34,&\frac{15}{8}\leq x<\frac94,\\
+ \frac13x+\frac32,&\frac94\leq x<3,\\
+ \frac12x+1,&x\geq3.
+ \end{cases}
+ \label{syn:eq:d4-wall-bound}
+\end{equation}
+Using the cutoff $\Gamma$ fixed at the beginning of this appendix, set
+$\mathcal C(Q)=\Gamma(Q)-1$ for $Q>0$ and $\mathcal C(0)=0$.
+Equations (4.12)--(4.19) of that reference then give
+\begin{equation}
+ \operatorname{PT}(Q,m)=
+ \sum_{Q',m'}(-1)^{\epsilon(Q',m')}\epsilon(Q',m')
+ \operatorname{PT}(Q',m')
+ \Omega_{1,Q-Q'}(\widehat q'_0),
+ \label{syn:eq:d4-wall-sum}
+\end{equation}
+where $\Omega_{1,Q-Q'}$ is the D4 index of \eqref{syn:D4-series} with
+$\mu=Q-Q'$ read modulo twelve and up to sign, and the Euler pairing and
+the reduced D0 charge on the right are
+\begin{equation}
+\label{cyc:appendices-C-global-proofs:equation:11}
+ \epsilon(Q',m')=m-m'+Q+Q'-7,\qquad
+ \widehat q'_0=m'-m-\frac{(Q-Q')^2}{24}-\frac{Q+Q'}2+3.
+\end{equation}
+The sum runs over integer pairs satisfying
+\begin{equation}
+ 0\leq Q'\leq Q+12\left(\frac12-\alpha\right),\qquad
+ -\mathcal C(Q')\leq m'\leq
+ m+\frac{(Q-Q')^2}{24}+\frac{Q+Q'}2.
+ \label{syn:eq:d4-wall-pairs}
+\end{equation}
+At degree zero $\operatorname{PT}(0,m')$ is one for $m'=0$ and zero
+otherwise. For the charges used to extract D4 coefficients,
+$(Q',m')=(0,0)$ is allowed and contains the desired coefficient. Inversion subtracts every allowed
+$Q'>0$ term in \eqref{syn:eq:d4-wall-pairs}; the bound on $Q'$ makes
+these corrections lower degree. Each must be evaluated or shown to
+vanish.
+
+\input{appendices/C_support_from_walls}
+
+\subsection{Triangular conversion and the ordinary degree-25 equations}
+\label{cyc:appendices-C-global-proofs:subsection:44191}
+Lemma~\ref{syn:ordinary-fit-coefficients} gives the coefficient relations
+used in the modular fit. We use the triangular
+GV/PT relation \eqref{syn:PT-triangle}, with the absence of products
+and proper covers at the fitting charges established in
+Corollary~\ref{syn:primary-product-cover-exclusions}. The following
+proofs give the corresponding exclusions for the additional charges.
+
+\begin{proposition}[Degree-25 wall-crossing consequences]
+\label{syn:wall:degree25}
+Use the GW/PT correspondence \cite[Theorem~1 and Corollary~2]{Pandharipande:2012re}, the ordinary wall theorem,
+and the geometric D4 coefficients established above, together with
+$\Omega_{1,1}(35/24)=3600$ from the degree-23 wall, the first equation
+of \eqref{syn:ordinary-fit-equations}. One obtains
+$\GV_{25}^{(39)}=0$, $\GV_{25}^{(38)}=68400$, and the input value
+$\GV_{25}^{(37)}=2208960$ implies $\Omega_{1,1}(11/24)=-408960$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{syn:wall-support-proposition}, with $T_{25}=38$,
+gives $\GV_{25}^{(39)}=0$. At the ordinary wall $(Q,m)=(25,-37)$, the complete
+correction window in \eqref{syn:eq:d4-wall-pairs} is
+\[
+ (Q',m')=(0,0),\ (0,1),\ (1,0).
+\]
+Only $\operatorname{PT}(0,0)=1$ contributes: the other terms vanish
+by the degree-zero convention and the line genus bound. Thus
+\[
+ \operatorname{PT}(25,-37)=19\Omega_{1,1}(35/24)=68400.
+\]
+The support bound and
+Corollary~\ref{syn:primary-product-cover-exclusions} identify the
+left side with $\GV_{25}^{(38)}$. This uses only the degree-23 wall
+coefficient, without modularity. Finally, the degree-25 rows of
+\eqref{syn:five-PT} and \eqref{syn:ordinary-fit-equations} give the
+last claim from $\GV_{25}^{(37)}=2208960$, including the line
+correction $-90720$.
+\end{proof}
+
+\subsection{Degree-twenty-six consequences and the remaining wall values}
+\label{cyc:appendices-C-global-proofs:subsection:47493}
+\begin{proposition}[Degree-26 wall-crossing consequences]
+\label{syn:wall:degree26}
+The ordinary wall theorem and the proven GW/PT conversion give
+$\GV_{26}^{(42)}=\GV_{26}^{(41)}=0$ and
+$\GV_{26}^{(40)}=-20\Omega_{1,2}(5/6)$.
+\end{proposition}
+\begin{proof}
+At degree 26 the strict-range powers with $m\geq1-\Gamma(26)=-41$
+are $-41,-40,-39$. All terms with $Q'>0$ in
+\eqref{syn:eq:d4-wall-sum} vanish: the only nonempty windows with
+$Q'>0$ are $\operatorname{PT}(1,0)$ and $\operatorname{PT}(2,-1)$, both
+zero by Theorem~\ref{syn:all-low-degree-curves}. Further, the first two D4 coefficients below vanish by
+Proposition~\ref{syn:cubic:all-polar-zeros}, so
+\begin{align}
+ \operatorname{PT}(26,-41)&=-22\Omega_{1,2}(17/6)=0,\nonumber\\
+ \operatorname{PT}(26,-40)&=21\Omega_{1,2}(11/6)=0,\nonumber\\
+ \operatorname{PT}(26,-39)&=-20\Omega_{1,2}(5/6).
+ \label{syn:eq:d4-q26-pt}
+\end{align}
+There are also no disconnected or proper multiple-cover contributions
+in these powers: they start at $p^{-36}$ and $p^{-26}$ respectively. By \eqref{syn:PT-triangle},
+the three PT coefficients are respectively
+\begin{equation}
+\label{cyc:appendices-C-global-proofs:equation:15}
+ \GV_{26}^{(42)},\qquad
+ \GV_{26}^{(41)}+82\GV_{26}^{(42)},\qquad
+ \GV_{26}^{(40)}+80\GV_{26}^{(41)}+\binom{82}{2}\GV_{26}^{(42)}.
+\end{equation}
+The first two equations therefore predict
+$\GV_{26}^{(42)}=\GV_{26}^{(41)}=0$, and the third gives
+\eqref{syn:degree26}.
+\end{proof}
+Thus geometric D4 coefficients give the genus-forty input and two higher
+zeros.
+
+\begin{corollary}[Closing genera forty and forty-one]
+\label{syn:conic:closing40-41}
+Assume the boundary laws and consistency hypotheses of
+Proposition~\ref{syn:boundary-rank-proposition}. With the geometric
+conic result of Theorem~\ref{syn:full-conic-index} and
+Proposition~\ref{syn:wall:degree26}, the additional values
+$\GV_{26}^{(40)}=1794240$ and $\GV_{26}^{(41)}=0$ close the sequential
+holomorphic ambiguities at genera forty and forty-one: each fixes the
+single direction left at its genus.
+\end{corollary}
+\begin{proof}
+At each genus the boundary conditions leave only the monomial $z^{26}$,
+by Proposition~\ref{syn:boundary-rank-proposition}. The stated GV values
+follow from Theorem~\ref{syn:full-conic-index} and
+Proposition~\ref{syn:wall:degree26}; each fixes its coefficient by the
+rank proposition's unit-triangular dependence on degree-26 GV data.
+The consistency hypothesis gives a solution. Fixing genus forty first
+supplies the lower-genus amplitude required at genus forty-one.
+\end{proof}
+
+\begin{corollary}[Further boundary predictions]
+\label{syn:conic:further-GV}
+By Corollary~\ref{syn:ordinary-wall-unconditional} and
+Proposition~\ref{syn:wall-support-proposition}, the geometric D4
+indices give
+\[
+ \GV_{27}^{(43)}=5632,\qquad \GV_{28}^{(46)}=0,\qquad \GV_{29}^{(49)}=0.
+\]
+\end{corollary}
+\begin{proof}
+In each of the degrees $27$, $28$ and $29$, apply the ordinary
+strict-range wall formula at the two most negative allowed PT powers,
+which correspond to the two highest genera. The already known leading
+D4 coefficients give $\GV_{27}^{(44)}=\GV_{28}^{(47)}=\GV_{29}^{(50)}=0$.
+The next equations, whose nontrivial corrections vanish, are
+\[
+ \GV_{27}^{(43)}=-22\Omega_{1,3}(9/8),\qquad
+ \GV_{28}^{(46)}=-24\Omega_{1,4}(4/3),\qquad
+ \GV_{29}^{(49)}=-26\Omega_{1,5}(35/24).
+\]
+Disconnected terms start at $p^{-38}$, $p^{-41}$ and $p^{-43}$ and
+proper covers at $p^{-18}$ and $p^{-30}$ (degree 29 is prime), all
+above the powers used; the values $\GV_{28}^{(46)}=\GV_{29}^{(49)}=0$ also
+follow directly from $T_{28}=45$ and $T_{29}=48$.
+Substitute the geometric cubic index of
+Proposition~\ref{syn:cubic-index-theorem} and the polar zeros of
+Proposition~\ref{syn:cubic:all-polar-zeros}.
+\end{proof}
+
+\begin{corollary}[The genus-42 input in degree twenty-seven]
+\label{syn:wall:degree27-genus42}
+The ordinary wall theorem, the proved support bounds, the GW/PT
+correspondence and the geometric cubic index give
+\[
+ \GV_{27}^{(42)}=21\Omega_{1,3}(1/8)-84\cdot5632.
+\]
+Under the hypotheses of Theorem~\ref{syn:modular-theorem}, the modular
+form has $\Omega_{1,3}(1/8)=4862160$, hence
+$\GV_{27}^{(42)}=101632272$.
+\end{corollary}
+\begin{proof}
+At $(Q,m)=(27,-41)$, the charge ratios are $x=9/4$ and
+$\alpha=41/18>f(9/4)=9/4$, so the wall is ordinary. The degree bound
+in \eqref{syn:eq:d4-wall-pairs} is $Q'\leq17/3$.
+The full positive-degree correction window consists of
+\[
+ (Q',m')=(1,0),\quad(1,1),\quad(2,-1).
+\]
+The first and last terms vanish by Theorem~\ref{syn:all-low-degree-curves}.
+The middle term contains $\Omega_{1,2}(17/6)=0$, by
+Proposition~\ref{syn:cubic:all-polar-zeros}. At degree zero the window
+allows $m'=0,1,2$, but only $\operatorname{PT}(0,0)=1$ contributes.
+The surviving term has $\epsilon=-21$ and $\widehat q'_0=1/8$, giving
+\[
+ \operatorname{PT}(27,-41)=21\Omega_{1,3}(1/8).
+\]
+
+Disconnected products begin at $p^{-38}$ and proper covers at $p^{-18}$,
+as in the preceding corollary; neither reaches $p^{-41}$.
+The support bound $T_{27}=43$ leaves only genera 42 and 43 in the
+GV/PT conversion at this power. The latter contributes
+$[p^{-41}]p^{-42}(1+p)^{84}=84$, so
+\[
+ \operatorname{PT}(27,-41)
+ =\GV_{27}^{(42)}+84\GV_{27}^{(43)}.
+\]
+Corollary~\ref{syn:conic:further-GV} gives the already geometric value
+$\GV_{27}^{(43)}=-22(-256)=5632$. Combining the two identities proves
+the wall relation independently of modularity. Evaluating the polar
+coefficient of the modular form in Appendix~\ref{syn:app-modular}
+then gives the numerical conclusion under the stated hypotheses.
+\end{proof}
+
+\begin{corollary}[The prescribed extremal genus-37 input]
+\label{syn:extremal-genus37-wall}
+By Corollary~\ref{syn:ordinary-wall-unconditional} and the support
+bound of Proposition~\ref{syn:wall-support-proposition}, $\GV_{24}^{(37)}=133$
+follows from the geometric value $\Omega_{1,0}(3)=7$. No separate
+completeness assumption for the KKV incidence family of
+Appendix~\ref{syn:app-kkv-near-bound} is needed for this input.
+\end{corollary}
+\begin{proof}
+At $(Q,m)=(24,-36)$ one has $x=2$ and $\alpha=9/4>f(2)=25/12$.
+The full correction range \eqref{syn:eq:d4-wall-pairs} consists
+only of $(Q',m')=(0,0)$, since its degree upper bound is three
+and the adopted support bound excludes every positive degree there.
+The Euler pairing is $-19$ and the reduced D0 charge is three.
+Thus
+\[
+ \operatorname{PT}(24,-36)=19\Omega_{1,0}(3)=133.
+\]
+The adopted cutoff is $\Gamma(24)=37$. The support bound places
+nontrivial products at $p^{-33}$ or later and proper covers at
+$p^{-24}$ or later. Hence the leading PT coefficient is exactly
+$\GV_{24}^{(37)}$ by \eqref{syn:PT-triangle}.
+\end{proof}

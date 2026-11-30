@@ -1,0 +1,218 @@
+\section{The boundary and the quantities to be calculated}
+\label{syn:setup}
+We first fix the local normalization. This is essential for comparing
+gauge-theory thresholds with numerical coefficients of the amplitudes of $X$:
+a rescaling of a vanishing period rescales every pole, and a change of
+polarization can also mix lower-genus contributions.
+
+\subsection{Periods and the electric coordinate}
+\label{cyc:sections-01-boundary-setup:subsection:362}
+Let $Y_z$ denote the mirror threefold, with complex-structure coordinate
+$z$ chosen so that $z=0$ corresponds to large volume on $X$. Write
+$\Omega(z)$ for its holomorphic three-form. A period is an integral
+\[
+ \omega_\Gamma(z)=\int_{\Gamma(z)}\Omega(z),
+\]
+where $\Gamma(z)$ is a three-cycle transported continuously as $z$
+varies in a local patch. Four independent periods span the solution
+space of the Picard--Fuchs differential equation
+\begin{equation}
+ \left[\theta_z^4-432z
+ (\theta_z+\tfrac13)(\theta_z+\tfrac12)^2(\theta_z+\tfrac23)\right]\omega=0,
+ \qquad \theta_z=z\frac{d}{dz}.
+ \label{syn:PF}
+\end{equation}
+There are three distinguished points: large volume, the ordinary conifold
+$432z=1$, and the pseudo-hybrid boundary $z=\infty$. To study the last,
+introduce $\psi=(432z)^{-1}$, which vanishes there. The differential
+equation becomes
+\begin{equation}
+ \left[\psi\theta_\psi^4-
+ (\theta_\psi-\tfrac13)(\theta_\psi-\tfrac12)^2
+ (\theta_\psi-\tfrac23)\right]\omega=0,
+ \qquad \theta_\psi=\psi\frac{d}{d\psi}.
+ \label{syn:local-PF}
+\end{equation}
+Substituting a leading power $\psi^r$ gives the equation for its exponent,
+called the indicial equation,
+$(r-1/3)(r-1/2)^2(r-2/3)=0$. The local solutions therefore have
+exponents $1/3$, $1/2$, $1/2$, $2/3$, with a logarithmic companion
+at the repeated exponent $1/2$.
+
+Fix a branch of $\psi^{1/6}$, using its square and cube for
+$\psi^{1/3}$ and $\psi^{1/2}$. We use the following two solutions:
+\begin{equation}
+ \begin{aligned}
+ \omega_0(\psi)&=\psi^{1/3}f_{1/3}(\psi)
+   =\psi^{1/3}\left(1+\frac{2}{75}\psi+O(\psi^2)\right),\\
+ \omega_1(\psi)&=\psi^{1/2}f_{1/2}(\psi)
+   =\psi^{1/2}\left(1+\frac{9}{140}\psi+O(\psi^2)\right).
+ \end{aligned}
+ \label{syn:local-periods}
+\end{equation}
+Here $f_{1/3}$ and $f_{1/2}$ are ordinary Taylor series in $\psi$,
+with constant coefficient one. This condition and the differential
+equation fix the two solutions uniquely on the chosen branch. We take
+$\omega_0$ as reference period and $\omega_1$ to define the electric
+coordinate. The coefficient recurrence and uniqueness argument are
+in Appendix~\ref{syn:app-local}.
+
+We reserve $\varpi_0(z)=1+O(z)$ for the unique period analytic at
+large volume, $z=0$. It is related to the infinity solutions
+$\omega_0,\omega_1$ by continuation along a specified path. These
+normalized local solutions can be complex combinations of integral-cycle
+periods; identifying brane charges also requires the integral basis
+of Section~\ref{syn:geometry}.
+
+Using the infinity periods, define the local flat coordinate by
+\begin{equation}
+ s=\frac{\omega_1}{\omega_0}
+   =\psi^{1/6}\left(1+\frac{79}{2100}\psi+O(\psi^2)\right),
+ \qquad a=6s,\qquad \hbar=g_s,\qquad \nu=\frac{\hbar}{a}.
+ \label{syn:local-coordinate}
+\end{equation}
+The exponent $1/6$ is the difference $1/2-1/3$ of the chosen period
+exponents. In the gauge calculation $a$ measures the holomorphic
+central charge of a particle with primitive electric charge, and
+$\hbar$ records graviphoton powers. A physical mass also uses the
+special-K\"ahler normalization computed in Section~\ref{syn:geometry}.
+
+The normalization matters because a holomorphic three-form \(\Omega\)
+can be multiplied by a nonzero holomorphic function. The one-dimensional spaces
+spanned by $\Omega$ form the Hodge line bundle. For \(g\geq2\),
+the unnormalized amplitude \(\mathcal F_g\) transforms under
+\(\Omega\mapsto f\Omega\) as
+\(\mathcal F_g\mapsto f^{2-2g}\mathcal F_g\). Since every period
+also acquires the factor \(f\), the combination
+\(\omega_0^{2g-2}\mathcal F_g\) is independent of this rescaling.
+Away from $\psi=0$, we can therefore use $\omega_0$ to express the
+amplitude as an ordinary local function.
+The remaining constant normalization is specified below.
+
+We must also choose which half of the periods serve as electric
+coordinates, with the other half their symplectically conjugate magnetic
+periods. This choice specifies a polarization. It is analogous to choosing position
+or momentum variables for a quantum-mechanical wavefunction: the
+topological-string partition function is represented as a function of
+the chosen electric periods. Their defining cycle classes obey
+$\Gamma_I\mathbin{\cdot}\Gamma_J=0$ for $I,J=0,1$, where the dot denotes
+the symplectic intersection pairing; for integral charges, this is the
+mutual-locality condition. We use the polarization at infinity
+chosen by Huang, Klemm and
+Quackenbush \cite{Huang:2006hq}, associated with \eqref{syn:local-periods} and
+including its fixed constant normalization; we call it the infinity
+polarization.
+
+In this polarization, the \emph{holomorphic limit} is
+\cite{Huang:2006hq,Aganagic:2006wq}
+\begin{equation}
+ (\mathcal F_g)_{\mathrm{hol},\infty}(\psi)
+ :=\lim_{\bar\psi\to0}\mathcal F_g(\psi,\bar\psi).
+ \label{syn:holomorphic-limit}
+\end{equation}
+Here $\psi$ and $\bar\psi$ are treated as independent arguments, with
+$\psi$ held fixed and the period normalization chosen above.
+The normalized local function used throughout the paper is
+\[
+ F_g^\infty=\kappa^{g-1}\omega_0^{2g-2}
+       (\mathcal F_g)_{\mathrm{hol},\infty},\qquad
+ \kappa=\int_XH^3=12,\qquad g\geq2.
+\]
+The factor $\kappa^{g-1}$ fixes the constant convention in
+\eqref{syn:intro-leading}; the unit leading coefficients of the periods
+in \eqref{syn:local-periods} fix their residual constant rescaling.
+
+Changing $\psi$ to $s$ re-expresses a local function, while changing
+the period normalization rescales the coupling and free energies.
+Mixing electric and magnetic periods acts instead by a wavefunction
+transformation and can mix genera \cite{Bershadsky:1993cx,Aganagic:2006wq}.
+The holomorphic limit used in direct integration already includes this
+polarization dependence. All coefficients
+below use the fixed infinity frame; comparing another frame requires
+transforming the amplitudes as well as the coordinate.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Latex, font=\small]
+ \draw[thick,TheoryBlue] (0,0)--(11.6,0);
+ \foreach \x in {0.7,5.7,10.7}{\fill[TheoryBlue] (\x,0) circle (2.4pt);}
+ \node[align=center,above=7pt] at (0.7,0) {Large volume\\$z=0$};
+ \node[align=center,above=7pt] at (5.7,0) {Conifold\\$432z=1$};
+ \node[align=center,above=7pt] at (10.7,0) {Pseudo-hybrid\\$\psi=0$};
+ \node[align=center,below=9pt,text width=3cm] at (0.7,0)
+  {Constant maps and\\curve invariants};
+ \node[align=center,below=9pt,text width=3.3cm] at (5.7,0)
+  {One light hypermultiplet\\and a single singular power};
+ \node[align=center,below=9pt,text width=3.5cm] at (10.7,0)
+  {A charged light sector\\and several singular powers};
+\end{tikzpicture}
+\caption{The three boundaries used in reconstruction. The line is a
+schematic of the compactified moduli curve. Period continuation to infinity
+follows a path avoiding the conifold.}
+\label{syn:fig-boundaries}
+\end{figure}
+
+\subsection{Why the poles occur in steps of six}
+\label{cyc:sections-01-boundary-setup:subsection:6573}
+The polynomial form of the anomaly equations gives, in the chosen frame,
+\begin{equation}
+ F_g^\infty=\omega_0^{2g-2}
+       \left(\frac{1-\psi}{\psi}\right)^{g-1}P_g^{\mathrm{loc}}(\psi),
+ \qquad g\geq2,
+ \label{syn:scaled-amplitude}
+\end{equation}
+where $P_g^{\mathrm{loc}}$ is analytic at $\psi=0$. It includes the
+holomorphic ambiguity as well as the integrated anomaly. Analyticity
+does not prescribe its Taylor coefficients.
+The prefactor in \eqref{syn:scaled-amplitude} has leading power
+$\psi^{-(g-1)/3}$. Multiplication by $s^{2g-2}$ cancels that fractional
+power. Since $s^6=\psi+O(\psi^2)$ is an invertible analytic coordinate,
+the remaining expression is analytic in $s^6$. This proves
+\eqref{syn:intro-expansion}; a formal statement and proof are included in
+Proposition~\ref{syn:prop-local-powers} in Appendix~\ref{syn:app-local}.
+
+Consequently the number of possible negative-power coefficients is
+\begin{equation}
+ m_g=\left\lfloor\frac{g-2}{3}\right\rfloor+1
+      =\left\lceil\frac{g-1}{3}\right\rceil.
+ \label{syn:number-poles}
+\end{equation}
+The missing powers between these positions follow from local geometry;
+they are not additional independently adjustable gap conditions. Genus
+eight is a useful example:
+\begin{equation}
+ F_8^\infty=c_{8,0}s^{-14}+c_{8,1}s^{-8}+c_{8,2}s^{-2}+O(s^4).
+ \label{syn:genus-eight}
+\end{equation}
+The one-loop spectrum fixes the first coefficient. Gauge instantons
+produce the second, while regular interactions modify the instanton sum
+and are already needed for the third.
+
+\subsection{Regular terms as matching information}
+\label{cyc:sections-01-boundary-setup:subsection:8277}
+Here $F_0^\infty$ and $F_1^\infty$ denote the prepotential and genus-one
+free energy in the same local frame and units. For a nonnegative genus
+$h$, we extend the coefficient convention to
+regular powers by
+\begin{equation}
+ c_{h,j}:=[s^{2-2h+6j}]F_h^\infty(s),
+ \qquad j\geq1,\quad 2-2h+6j\geq0.
+ \label{syn:regular-coefficient-definition}
+\end{equation}
+At genus zero and one, the coefficient is taken in the analytic
+remainder after subtracting the universal leading logarithms. These
+coefficients describe regular local interactions and are unaffected
+by the usual quadratic freedom of the genus-zero prepotential or the
+additive genus-one constant.
+
+A regular coefficient can determine an interaction without prescribing its
+later singular contribution. For instance, the $j=1$ terms at $h=0,1,2,3$ have
+powers $s^8,s^6,s^4,s^2$. They fix four interactions. Their insertion on
+instanton configurations then contributes to the $j=2$ pole family,
+whose first singular term is the $s^{-2}$ coefficient at genus eight.
+
+Two logically different expansions will therefore be used. The genus
+expansion selects a power $\hbar^{2g-2}$. The gauge-instanton expansion
+counts topological charge of Euclidean four-dimensional gauge fields.
+A single instanton coefficient is a rational function of $\nu=\hbar/a$
+and packages many genera.

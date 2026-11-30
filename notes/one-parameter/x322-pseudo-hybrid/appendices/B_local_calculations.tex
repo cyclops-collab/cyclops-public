@@ -1,0 +1,402 @@
+\section{Proofs and exact identities for the local calculation}
+\label{syn:app-local}
+We prove the algebraic statements of Section~\ref{syn:boundary}
+for the weights \eqref{syn:eq-weight} and trace observables
+\eqref{syn:eq-observable}.
+
+\subsection{Schwinger coefficients and the local selection rule}
+\label{cyc:appendices-B-local-calculations:subsection:382}
+\begin{lemma}
+\label{cyc:appendices-B-local-calculations:lemma:13}
+For $g\geq2$ the coefficient $[\hbar^{2g-2}]\mathcal S$ in
+\eqref{syn:eq-schwinger}, obtained by integrating the expansion in
+$\hbar$ term by term, equals $b_g\mu^{2-2g}$.
+\end{lemma}
+\begin{proof}
+Differentiating the Bernoulli generating function gives
+\[
+ \frac1{(2\sinh(x/2))^2}
+ =-\frac{d}{dx}\frac1{\exp x-1}
+ =x^{-2}-\sum_{g\geq1}\frac{(2g-1)B_{2g}}{(2g)!}x^{2g-2}.
+\]
+For $\operatorname{Re}\mu>0$, the relevant proper-time coefficient is
+\[
+ \frac{(2g-1)B_{2g}}{(2g)!}
+ \int_0^\infty\tau^{2g-3}\exp(-\mu\tau)\,d\tau
+ =\frac{B_{2g}}{2g(2g-2)}\mu^{2-2g}.
+\]
+Each such integral converges for $g\geq2$. The resulting meromorphic
+expression defines continuation to other $\mu$. This argument does not
+assume convergence of the full genus expansion.
+\end{proof}
+
+\begin{proposition}[Boundary expansion in powers of $s^6$]
+\label{syn:prop-local-powers}
+Let $\omega_0=\psi^{1/3}f_{1/3}(\psi)$ and
+$s=\psi^{1/6}R(\psi)$ be as in \eqref{syn:local-periods} and
+\eqref{syn:local-coordinate}, where the analytic functions
+$f_{1/3}$ and $R$ have unit constant coefficient. Suppose that the
+function $P_g^{\mathrm{loc}}$ of \eqref{syn:scaled-amplitude} is
+analytic at $\psi=0$ and
+\[
+ F_g^\infty=\omega_0^{2g-2}
+         ((1-\psi)/\psi)^{g-1}P_g^{\mathrm{loc}}(\psi).
+\]
+Then $F_g^\infty=s^{2-2g}H_g(s^6)$ for an analytic $H_g$. The terms
+$s^{2-2g+6j}$ of this expansion with negative power are those with
+$0\leq j\leq\lfloor(g-2)/3\rfloor$.
+\end{proposition}
+\begin{proof}
+Put $v=s^6=\psi R^6$. Since $v'(0)=1$, this change has an analytic
+inverse. Multiplication by $s^{2g-2}$ cancels all fractional powers and gives
+\[
+ s^{2g-2}F_g^\infty=
+ f_{1/3}^{2g-2}(1-\psi)^{g-1}R^{2g-2}P_g^{\mathrm{loc}}.
+\]
+The right side is analytic in $\psi$ and hence in $v$. Expanding it in
+$v$ proves the claim. Its $j$th term has exponent $2-2g+6j$, which is
+negative precisely in the displayed range.
+\end{proof}
+The hypothesis on $P_g^{\mathrm{loc}}$ comes from the polynomial
+anomaly equations in the local direct-integration construction of
+Section~\ref{syn:setup}. It fixes the allowed powers, not their coefficients.
+
+The analytic factors $f_r$ of the periods \eqref{syn:local-periods} can
+be generated directly. Writing $f_r=\sum_{n\geq0}u_n(r)\psi^n$,
+$u_0=1$, their coefficients obey
+\begin{equation}
+ u_n(r)=\frac{(n-1+r)^4}
+ {(n+r-\tfrac13)(n+r-\tfrac12)^2(n+r-\tfrac23)}u_{n-1}(r),
+ \qquad r=\tfrac13,\tfrac12,\quad n\geq1.
+ \label{syn:eq-local-recurrence}
+\end{equation}
+It follows by substituting $\psi^rf_r$ into the Picard--Fuchs equation.
+For these values of $r$, the denominator is nonzero for $n\geq1$,
+so $u_0=1$ determines all coefficients uniquely. Their ratio tends to
+one, giving convergence for $|\psi|<1$. This proves the local existence
+and uniqueness used in Section~\ref{syn:setup} once a branch of $\psi^r$
+is fixed.
+The first coefficients are $f_{1/3}=1+2\psi/75+\cdots$ and
+$f_{1/2}=1+9\psi/140+\cdots$, giving
+$R=1+79\psi/2100+\cdots$.
+In particular, the first-order coefficient is
+\[
+ u_1(r)=\frac{r^4}{(r+\tfrac23)(r+\tfrac12)^2(r+\tfrac13)},
+\]
+and $u_1(1/2)-u_1(1/3)=79/2100$.
+
+The requirement of an ordinary Taylor series after removing $\psi^r$
+also fixes the freedom to mix periods. Leading behavior and absence of
+logarithms alone would not suffice: $\omega_0+c\omega_1$ retains the
+leading term $\psi^{1/3}$ for any constant $c$, but dividing it by
+$\psi^{1/3}$ gives $f_{1/3}+c\psi^{1/6}f_{1/2}$. For $c\ne0$ this
+is not analytic in $\psi$ at zero and hence violates our convention.
+This change of basis would replace $s=\omega_1/\omega_0$ by
+$s/(1+cs)$, altering its higher terms. The Taylor-series condition
+therefore fixes the coordinate beyond its leading power.
+
+\subsection{The diagram symmetry and the first formula}
+\label{cyc:appendices-B-local-calculations:subsection:3169}
+\begin{lemma}[Odd instanton cancellation]
+\label{syn:lemma-odd}
+For the massless weights \eqref{syn:eq-weight}, the instanton sums
+$Z_n$ of \eqref{syn:eq-bare-sum} vanish at odd $n$.
+The same cancellation holds with any polynomial in the even-trace
+observables \eqref{syn:eq-observable} inserted.
+\end{lemma}
+\begin{proof}
+We first verify the denominator symmetry. For two partitions $Y,W$,
+set $h_{YW}(i,j)=A_Y(i,j)+L_W(i,j)+1$, with the arm and relative leg
+of \eqref{syn:eq-arms}, and
+$V_Y(z)=\sum_{(i,j)\in Y}z^{i-j}$. Here $z$ is an auxiliary formal
+variable. Its exponents keep
+track of the integer weights entering the denominator. Finite row sums
+give the Laurent-polynomial identity
+\[
+ \sum_{b\in Y}z^{-h_{YW}(b)}+\sum_{b\in W}z^{h_{WY}(b)}
+ =V_Y(z)+V_W(z^{-1})
+ +(z+z^{-1}-2)V_Y(z)V_W(z^{-1}).
+\]
+One can verify it by expanding each row as
+$z^{i-1}(1-z^{-Y_i})/(1-z^{-1})$; the endpoints give the relative
+arm and leg lengths. Transposition sends $V_Y(z)$ to $V_Y(z^{-1})$.
+Consequently the polynomial
+\[
+ N_{YW}(x)=\prod_{b\in Y}(x-\nu h_{YW}(b))
+                \prod_{b\in W}(x+\nu h_{WY}(b))
+\]
+satisfies
+$N_{Y^{\mathsf T}W^{\mathsf T}}(-x)
+=(-1)^{|Y|+|W|}N_{YW}(x)$: the Laurent-polynomial identity above
+identifies the multisets of roots, and the leading coefficients give the sign.
+The full denominator in \eqref{syn:eq-weight} is
+$\prod_{\alpha,\beta}N_{Y_\alpha Y_\beta}
+(\sigma_\alpha-\sigma_\beta)$. Interchanging the colors and
+transposing both partitions changes every argument's sign, but the
+product of the resulting signs is $(-1)^{4|Y|}=1$.
+
+Under the involution $J(Y_+,Y_-)=(Y_-^{\mathsf T},Y_+^{\mathsf T})$,
+the numerator factor $\sigma_\alpha+\nu(i-j)$ of each box changes
+sign. Its seventh power
+therefore multiplies the full weight by $(-1)^{|Y|}$.
+For even $m$, the finite difference defining $\mathcal O_m$ is unchanged
+when the box value changes sign. Pairing each diagram with $JY$ proves
+both cancellations. A configuration fixed by $J$ has equal partition
+sizes and hence cannot have odd total size.
+\end{proof}
+
+\begin{proposition}[Exact first-family identity]
+\label{cyc:appendices-B-local-calculations:proposition:11}
+The fluctuation weights \eqref{syn:eq-weight} give \eqref{syn:eq-Z2}
+and, with $\eta=-1/108$,
+\eqref{syn:eq-first-closed}.
+\end{proposition}
+\begin{proof}
+The two pairs in the first row of Table~\ref{syn:tab-two-box-weights}
+have weight $u_-$ each, those in the second row have weight $u_+$ each,
+and the
+mixed-color pair has weight $u_0$, where
+\[
+ u_-=-\frac{(\nu-1)^7}{16\nu^4(\nu-2)^2},\quad
+ u_+=\frac{(\nu+1)^7}{16\nu^4(\nu+2)^2},\quad
+ u_0=-\frac1{\nu^4(\nu^2-4)^2}.
+\]
+Summing $2u_-+2u_++u_0$ yields the rational expression
+\eqref{syn:eq-Z2}. Put $x=\nu^2/4$. Its partial-fraction decomposition is
+\[
+ Z_2=\frac{57}{64\nu^2}+\frac{99}{128}
+          +\frac{3}{256}\frac{x(1-2x)}{(1-x)^2}.
+\]
+Since $[x^m]x(1-2x)/(1-x)^2=2-m$ for $m\geq1$,
+setting $m=g-1$ gives coefficient
+$(3/256)(3-g)4^{1-g}$ at $\nu^{2g-2}$ for $g\geq2$.
+This equals $-3(g-3)/2^{2g+6}$. Multiplication by
+$\eta6^{8-2g}$ according to \eqref{syn:eq-dictionary} proves the result.
+At genus five the dictionary gives $c_{5,1}=-\eta/393216$; inserting
+the direct-integration value $c_{5,1}=1/42467328$ then gives $\eta=-1/108$.
+\end{proof}
+
+\subsection{Trace observables and complete rational identities}
+\label{cyc:appendices-B-local-calculations:subsection:6334}
+Introduce an auxiliary variable $u$. The finite-difference observables
+$\mathcal O_m$ of \eqref{syn:eq-observable} are generated, through
+$m!\,[u^m]\mathcal C_Y=1+(-1)^m+\nu^2\mathcal O_m$, by
+\begin{equation}
+ \mathcal C_Y(u)=\exp u+\exp(-u)+\sum_{b\in Y}
+ [\exp(u(\phi_b+\nu))+\exp(u(\phi_b-\nu))-2\exp(u\phi_b)].
+ \label{syn:eq-character}
+\end{equation}
+The expression $m![u^m]\mathcal C_Y$ is the
+prescribed normalized trace $a^{-m}\Tr\Phi^m$. The first two terms
+are the vacuum contribution. This is the standard localized trace
+prescription \cite[Appendix~A, eqs.~(A.4)--(A.5)]{Marshakov:2006ii}.
+Since $m![u^m]e^{ux}=x^m$, expanding its exponentials gives
+$1+(-1)^m+\sum_{b\in Y}D_m(\phi_b)
+=1+(-1)^m+\nu^2\mathcal O_m$, proving
+\eqref{syn:eq-observable}. Explicitly,
+\[
+ D_m(x):=(x+\nu)^m+(x-\nu)^m-2x^m
+   =2\sum_{k=1}^{m/2}\binom{m}{2k}x^{m-2k}\nu^{2k}
+\]
+for even $m$, proving polynomiality of $\mathcal O_m$.
+
+\begin{lemma}[The four kernels with one trace insertion]
+\label{syn:lemma-inserted}
+For \(h=0,1,2,3\), the rational functions \(\mathcal A_h\) of
+\eqref{syn:eq-Ah}, which give
+\(I_2[\mathcal V_1]=\sum_h\gamma_h\mathcal A_h\), obey
+\begin{equation}
+ \mathcal A_h=\frac{A_h}{4(1-\nu^2/4)^2}
+       +\frac{B_h}{4(1-\nu^2/4)}+R_h(\nu),
+ \label{syn:eq-inserted-full}
+\end{equation}
+with constants
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$h$ & $A_h$ & $B_h$\\\midrule
+0 & $-615/8$ & $3417/8$\\
+1 & $-273/8$ & $387/2$\\
+2 & $-15$ & $87$\\
+3 & $-6$ & $36$\\\bottomrule
+\end{tabular}
+\end{center}
+and remainders
+\begin{align}
+ R_0&=\frac{1113}{8\nu^2}+1032+2466\nu^2+1608\nu^4+222\nu^6,\nonumber\\
+ R_1&=15+231\nu^2+\frac{483}{2}\nu^4+\frac{93}{2}\nu^6,\nonumber\\
+ R_2&=-18+12\nu^2+30\nu^4+9\nu^6,\nonumber\\
+ R_3&=-\frac{15}{2}-\frac32\nu^2+\frac32\nu^4+\frac32\nu^6.
+ \label{syn:eq-inserted-remainders}
+\end{align}
+For $g\geq5$ this implies
+$[\nu^{2g-2}]\mathcal A_h=(A_hg+B_h)4^{-g}$.
+\end{lemma}
+\begin{proof}
+On the two pairs with weight $u_-$ the observable takes the value
+$o_-$, on the two pairs with weight $u_+$ the value $o_+$, and on the
+mixed pair the value $o_0$, where
+\[
+ o_\pm=\nu^{-2}\{D_m(1)+D_m(1\pm\nu)\},\qquad
+ o_0=2\nu^{-2}D_m(1),\qquad m=8-2h.
+\]
+The weights in the preceding proposition therefore give the finite
+expression
+$\mathcal A_h=\tfrac12\nu^{2h}
+(2u_-o_-+2u_+o_++u_0o_0)$.
+Inserting the binomial expression for $D_m$ at $m=8,6,4,2$ and
+performing polynomial division gives
+\eqref{syn:eq-inserted-full}--\eqref{syn:eq-inserted-remainders}.
+These equations provide the full quotient and remainder, so each
+identity can also be verified by multiplying by its common denominator
+$\nu^2(\nu^2-4)^2$ and comparing polynomials.
+All remainders stop at $\nu^6$. The simple and double fractions have
+coefficients $4^{1-g}$ and $g4^{1-g}$; their prefactor $1/4$ proves the
+tail formula.
+\end{proof}
+
+To record the bare connected four-instanton answer, that is, the one without
+inserted regular interactions, define
+\[
+ P(g)=-192g^3+2880g^2-398068764g+2224342359,
+ \qquad P(m+1)=\sum_{r=0}^3p_rm^r.
+\]
+Set $x=\nu^2/4$ and
+\[
+ M_0=\frac1{1-x},\quad M_1=\frac{x}{(1-x)^2},\quad
+ M_2=\frac{x(1+x)}{(1-x)^3},\quad
+ M_3=\frac{x(1+4x+x^2)}{(1-x)^4}.
+\]
+These satisfy $M_r=\sum_{m\geq0}m^rx^m$, with $0^0=1$ for $r=0$. Define the rational generating function
+\begin{equation}
+ \mathcal B(\nu)=\frac1{2^{24}}\sum_{r=0}^3p_rM_r(x)
+   +\frac1{2^{24}3^4}\left\{
+        \frac{180x}{(1-9x)^2}-\frac{43}{1-9x}\right\}.
+ \label{syn:eq-bare-generator}
+\end{equation}
+
+\begin{lemma}[Bare four-instanton identity]
+\label{syn:lemma-bare}
+For $K_2^{(0)}=Z_4-Z_2^2/2$ one has
+\begin{equation}
+ K_2^{(0)}=\mathcal B+
+ \frac{663185}{32768\nu^2}+\frac{314863}{5184}
+ +\frac{488293}{1152}\nu^2+\frac{3015}{8}\nu^4+\frac{147}{2}\nu^6.
+ \label{syn:eq-bare-full}
+\end{equation}
+Consequently, for $g\geq5$,
+\begin{equation}
+ [\nu^{2g-2}]K_2^{(0)}=
+ \frac{4^{1-g}}{2^{24}}P(g)
+ +\frac{(9/4)^{g-1}}{2^{24}3^4}(20g-63).
+ \label{syn:eq-bare-tail}
+\end{equation}
+\end{lemma}
+\begin{proof}
+There are twenty pairs of partitions of total size four. Substitution
+into \eqref{syn:eq-weight}, summation and subtraction of $Z_2^2/2$ give
+\[
+ K_2^{(0)}=\frac{Q(\nu^2)}
+ {128\nu^2(\nu^2-4)^4(9\nu^2-4)^2},
+\]
+where the complete numerator is
+\begin{align*}
+ Q(y)={}&762048y^{10}-8962704y^9+22547469y^8+95346918y^7\\
+       &-493814937y^6+370614828y^5+677731547y^4\\
+       &-272710970y^3-150200895y^2+30554776y+10610960.
+\end{align*}
+Putting \eqref{syn:eq-bare-full} over this denominator gives the same
+polynomial $Q$. This proves the rational identity without genus
+truncation. The Laurent polynomial on its right contributes nothing
+for $g\geq5$. The functions $M_r$ generate the first term of
+\eqref{syn:eq-bare-tail}. For the second, the coefficient of $x^m$
+in the braces of \eqref{syn:eq-bare-generator} is
+$(20m-43)9^m$; set $m=g-1$ and replace $x$ by $\nu^2/4$.
+\end{proof}
+
+\begin{theorem}[The matched second-family formula]
+\label{syn:thm-second}
+The weights, trace prescription, scale and regular matching of
+Section~\ref{syn:boundary} give
+\eqref{syn:eq-second-closed}--\eqref{syn:eq-T} at every $g\geq8$.
+\end{theorem}
+\begin{proof}
+The first-order vacuum term is
+$\mathfrak q\sum_h\gamma_h\nu^{2h-2}$; adding the bare two-instanton
+contribution $\mathfrak qZ_2$, with coefficients $z_h=[\nu^{2h-2}]Z_2$,
+and converting $a=6s$ gives
+$6^{2h-8}c_{h,1}=\eta(z_h+\gamma_h)$.
+This proves the unique matching \eqref{syn:eq-matched-gamma}.
+With the regular interactions inserted, the connected kernel of order
+$\mathfrak q^2$ is \eqref{syn:eq-K2}. Lemma~\ref{syn:lemma-inserted} gives
+\[
+ \alpha=\eta^2\sum_h\gamma_hA_h,\qquad
+ \beta=\eta^2\sum_h\gamma_hB_h,
+\]
+which evaluate to \eqref{syn:eq-alpha-beta}.
+Converting $a=6s$ in Lemma~\ref{syn:lemma-bare} gives the bare contribution
+\[
+ c_{g,2}^{(0)}=
+ \frac{9(20g-63)+3^{8-2g}P(g)}{2^{4g+12}}.
+\]
+The contribution of the term $I_2[\mathcal V_1]$ of \eqref{syn:eq-K2}
+to $c_{g,2}$ is $6^{14-2g}(\alpha g+\beta)4^{-g}$.
+Combining denominators replaces $P(g)$ by
+$P(g)+2^{26}3^6(\alpha g+\beta)$. Substitution gives exactly the cubic
+$T(g)$ in \eqref{syn:eq-T}. The algebraic tail applies already at
+$g\geq5$. In the $X_{3,2,2}$ amplitude this family multiplies
+$s^{14-2g}$, so its terms are singular precisely for $g\geq8$.
+\end{proof}
+
+\subsection{Finiteness, matching and the genus-dependent truncation}
+\label{cyc:appendices-B-local-calculations:subsection:12805}
+\begin{proposition}[Triangular matching]
+\label{syn:prop-triangular}
+For fixed nonzero $\eta$, the formal model
+\eqref{syn:eq-general-sum} has rational kernels $\mathscr K_j$ involving
+at most $2j$ boxes and only the sources $\mathcal V_r$ of
+\eqref{syn:eq-general-source} with order $r<j$. Specifying the regular
+coefficients $c_{h,r}$ for $0\leq h\leq3r$ determines all its couplings
+uniquely by \eqref{syn:eq-general-match}. The principal part at genus
+$g\geq2$ uses no source order larger than $R_g$ in
+\eqref{syn:eq-truncation}.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{syn:lemma-odd} leaves even diagram sizes. A pair with $2n$
+boxes starts at $\mathfrak q^n$, so order $j$ uses only $2n\leq2j$.
+All observables are polynomial and all weights rational. The exponential
+and logarithm require only finitely many products at a fixed order;
+hence the kernel is rational.
+
+Each source vanishes on the empty diagram, because the observable was
+defined by subtracting its vacuum trace. Odd diagram sizes still cancel
+by Lemma~\ref{syn:lemma-odd}. A source of order $r$ therefore first
+acts on two boxes and enters the instanton part at
+$\mathfrak q^{r+1}$. At order $r$ its only effect on the normalized free
+energy $\log Z$ of \eqref{syn:eq-vacuum-factorization} is its vacuum term
+$\mathfrak q^rG_r$, whose coefficient of $\nu^{2h-2}$ is
+$\gamma_{r,h}$. Subtracting the previously known instanton kernel and
+converting $a=6s$ proves \eqref{syn:eq-general-match}. Since $\eta\ne0$,
+these equations determine the new couplings one by one. The corresponding
+powers of $s$ are $6r+2-2h\geq2$, verifying regularity of the inputs.
+
+A family $j$ is singular only at $g\geq3j+2$. An order-$r$ source first
+acts at $j=r+1$, so it can affect a pole only at $g\geq3r+5$.
+Solving for the largest integral $r$, and taking zero when no positive
+$r$ is allowed, proves \eqref{syn:eq-truncation}.
+\end{proof}
+After the initial calibration of \(\eta\), a family \(j\geq2\)
+requires regular matching data through genus \(3j-3\), whereas its
+first pole occurs at $3j+2$. This separation permits sequential direct
+integration: the regular coefficients of already determined
+$X_{3,2,2}$ amplitudes determine couplings needed for later boundary
+conditions.
+
+To verify the next-order formula \eqref{syn:eq-third-kernel}, write
+the instanton series as
+$1+\mathfrak qA+\mathfrak q^2B+\mathfrak q^3C$.
+Here $A=Z_2$, $B=Z_4+I_2[\mathcal V_1]$, and
+$C=Z_6+I_4[\mathcal V_1]+I_2[\mathcal V_2+\mathcal V_1^2/2]$.
+The cubic logarithm coefficient $C-AB+A^3/3$ gives the formula,
+including both the exponential factor $1/2$ and the disconnected
+subtraction.

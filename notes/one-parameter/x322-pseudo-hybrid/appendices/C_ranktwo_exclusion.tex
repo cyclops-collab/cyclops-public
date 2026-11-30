@@ -1,0 +1,159 @@
+\subsection{Rank-two sheaves with first Chern class \texorpdfstring{$H$}{H}}
+\label{syn:ranktwo-cohomology}
+
+To classify the sectors associated with curves of degrees four and five, we exclude slope-stable
+rank-two torsion-free sheaves with $c_1=H$ and
+$H\operatorname{ch}_2\geq1$. The proof uses classical Bogomolov,
+its equality case, normality of hyperplane sections
+(Lemma~\ref{syn:spinor:normal-supports}) and the surface-sheaf bounds of
+Corollary~\ref{syn:surface-euler-bounds}; no wall formula or BMT
+inequality enters.
+
+For a coherent sheaf $R$ put $d=H\operatorname{ch}_2(R)$ and
+$e=\operatorname{ch}_3(R)$, integrated over $X$. Slopes and discriminants
+use the conventions preceding Lemma~\ref{syn:ranktwo-tilt-exclusion}.
+Since \(\operatorname{Pic}(X)=\mathbb ZH\), we write \(c_1(A)=kH\) for a
+sheaf \(A\) and call the integer \(k\) its first Chern coefficient.
+A subsheaf is saturated when its quotient in the containing torsion-free
+sheaf is still torsion-free.
+
+\begin{lemma}[Universal extension and second cohomology]
+\label{syn:ranktwo-universal-extension}
+Let \(R\) be a slope-stable torsion-free sheaf of rank two with
+\(c_1(R)=H\) and \(d=H\operatorname{ch}_2(R)\in\{1,2\}\).
+Then
+\[
+ \begin{array}{c|cc}d&1&2\\\hline h^2(X,R)\text{ upper bound}&3&1\end{array}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(N=\dim\operatorname{Ext}^1(R,\mathcal O_X)=h^2(X,R)\);
+the equality is Serre duality on the Calabi--Yau threefold.
+The universal extension incorporates a basis of these $N$ classes:
+\begin{equation}
+ 0\longrightarrow\mathcal O_X^{\oplus N}
+ \longrightarrow U\longrightarrow R\longrightarrow0.
+ \label{syn:eq-universal-extension}
+\end{equation}
+Its class in
+\(\operatorname{Ext}^1(R,\mathcal O_X^{\oplus N})
+=\operatorname{Ext}^1(R,\mathcal O_X)\otimes\mathbb C^N\)
+has one basis class in each component.
+The middle sheaf is torsion-free. We show that it is slope-stable,
+so that the classical Bogomolov inequality applies.
+
+Suppose a saturated subsheaf \(A\subset U\), of smaller rank, has
+\(\mu_H(A)\geq\mu_H(U)=1/(N+2)>0\). Write \(A_0\) for its intersection with
+\(\mathcal O_X^N\), and \(A_1\) for its image in \(R\).
+As a subsheaf of a trivial bundle, \(A_0\) has nonpositive first
+Chern coefficient. If \(A_1=0\), this already contradicts
+positivity of \(\mu_H(A)\). If \(A_1\) has rank one, stability of \(R\)
+and integrality of \(c_1(A_1)/H\) make its first Chern coefficient
+nonpositive as well. That would give \(\mu_H(A)\leq0\).
+Consequently \(A_1\) has rank two. Its first Chern coefficient is
+at most one, so positivity forces
+\(c_1(A_0)=0\), \(c_1(A_1)=H\).
+The quotient \(R/A_1\) is then supported in dimension at most one.
+
+Since \(A\) is saturated, \(A_0\) is saturated in the trivial bundle.
+A saturated subsheaf of \(\mathcal O_X^N\) with trivial determinant
+is a constant subbundle \(\mathcal O_X^k\).
+Indeed, its determinant gives constant Pl\"ucker coordinates, the
+maximal minors of a local inclusion matrix, on the
+open set where the inclusion is a subbundle; saturation extends that
+constant subspace across the complement.
+Moreover,
+\(\operatorname{Ext}^1(R/A_1,\mathcal O_X)=0\):
+on a smooth threefold a sheaf supported in codimension at least two
+has no \(\mathcal Ext^0\) or \(\mathcal Ext^1\) into \(\mathcal O_X\).
+Thus restriction gives an injection
+\[
+ \operatorname{Ext}^1(R,\mathcal O_X)
+ \hookrightarrow\operatorname{Ext}^1(A_1,\mathcal O_X).
+\]
+Hence the \(N\) components of the universal extension class remain
+linearly independent after restriction to \(A_1\).
+On the other hand, \(A\) is an extension of \(A_1\) by
+\(A_0=\mathcal O_X^k\), so the restricted extension of \(A_1\),
+pushed out to \(\mathcal O_X^N/\mathcal O_X^k=\mathcal O_X^{N-k}\),
+splits. Independence of the restricted classes forbids this
+unless \(k=N\). But then \(A\) has the full rank \(N+2\), a
+contradiction. This proves stability of \(U\).
+
+Its rank is \(N+2\), while its first and second Chern characters
+are those of \(R\). Bogomolov therefore gives
+\[
+ \overline\Delta_H(U)=12^2-24d(N+2)\geq0,
+ \qquad
+ \begin{array}{c|cc}d&1&2\\\hline N\text{ upper bound}&4&1\end{array}.
+\]
+For $d=1$, equality $N=4$ would make $U$ stable of rank six with
+zero discriminant, contrary to Lemma~\ref{syn:ranktwo-tilt-exclusion}.
+Thus $N\leq3$ in that case, proving both stated bounds.
+\end{proof}
+
+\begin{proposition}[Exclusion of the positive second-character cases]
+\label{syn:ranktwo-reflexive-exclusion}
+\label{syn:ranktwo-d1-exclusion}
+There is no slope-stable reflexive sheaf $R$ of rank two with
+$c_1(R)=H$ satisfying either $d=1$, or $d=2$ and $e\geq0$.
+\end{proposition}
+\begin{proof}
+Riemann--Roch gives $\chi(R)=e+5$, so $e$ is an integer.
+When $d=1$, Lemma~\ref{syn:ranktwo-local-ext} gives $2e+1\geq0$,
+hence $e\geq0$ as well. Thus $\chi(R)\geq5$ in both cases.
+Stability gives $H^3(X,R)=\operatorname{Hom}(R,\mathcal O_X)^*=0$.
+The bounds of Lemma~\ref{syn:ranktwo-universal-extension} imply
+\[
+ h^0(R)\geq\chi(R)-h^2(R)\geq2.
+\]
+Any two independent sections are generically independent: otherwise
+their saturated rank-one image would have first Chern coefficient at
+most zero by stability, and hence at most one section. They give
+\begin{equation}
+ 0\longrightarrow\mathcal O_X^2\longrightarrow R
+ \longrightarrow G\longrightarrow0.
+ \label{syn:eq-ranktwo-D4-quotient}
+\end{equation}
+Their determinant vanishes on a hyperplane surface $S$.
+The quotient $G$ is pure of dimension two even if $R$ is not locally
+free. Indeed, if $T\subset G$ had support of dimension at most one,
+its inverse image would be an extension of $T$ by $\mathcal O_X^2$.
+Since $\operatorname{Ext}^1(T,\mathcal O_X)=0$ on the smooth threefold,
+the extension would split and give torsion in $R$, a contradiction.
+
+Lemma~\ref{syn:primitive-surface-reduction} now gives $G=i_*A$ for
+a rank-one torsion-free sheaf on $S$, with
+$\deg_H A=d+6$ and $\chi(A)=\chi(R)\geq5$.
+In both cases Corollary~\ref{syn:surface-euler-bounds} contradicts this:
+\[
+ \begin{array}{c|cc}
+ d&1&2\\\hline
+ \deg_H A&7&8\\
+ \chi(A)\text{ upper bound}&U_5=3&U_4=3.
+ \end{array}
+\]
+\end{proof}
+
+\begin{corollary}[A short interval of empty rank-two classes]
+\label{syn:ranktwo-positive-d-exclusion}
+There is no slope-stable rank-two torsion-free sheaf $F$ with
+$c_1(F)=H$ and $H\ch_2(F)\geq1$.
+\end{corollary}
+\begin{proof}
+Its reflexive hull $R=F^{**}$ is stable. Write $d_F=H\ch_2(F)$,
+$d_R=H\ch_2(R)$ and $e_R=\ch_3(R)$. Since $R/F$ is supported in
+dimension at most one, $d_R\geq d_F\geq1$.
+Classical Bogomolov gives $d_R\leq3$. Moreover,
+$d_R=6-Hc_2(R)$ is an integer, so only $d_R=1,2,3$ remain.
+For $d_R=3$, the hull has zero discriminant, contrary to
+Lemma~\ref{syn:ranktwo-tilt-exclusion}.  For $d_R=2$,
+\eqref{syn:eq:ranktwo-local-ext-length} gives $e_R\geq0$.
+Proposition~\ref{syn:ranktwo-reflexive-exclusion} therefore excludes
+both remaining cases $d_R=1,2$.
+\end{proof}
+The endpoint $d\geq1$ is essential: at $d=0$, a degree-six genus-four
+canonical curve is compatible with a section of a rank-two sheaf.
+Such curves and the corresponding spinor bundles occur in
+Theorem~\ref{syn:spinor:global-reduction}; the corollary does not
+exclude that class.

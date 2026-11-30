@@ -1,0 +1,1134 @@
+\section{Calculating the boundary amplitudes from the light sector}
+\label{syn:boundary}
+Our goal is to calculate the singular coefficients $c_{g,j}$ of
+$X_{3,2,2}$ from the proposed light gauge sector. The calculation has
+two physical ingredients: the one-loop threshold of the light particles
+and nonperturbative gauge-instanton contributions, evaluated with
+protected interactions that parametrize effects of the compactification.
+
+Section~\ref{syn:schwinger} determines the leading pole from the
+one-loop threshold. Section~\ref{syn:instanton-contributions} specializes
+the standard instanton partition function and matches its scale to obtain
+the first subleading family. To address the next family,
+Section~\ref{syn:matched-instantons} motivates a protected interaction
+ansatz, specifies its established trace-localization prescription, and
+matches its strengths to regular Calabi--Yau amplitudes before predicting
+new poles. Section~\ref{syn:recursion} repeats this procedure at higher
+orders.
+
+Throughout, we use the infinity polarization of Section~\ref{syn:setup},
+with fixed reference and electric periods. Set $a=6s$, $\hbar=g_s$ and
+$\nu=\hbar/a$. Genus labels powers of the graviphoton parameter
+$\hbar$: even one particle loop, or one instanton sector, can contribute
+at arbitrarily high genus. We first expand in $\hbar$ at fixed nonzero
+$a$, then study each genus coefficient as $a\to0$. Keeping the
+instanton results as rational functions of $\nu$ will therefore give
+entire sequences in genus.
+
+\subsection{One-loop contribution and the leading pole}
+\label{syn:schwinger}
+We compute the particle threshold from the spectrum of
+Section~\ref{syn:geometry}, using the ordinary conifold to introduce
+the proper-time calculation before applying it to our $SU(2)$ sector.
+At an ordinary conifold, a D3-brane wrapped on a vanishing three-cycle
+becomes a light hypermultiplet \cite{Strominger:1995cz}. Its central
+charge $t_c$ is the vanishing flat period. An action that retains this
+particle is regular. The singularity of the topological amplitudes arises
+when the particle itself is integrated out. The resulting terms contain
+two curvature tensors and $2g-2$ graviphoton field strengths
+\cite{Antoniadis:1993ze}; the graviphoton is the vector in the
+four-dimensional $\mathcal N=2$ gravity multiplet.
+
+More explicitly, the protected component interaction has the schematic
+form below. The scalar argument is denoted by $a$; for the conifold
+calculation it is replaced by $t_c$:
+\begin{equation}
+ \int d^4x\, F_g(a)\,(R^-)^2(T^-)^{2g-2}
+       +\text{complex conjugate},\qquad g\geq1.
+ \label{syn:eq-protected-component}
+\end{equation}
+Here $R^-$ is the anti-self-dual part of the curvature tensor and $T^-$
+the anti-self-dual graviphoton field strength; the indicated Lorentz
+indices are contracted to a scalar. The omitted terms are the fermionic
+and auxiliary-field terms required by supersymmetry.
+
+To integrate out the light hypermultiplet at one loop, we perform the
+Gaussian path integral over its bosonic and fermionic fields in the
+external gravitational background. These integrals give functional
+determinants: regularized products of eigenvalues of the kinetic
+operators, with opposite powers for bosons and fermions. Minus the
+logarithm of this Gaussian partition function is the one-loop effective
+action. Its terms quadratic in $R^-$, expanded in a constant $T^-$,
+determine the couplings \eqref{syn:eq-protected-component}; the power
+$\hbar^{2g-2}$ selects genus $g$. The protected contribution can be
+written as a Schwinger proper-time integral. For $g\geq2$, we use the
+convention
+\begin{equation}
+ \mathcal S(\hbar,\mu)=-\int_0^\infty\frac{d\tau}{\tau}
+       \frac{\exp(-\mu\tau)}{(2\sinh(\hbar\tau/2))^2},
+ \qquad
+ [\hbar^{2g-2}]\mathcal S=b_g\mu^{2-2g},
+ \quad b_g=\frac{B_{2g}}{2g(2g-2)}.
+ \label{syn:eq-schwinger}
+\end{equation}
+The integral generates the protected holomorphic couplings in the complex
+central charge $\mu$; the full real particle determinant also depends on
+$\bar\mu$. Here $\tau$ is the proper-time integration variable, and
+$[x^k]$ extracts a coefficient about $x=0$.
+The Bernoulli numbers are defined by
+$x/(\exp x-1)=\sum_{n\geq0}B_nx^n/n!$. The terms at genera zero and
+one need subtraction, but the displayed coefficients are unambiguous for
+$g\geq2$. Appendix~\ref{syn:app-local} derives them directly.
+The phase of $\hbar$ fixes the usual sine-versus-hyperbolic-sine convention.
+
+Setting $\mu=t_c$ gives just $b_gt_c^{2-2g}$. There are no intermediate
+negative powers in this flat coordinate: this is the conifold gap
+\cite[\S2.2]{Huang:2006hq}. The proper-time integral makes its origin transparent.
+At fixed genus, the integrand contains
+$\tau^{2g-3}\exp(-t_c\tau)\,d\tau$. Setting $u=t_c\tau$ extracts
+exactly the factor $t_c^{2-2g}$;
+particles with nonzero limiting mass contribute regular terms.
+
+For our $SU(2)$ sector, Section~\ref{syn:geometry} gives fourteen
+hypermultiplet contributions at central charge $a$ and a charged vector
+at $2a$. Their signed BPS multiplicities are $+1$ and $-2$,
+respectively.\footnote{We use the second helicity supertrace
+\[
+ \Omega_{\mathrm{BPS}}(\gamma)
+ =-\frac12\operatorname{Tr}_{\mathcal H_\gamma}
+       (-1)^{2J_3}(2J_3)^2.
+\]
+Here $\mathcal H_\gamma$ is the space of internal one-particle states
+of charge $\gamma$ in the rest frame, and $J_3$ is a spin component.
+The normalization gives $+1$ for a BPS hypermultiplet, $-2$ for a BPS
+vector multiplet and zero for a long multiplet. The index is invariant
+under smooth supersymmetric deformations away from walls where BPS
+particles can decay \cite[Sec.~2]{Gaiotto:2010okc}.}
+The vector convention already includes the conjugate charged sector.
+
+To compare this one-loop calculation with the boundary expansion,
+recall that $c_{g,0}$ is the coefficient of its leading power:
+\[
+ F_g^\infty(s)=c_{g,0}s^{2-2g}+\text{less singular terms},\qquad g\geq2.
+\]
+Equation~\eqref{syn:eq-schwinger} gives a factor $b_g\mu^{2-2g}$
+for each unit BPS multiplicity. Since $a=6s$ and $2a=12s$, the
+hypermultiplet terms contribute
+$14b_g6^{2-2g}s^{2-2g}$ and the vector contributes
+$-2b_g12^{2-2g}s^{2-2g}$. The other contributions calculated below
+are less singular. Summing the one-loop terms gives
+\begin{equation}
+ \mathcal F_{\mathrm{1\mbox{-}loop}}
+       =14\mathcal S(\hbar,a)-2\mathcal S(\hbar,2a),\qquad
+ c_{g,0}=b_g\left(\frac{14}{6^{2g-2}}-
+                         \frac{2}{12^{2g-2}}\right).
+ \label{syn:eq-leading}
+\end{equation}
+For $g\geq2$, $\mathcal F_{\mathrm{1\mbox{-}loop}}$ is a scalar generating
+function for the one-loop contributions to the couplings in
+\eqref{syn:eq-protected-component}: the two curvature tensors and
+the spacetime integral have been factored out. Here $\hbar$ denotes
+the strength of the constant anti-self-dual graviphoton background in
+our normalization. Its power $\hbar^{2g-2}$ corresponds to the factor
+$(T^-)^{2g-2}$ in \eqref{syn:eq-protected-component}, so the genus-$g$
+contribution to $F_g(a)$ is
+\begin{equation}
+ F_g^{\mathrm{1\mbox{-}loop}}(a)
+ :=[\hbar^{2g-2}]\mathcal F_{\mathrm{1\mbox{-}loop}}(\hbar,a)
+ =b_g\left(14a^{2-2g}-2(2a)^{2-2g}\right),\qquad g\geq2.
+ \label{syn:eq-loop-component-matching}
+\end{equation}
+Inserting this coefficient into \eqref{syn:eq-protected-component}
+gives the induced $(R^-)^2(T^-)^{2g-2}$ interaction.
+
+Equation~\eqref{syn:eq-leading} reproduces the leading boundary law of
+Huang, Klemm and Quackenbush and the charge-weight pattern of
+\cite{Douaud:2024khu}. We now turn to the instanton contributions that
+produce the subleading pole families.
+
+\subsection{The starting gauge theory and its undeformed instanton sum}
+\label{syn:instanton-contributions}
+We start from the ordinary two-derivative $\mathcal N=2$ gauge theory
+with seven massless fundamental hypermultiplets. Its action contains
+the gauge and adjoint-scalar kinetic terms and the gauge--matter
+interactions fixed by supersymmetry, including
+\eqref{syn:geom-W4d}. We use the $U(2)$ instanton prescription with
+scalar eigenvalues $\pm a$ for the proposed $SU(2)$ sector, in a
+prescribed gravitational background. Additional protected interactions
+are set to zero in this first calculation.
+
+Gauge instantons are finite-action Euclidean configurations labelled by
+an integer topological charge $n$. Nekrasov's partition function for
+fundamental matter \cite[eqs.~(1.7)--(1.8)]{Nekrasov:2002qd} gives
+their contribution. We specialize it to this light spectrum, match
+the instanton scale, and compare the genus coefficients with the
+boundary amplitudes. This establishes the undeformed contribution
+that must be retained when additional interactions are matched below.
+
+\subsubsection{Specializing Nekrasov's formula}
+\label{syn:localization}
+The $\Omega$ background implements supersymmetric rotations of the two
+orthogonal planes of Euclidean space. We choose the unrefined parameters
+\begin{equation}
+ \epsilon_1=\hbar,\qquad \epsilon_2=-\hbar.
+ \label{syn:eq-omega}
+\end{equation}
+The same $\hbar$ specifies the normalized graviphoton strength. The logarithm of the
+instanton partition function is the connected free energy; its
+$\hbar^{2g-2}$ coefficients give instanton corrections to the same
+protected holomorphic couplings \eqref{syn:eq-protected-component}
+\cite{Nekrasov:2002qd}. We expand $\log Z_{\rm inst}$ itself;
+the prepotential normalization instead gives
+$\mathcal F_{\rm Nek}^{\rm inst}=\epsilon_1\epsilon_2\log Z_{\rm inst}
+=-\hbar^2\log Z_{\rm inst}$.
+In the $U(2)$ formula we set $a_+=a$, $a_-=-a$. Each of the seven fundamental
+hypermultiplets has the two electric weights $\pm a$, accounting for
+the fourteen Abelian contributions in \eqref{syn:eq-leading}.
+
+Localization replaces the integral over instanton positions, sizes and
+gauge orientations by a sum over configurations fixed under the rotations
+and diagonal gauge action. They are indexed by ordered pairs of
+partitions $Y=(Y_+,Y_-)$, one for each scalar eigenvalue
+\cite[Proposition~2.9]{Nakajima:2003pg}. A partition is a finite
+nonincreasing list of row lengths of a Young diagram; $\varnothing$
+denotes the empty partition. Its number of boxes is $|Y_\alpha|$, with
+$n=|Y_+|+|Y_-|$.
+For a box $(i,j)$, with row and column numbered from one, define its arm
+and relative leg by
+\begin{equation}
+ A_Y(i,j)=Y_i-j,\qquad L_W(i,j)=W_j^{\mathsf T}-i.
+ \label{syn:eq-arms}
+\end{equation}
+Here $Y_i$ is a row length and $W_j^{\mathsf T}$ a column height.
+The arm uses the box's own diagram; the relative leg can use either
+color and can be negative. With $\sigma_+=1$, $\sigma_-=-1$ and
+$\nu=\hbar/a$, each fixed configuration contributes the following
+ratio of supersymmetric fluctuation factors:
+\begin{equation}
+ w_Y(\nu)=\prod_{\alpha=\pm}\prod_{(i,j)\in Y_\alpha}
+ \frac{(\sigma_\alpha+\nu(i-j))^7}
+ {\displaystyle\prod_{\beta=\pm}
+ [\sigma_\alpha-\sigma_\beta-
+ \nu(A_{Y_\alpha}(i,j)+L_{Y_\beta}(i,j)+1)]^2}.
+ \label{syn:eq-weight}
+\end{equation}
+The seventh power is the massless fundamental-matter factor in
+Nekrasov's formula. The denominator is the vector-multiplet factor;
+its weights are the tangent-space weights computed by Nakajima and Yoshioka
+\cite[Theorem~2.11]{Nakajima:2003pg}.
+In dimensional variables, the matter weight for a box $(i,j)\in Y_\alpha$
+is $a_\alpha+\hbar(i-j)$. The two vector weights for that box and
+each color $\beta$ are $E_{\alpha\beta},-E_{\alpha\beta}$, where
+\[
+ E_{\alpha\beta}=a_\alpha-a_\beta
+   -\hbar\bigl(A_{Y_\alpha}(i,j)+L_{Y_\beta}(i,j)+1\bigr).
+\]
+There are $2n$ pairs, so their product has sign $(-1)^{2n}=1$.
+Dividing the seventh powers of the matter weights by these squared
+vector weights, and extracting the powers of $a$, gives
+\eqref{syn:eq-weight}.
+
+With a dimensionless instanton-counting variable $t$, write
+\begin{equation}
+ Z_n(\nu)=\sum_{|Y|=n}w_Y(\nu),\qquad
+ \mathcal Z^{(0)}(t,\nu)=\sum_{n\geq0}t^nZ_n(\nu).
+ \label{syn:eq-bare-sum}
+\end{equation}
+The empty pair contributes $1$. The superscript $(0)$ means that the
+additional regular interactions have not been inserted; the one-loop
+threshold is the separate contribution of Section~\ref{syn:schwinger}.
+We use \eqref{syn:eq-bare-sum} as a formal instanton series for the
+infrared-free effective theory of
+Section~\ref{cyc:sections-02-geometry:subsection:19665}. In
+Section~\ref{syn:matched-instantons}, we parametrize additional
+protected interactions and determine their strengths by matching.
+Its identification with the compactification's $SU(2)$ sector includes
+matching the Abelian normalization of the $U(2)$ prescription.
+
+Restoring the powers of $a$ factored out of $w_Y$, each box contributes
+seven powers from matter and four in the denominator. Thus
+$t=\rho a^3$, with the holomorphic matching coefficient $\rho$
+introduced in Section~\ref{cyc:sections-02-geometry:subsection:19665}.
+This reproduces the mass dependence implied by $b_0=-3$.
+Odd $n$ cancel in this massless specialization: the involution
+$(Y_+,Y_-)\mapsto(Y_-^{\mathsf T},Y_+^{\mathsf T})$ preserves the
+denominator and multiplies the numerator by $(-1)^n$
+(Lemma~\ref{syn:lemma-odd}). We can therefore set
+\begin{equation}
+ \eta=\rho^2,\qquad \mathfrak q=t^2=\eta a^6,\qquad
+ \log\mathcal Z^{(0)}=\sum_{j\geq1}\mathfrak q^jK_j^{(0)}(\nu).
+ \label{syn:eq-q}
+\end{equation}
+The calculation therefore depends on $\rho$ through its square $\eta$.
+The six-power spacing combines the beta-function scaling with the
+cancellation of odd instanton sectors. We hold $\eta$ fixed as
+$a\to0$, so $\mathfrak q\to0$, consistently with the weak electric
+coupling found in Section~\ref{cyc:sections-02-geometry:subsection:19665}.
+For a fixed heavy-sector mass unit $M$, write
+\[
+ \eta=\frac{\eta_0}{M^6},\qquad [\eta]=(\mathrm{mass})^{-6},
+\]
+where $\eta_0$ is dimensionless. The numerical calibration below uses
+the fixed period units of Section~\ref{syn:setup}.
+In \eqref{syn:eq-q}, $j$ counts pairs of instantons in the undeformed sum, whereas $g$
+selects the power $\nu^{2g-2}$. The logarithm removes disconnected
+products: $K_1^{(0)}=Z_2$ and $K_2^{(0)}=Z_4-Z_2^2/2$.
+
+For the later calculation with interactions, let $Z$ be the full instanton
+sum and $Z_{\varnothing}$ its no-instanton contribution. Define the
+vacuum-normalized sum and its connected kernels by
+\[
+ \mathscr Z:=Z/Z_{\varnothing},\qquad
+ \mathscr K_j(\nu):=[\mathfrak q^j]\log\mathscr Z.
+\]
+For the bare theory, $Z_{\varnothing}=1$ and
+$\mathscr K_j=K_j^{(0)}$. We evaluate the vacuum factor when introducing
+the interactions in Section~\ref{syn:regular-action}.
+A term of genus
+$g$ converts as
+$\mathfrak q^j\nu^{2g-2}=\eta^j\hbar^{2g-2}a^{6j+2-2g}$.
+For example, at genus five,
+$\mathfrak q\nu^8=\eta\hbar^8a^{-2}$: selecting the coefficient of
+$\hbar^8$ gives a pole even though $\mathfrak q\to0$.
+We extract each genus coefficient at fixed nonzero $a$ before taking
+$a\to0$. The conversion to our boundary coefficients is therefore
+\begin{equation}
+ c_{g,j}^{\mathrm{model}}=
+ \eta^j6^{6j+2-2g}[\nu^{2g-2}]\mathscr K_j(\nu),
+ \qquad j\geq1,\quad g\geq3j+2.
+ \label{syn:eq-dictionary}
+\end{equation}
+The $6$ comes from $a=6s$. Increasing $j$ by one raises the exponent
+of $a$, and hence of $s$, by six, as required by the local period
+expansion. Each rational kernel also contains regular genus
+coefficients: for example, the $\nu^2$ term of $Z_2$ gives a genus-two
+term proportional to $a^4$. Such terms enter the regular matching below,
+where vacuum contributions must also be included.
+
+\FloatBarrier
+\subsubsection{Two instantons and the first subleading family}
+\label{syn:first-family}
+Evaluating the established sum \eqref{syn:eq-bare-sum} at $n=2$ gives
+the first nonzero instanton contribution. We use its genus dependence
+to predict the first subleading family after matching the scale $\eta$.
+Figure~\ref{syn:fig-two-box-count} displays every pair and
+Table~\ref{syn:tab-two-box-weights} lists their weights.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Symbol & Pair $Y$ & Fluctuation weight $w_Y$\\\midrule
+$u_-$ & $((2),\varnothing)$ and $(\varnothing,(1,1))$ &
+$\displaystyle -\frac{(\nu-1)^7}{16\nu^4(\nu-2)^2}$\\[7pt]
+$u_+$ & $((1,1),\varnothing)$ and $(\varnothing,(2))$ &
+$\displaystyle \frac{(\nu+1)^7}{16\nu^4(\nu+2)^2}$\\[7pt]
+$u_0$ & $((1),(1))$ & $\displaystyle -\frac1{\nu^4(\nu^2-4)^2}$\\[5pt]
+\bottomrule
+\end{tabular}
+\caption{The three distinct weights carried by the five two-box
+configurations. Each of $u_-$ and $u_+$ occurs for two ordered pairs.}
+\label{syn:tab-two-box-weights}
+\end{table}
+\input{figures/localization_two_boxes}
+\FloatBarrier
+Some individual terms start with
+$\nu^{-4}$, but these leading pieces cancel in the sum, which starts
+at $\nu^{-2}$. This cancellation is needed for a conventional genus
+expansion beginning at genus zero. Their sum and its
+higher-genus coefficients are
+\begin{equation}
+ Z_2(\nu)=\frac{3(\nu^6-7\nu^4+7\nu^2+19)}
+                  {4\nu^2(\nu^2-4)^2},\qquad
+ [\nu^{2g-2}]Z_2=-\frac{3(g-3)}{2^{2g+6}},\quad g\geq2.
+ \label{syn:eq-Z2}
+\end{equation}
+The coefficient formula follows by partial fractions; the calculation is
+in Proposition~\ref{cyc:appendices-B-local-calculations:proposition:11}.
+To apply this result to $X_{3,2,2}$, we must fix the finite holomorphic
+matching constant left undetermined by the logarithmic running in
+Section~\ref{cyc:sections-02-geometry:subsection:19665}.
+The dictionary \eqref{syn:eq-dictionary} gives
+$c_{5,1}=-\eta/393216$. Matching the direct-integration value
+$c_{5,1}=1/42467328$ therefore fixes $\eta=-1/108$ in the chosen
+units $a=6s$ and $\hbar=g_s$.
+In the ansatz matched below, the omitted regular interactions have
+regular vacuum contributions and insert an additional power of
+$\mathfrak q$ into the instanton sum. Their first change to the
+two-instanton term is therefore at order $\mathfrak q^2$, in the second
+pole family, so they cannot affect this calibration.
+Substitution in \eqref{syn:eq-dictionary} gives
+\begin{equation}
+ \boxed{c_{g,1}^{\mathrm{model}}=
+       \frac{g-3}{2^{4g}3^{2g-6}},\qquad g\geq5.}
+ \label{syn:eq-first-closed}
+\end{equation}
+The range is where this family is singular. The genus-five value is the
+calibration; the genus dependence at all other available genera is a
+comparison with the $X_{3,2,2}$ amplitudes. The negative value of $\eta$
+reflects the phase convention for the holomorphic coupling.
+
+To test the next family, we need the four-instanton sum $Z_4$.
+It contains twenty diagram pairs: distributing four boxes as $k$ in
+$Y_+$ and $4-k$ in $Y_-$ gives $\sum_kp(k)p(4-k)=20$, where $p(k)$
+counts partitions of $k$.
+The bare connected kernel $K_2^{(0)}$ and
+direct integration give, respectively,
+\[
+ c_{8,2}^{(0)}=-\frac{828467}{100192997081088},\qquad
+ c_{8,2}=\frac{2742505729}{38346364807859404800}.
+\]
+We now test whether regular effective interactions account for this
+difference, specifying their physical form and localization prescription
+before fixing any new coupling.
+
+\subsection{Effective interactions, matching and the second pole family}
+\label{syn:matched-instantons}
+We first motivate a family of protected interactions, then state the
+rule we adopt for how they change each instanton weight. Established
+trace-localization formulas implement this rule. We specify the
+operators and their evaluation before matching any coupling.
+Regular Calabi--Yau amplitudes then determine the unknown strengths;
+the second-family poles are predictions of this specified model.
+
+\subsubsection{From heavy modes to protected interactions}
+\label{syn:interaction-ansatz}
+The light gauge theory is an effective description below the finite
+matching scale of Section~\ref{syn:instanton-contributions}.
+Integrating out modes whose masses remain nonzero as $a\to0$ produces
+local interactions among the retained fields.\footnote{Natural candidates
+are BPS wrapped D-branes with spectator charge, whose physical masses
+can remain nonzero at the boundary. A microscopic derivation would
+identify their stable spectrum, protected spin multiplicities and central
+charges as functions of the light fields, then establish the appropriate
+graviphoton calculation; see \cite[Secs.~1.1--1.2 and 3.4]{Dedushenko:2014nya}.
+Reproducing the instanton calculation also requires deriving the operator
+prescription, including local corrections when operator insertions coincide.}
+Their coefficients are
+regular near $a=0$. We do not determine the detailed heavy spectrum
+or its microscopic couplings here; instead, we parametrize its effect
+on the protected amplitudes and determine the parameters by matching.
+
+Let $\Phi$ denote the chiral superfield describing the retained
+$\mathcal N=2$ gauge vector multiplet. Its lowest component is the
+adjoint scalar $\phi$; higher components contain the gauginos and gauge
+field strength. We normalize the scalar background as
+$\langle\phi\rangle=\operatorname{diag}(a,-a)$. The gravitational
+Weyl multiplet $W$ contains the curvature and graviphoton. It is an
+external background: we integrate over the light gauge and
+hypermultiplet fields, holding the gravitational fields fixed.
+The protected chiral coupling function can contain terms
+$\mathcal H_h(\Phi)(W^2)^h$, for integers $h\geq0$, with
+$\mathcal H_h$ holomorphic and
+regular near the light-field origin. The $h=0$ term is the gauge
+prepotential; for $h\geq1$ the supersymmetric completion contains
+$\mathcal H_h(a)(R^-)^2(T^-)^{2h-2}$, as in
+\eqref{syn:eq-protected-component}
+\cite{Antoniadis:1993ze,deWit:1996wq}.
+
+The Schwinger calculation of Section~\ref{syn:schwinger} gives a
+concrete illustration of how such regular functions arise. Take one
+hypothetical heavy fundamental hypermultiplet with holomorphic mass
+$M_{\rm H}$ at $a=0$. Let $V=\mathbb C^2$ be the fundamental
+representation space. A fundamental matter field is a vector in $V$,
+whereas the adjoint scalar $\phi$ acts on $V$ as a traceless linear
+operator. On the chosen scalar background, the holomorphic mass operator is
+\[
+ \mathcal M_{\rm H}=M_{\rm H}\mathbf1_V+\langle\phi\rangle
+ =\begin{pmatrix}M_{\rm H}+a&0\\0&M_{\rm H}-a\end{pmatrix}
+ \in\End(V).
+\]
+For $|a|<|M_{\rm H}|$, this matrix is invertible and the protected
+threshold can be expanded in $a/M_{\rm H}$. At gravitational order
+$h\geq2$, the BPS-particle integral gives the trace of an inverse
+power of this mass operator:
+\begin{equation}
+ \begin{aligned}
+ F_h^{\rm heavy}(a)&=b_h\Tr_V\mathcal M_{\rm H}^{\,2-2h}\\
+ &=b_h\left[
+ (M_{\rm H}+a)^{2-2h}+(M_{\rm H}-a)^{2-2h}\right],
+ \qquad h\geq2,
+ \end{aligned}
+ \label{syn:eq-heavy-threshold}
+\end{equation}
+with $b_h$ as in \eqref{syn:eq-schwinger}
+\cite[Sec.~2]{Gopakumar:1998jq}.
+For example,
+\begin{equation}
+ F_2^{\rm heavy}(a)=b_2\left[
+ \frac{2}{M_{\rm H}^{2}}+\frac{6a^2}{M_{\rm H}^{4}}
+ +\frac{10a^4}{M_{\rm H}^{6}}
+ +O\!\left(\frac{a^6}{M_{\rm H}^{8}}\right)\right].
+ \label{syn:eq-heavy-quartic}
+\end{equation}
+The quartic term illustrates how the retained vector multiplet enters
+the effective interaction: $\phi$ is already its scalar component.
+Since $\Tr_V\langle\phi\rangle^4=2a^4$, this term gives a coupling
+proportional to $\Tr_V\phi^4(R^-)^2(T^-)^2$. An allowed
+$\mathcal N=2$ chiral completion has the schematic form
+\[
+ \int d^4\theta\,(W^2)^2\Tr_V\Phi^4
+ \ \supset\ \Tr_V\phi^4(R^-)^2(T^-)^2.
+\]
+Here $d^4\theta$ integrates over the four chiral Grassmann coordinates;
+the right-hand side displays one bosonic component of the resulting
+Lagrangian. The other components include the gauge field strength and
+fermions required by supersymmetry. Thus $\Phi$ describes the retained
+gauge fields, while $W$ supplies the gravitational background. We use
+chiral completions of this form in the interaction ansatz below;
+their evaluation on instantons is a separate prescription stated in
+Section~\ref{syn:worked-insertion}.
+
+Since $\mathfrak q=\eta a^6$ is dimensionless, $\eta$ scales as an
+inverse sixth power of mass. To illustrate corrections at that order,
+we extract the $M_{\rm H}^{-6}$ part of the heavy threshold.
+A term $a^m$ in
+\eqref{syn:eq-heavy-threshold} carries $M_{\rm H}^{2-2h-m}$;
+this order therefore has $m=8-2h$. At $h=0,1$, the threshold functions
+have mass dependence $\mu^2\log(\mu/\mu_*)$ and
+$\log(\mu/\mu_*)$, respectively, where $\mu_*$ is a subtraction
+scale. Their Taylor expansions give the same power count. The scalar
+powers at the selected order are consequently
+\[
+ \begin{array}{c|ccccc}
+ \text{gravitational order }h&0&1&2&3&4\\\hline
+ \text{scalar factor at }M_{\rm H}^{-6}&a^8&a^6&a^4&a^2&1
+ \end{array}
+\]
+This supplies a physical mechanism for the operator pattern, without
+using the Calabi--Yau coefficients that will determine its strengths.
+
+We parametrize this pattern by single-trace polynomials at first order
+in $\eta$. The homogeneity argument gives a short check:
+under a common rescaling of scalar and mass units, $\eta$ has weight $-6$,
+$\Phi$ has weight one and $W^2$ has weight two;
+the coupling function has weight two. Homogeneity therefore requires
+$-6+2h+m=2$ for $\eta(W^2)^h\Tr\Phi^m$. Keeping positive even
+scalar powers gives $m=8-2h$ and $0\leq h\leq3$, hence
+\begin{equation}
+ \delta\mathcal F_{\mathrm{eff}}^{(1)}=-\frac{\eta}{2}
+       \sum_{h=0}^{3}\gamma_h(W^2)^h\Tr\Phi^{8-2h}.
+ \label{syn:eq-first-order-action}
+\end{equation}
+Here the trace is in the fundamental representation. Factoring out
+the already calibrated $\eta$ gives a dimensionful normalization for
+these local couplings; the four dimensionless strengths $\gamma_h$
+are matched independently to regular amplitudes. A single heavy
+hypermultiplet would relate these four strengths; here we leave them
+independent to parametrize an unspecified heavy sector. The factor $-1/2$
+fixes their normalization, made explicit by the vacuum evaluation
+in Section~\ref{syn:regular-action}. The omitted $h=4$
+term is scalar-independent: it contributes to the regular vacuum
+amplitude but leaves relative instanton weights unchanged.
+
+For the classical $SU(2)$ scalar $\phi$, single traces are a convenient
+representative of the invariant polynomials. The Cayley--Hamilton identity for a traceless
+two-by-two matrix gives
+\begin{equation}
+ u:=\tfrac12\Tr\phi^2,\qquad
+ \phi^2=u\,\mathbf1_2,\qquad
+ \Tr\phi^{2k}=2u^k\quad(k\geq1).
+ \label{syn:eq-rank-one-invariants}
+\end{equation}
+Products of traces at a fixed degree therefore give no additional
+classical scalar dependence: the four terms above are proportional
+to $u^4,u^3,u^2,u$. Their evaluation as quantum observables in an
+instanton background must still be specified, as we do next.
+
+One heavy hypermultiplet does not explain the restriction to
+integer powers of $\eta$ in our model. The target amplitudes contain
+powers $s^{2-2g+6j}$ in \eqref{syn:intro-expansion}: increasing $j$ by
+one adds six powers of $s$. The instanton variable
+$\mathfrak q=\eta a^6$ reproduces this separation, and we organize the
+additional interactions in the same powers of $\eta$. A generic heavy
+threshold also generates interactions involving $\Phi$ at other inverse-mass orders:
+\eqref{syn:eq-heavy-quartic} contains $a^2/M_{\rm H}^4$, and the
+genus-zero threshold contains $a^4/M_{\rm H}^2$. These interactions
+can also change instanton weights. We have not derived from
+the actual massive spectrum why their extra protected contributions are absent
+or cancel in the Calabi--Yau amplitudes. This restriction of the
+interaction family is part of the proposed boundary theory.
+
+A possible explanation uses the order-three spectator monodromy.
+For illustration, take three heavy fundamental hypermultiplets with
+equal protected multiplicities and holomorphic mass eigenvalues
+$\omega^jM_{\rm H}\pm a$, where $j=0,1,2$ and $\omega=e^{2\pi\mathrm i/3}$.
+For $h\geq2$, their combined thresholds retain only inverse-mass
+powers $M_{\rm H}^{-6r}$, $r\geq1$.
+Appendix~\ref{syn:app-massive-monodromy} derives this cancellation and
+formulates its extension to the exact central charges. Realizing the
+mechanism physically requires control of BPS stability and a
+duality-covariant threshold calculation.
+
+The quartic member is $(W^2)^2\Tr\Phi^4$. Its vacuum contribution
+belongs to genus two, but its effect on light-field fluctuations can
+contribute at higher genus. The index $h$ labels the gravitational
+power of a vertex, whereas $g$ labels the final amplitude.
+
+\subsubsection{Evaluating the trace interactions on instantons}
+\label{syn:worked-insertion}
+The instanton calculation for additional scalar traces is established.
+Such interactions are called higher-Casimir deformations: they add
+higher-degree gauge-invariant polynomials $\Tr\Phi^m$ to the chiral
+coupling function. Marshakov and Nekrasov give the trace observables
+\cite[Appendix~A]{Marshakov:2006ii}; Fucito, Morales and Poghossian
+write the deformed action, fixed-point sum and trace values explicitly
+\cite[Sec.~2, eqs.~(2.24), (2.29)--(2.31)]{Fucito:2015ofa}.
+The specified trace interaction enters exponentially in the weight of
+each fixed configuration, while the fluctuation factors are those of
+the undeformed theory.
+
+Localization of a spacetime-independent protected coupling contributes
+$1/(\epsilon_1\epsilon_2)$, the reciprocal product of the two rotation
+weights at the fixed origin of $\C^2$. In the unrefined background
+this is $-1/\hbar^2$, so the additional chiral coupling function enters
+the partition function as $\exp(-\delta\mathcal F_{\mathrm{eff}}/\hbar^2)$.
+
+For each chosen mixed coupling $(W^2)^h\Tr\Phi^{8-2h}$, our
+evaluation rule in the unrefined background is explicit: in the
+localized chiral coupling function, represent the Weyl-multiplet
+factor by $\hbar^{2h}$ and evaluate the gauge trace with the standard
+$\Omega$-deformed trace observable defined below. Together with
+$-1/\hbar^2$ this determines the change in each instanton weight.
+The literature supplies the trace observable. The heavy threshold on
+a constant scalar background does not establish that this observable
+captures the full supersymmetric interaction of gauge and gravitational
+fields on an instanton configuration. We assume this identification;
+deriving it would require calculating that mixed interaction from the
+compactification, including any additional terms required by
+supersymmetry in the gravitational background.
+We first calculate with undetermined $\gamma_h$, then fix them by
+matching in Section~\ref{syn:regular-action}.
+
+We return to the five two-instanton configurations of
+Table~\ref{syn:tab-two-box-weights} to calculate how their contributions
+to the partition function change when the four trace interactions in
+\eqref{syn:eq-first-order-action} are included. Under our localization
+prescription, the configurations and their fluctuation factors $w_Y$
+remain the same. Evaluating the added chiral coupling function on a
+configuration $Y$ gives the multiplicative factor
+$\exp[-\delta\mathcal F_{\mathrm{eff}}^{(1)}(Y)/\hbar^2]$.
+We evaluate this factor separately for each configuration before
+summing their contributions.
+
+For an even scalar power $m$, separate the vacuum value $2a^m$
+from the configuration-dependent change
+$\delta\Tr\Phi^m:=\left.\Tr\Phi^m\right|_Y-2a^m$.
+The reweightings below are relative to that vacuum; its common
+contribution is retained when matching the regular amplitudes.
+
+Start with the quartic interaction, keeping its strength $\gamma_2$
+undetermined. The localization prescription
+assigns a dimensionless numerical value $\mathcal O_4(Y;\nu)$ to each
+fixed configuration. It represents the vacuum-subtracted trace through
+$\delta\Tr\Phi^4=a^4\nu^2\mathcal O_4$.
+For a box $b=(i,j)$ in $Y_\alpha$, put
+$\phi_b=\sigma_\alpha+\nu(i-j)$. One box contributes
+$12\phi_b^2+2\nu^2$ to $\mathcal O_4$. The two-box pair
+$Y=((1),(1))$ has box values $+1,-1$, hence
+\begin{equation}
+ \mathcal O_4((1),(1);\nu)=24+4\nu^2,
+ \qquad
+ w_Y\longmapsto w_Y
+ \exp\!\left[\mathfrak q\frac{\gamma_2\nu^4}{2}
+                         (24+4\nu^2)\right].
+ \label{syn:eq-quartic-example}
+\end{equation}
+For $Y=((2),\varnothing)$ the values are $1,1-\nu$, giving instead
+$\mathcal O_4=24-24\nu+16\nu^2$. Equal instanton number does not imply
+equal operator value. One must change each weight before summing.
+Figure~\ref{syn:fig-insertions} illustrates this distinction.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=.72, every node/.style={font=\small}]
+ \draw[fill=blue!8] (0,0) rectangle (1,1);
+ \node at (.5,.5) {$+1$};
+ \node at (.5,1.4) {$Y_+$};
+ \draw[fill=orange!12] (2.5,0) rectangle (3.5,1);
+ \node at (3,.5) {$-1$};
+ \node at (3,1.4) {$Y_-$};
+ \node[align=center] at (1.75,-.8)
+ {$((1),(1))$\\$\mathcal O_4=24+4\nu^2$};
+ \draw[->,thick] (4.3,.5)--(5.4,.5);
+ \node[align=center] at (4.9,1.35) {same $n=2$};
+ \draw[fill=blue!8] (6,0) rectangle (7,1);
+ \draw[fill=blue!8] (7,0) rectangle (8,1);
+ \node at (6.5,.5) {$1$};
+ \node at (7.5,.5) {$1-\nu$};
+ \node at (7,1.4) {$Y_+$};
+ \node at (9.5,.5) {$\varnothing$};
+ \node at (9.5,1.4) {$Y_-$};
+ \node[align=center] at (8,-.8)
+ {$((2),\varnothing)$\\$\mathcal O_4=24-24\nu+16\nu^2$};
+\end{tikzpicture}
+\caption{Two localization configurations with the same instanton number
+but different quartic insertions. The labels inside boxes give
+$\phi_b=\sigma_\alpha+\nu(i-j)$.}
+\label{syn:fig-insertions}
+\end{figure}
+
+The prescription for any positive even scalar power $m$ is
+\begin{equation}
+ \delta\Tr\Phi^m=a^m\nu^2\mathcal O_m(Y;\nu),\qquad
+ \mathcal O_m=\frac1{\nu^2}\sum_{b\in Y}
+ [ (\phi_b+\nu)^m+(\phi_b-\nu)^m-2\phi_b^m].
+ \label{syn:eq-observable}
+\end{equation}
+Thus $\mathcal O_m$ is the dimensionless value assigned to the trace
+insertion on $Y$. A binomial expansion shows that the numerator is
+divisible by $\nu^2$, so this value is polynomial in $\nu$.
+For the first-order interaction labelled by $h$, the change in the
+exponent $-\delta\mathcal F_{\mathrm{eff}}/\hbar^2$ is
+\begin{equation}
+ \begin{aligned}
+ \frac{\eta\gamma_h}{2}\hbar^{2h-2}\delta\Tr\Phi^{8-2h}
+ &=\frac{\eta\gamma_h}{2}\hbar^{2h-2}a^{8-2h}\nu^2
+                  \mathcal O_{8-2h}\\
+ &=\frac{\mathfrak q\gamma_h}{2}\nu^{2h}\mathcal O_{8-2h}.
+ \end{aligned}
+ \label{syn:eq-insertion-exponent}
+\end{equation}
+The positive sign follows from the minus sign in
+\eqref{syn:eq-first-order-action}; the last equality uses
+$\hbar=a\nu$ and $\mathfrak q=\eta a^6$. At $h=2$ this is precisely
+the quartic reweighting above.
+
+The finite difference in \eqref{syn:eq-observable} specifies the
+$\Omega$-deformed trace observable, rather than an ordinary matrix
+evaluation. The classical identities \eqref{syn:eq-rank-one-invariants}
+do not identify its single-trace values with products of lower traces
+on instantons. Coincident quantum insertions can require contact terms,
+the local terms associated with coincident operators
+\cite{Marshakov:2006ii,Fucito:2015ofa}.
+We use the single-trace prescription throughout.
+Appendix~\ref{syn:app-local} gives its generating function and proves
+the finite identities used below.
+
+\FloatBarrier
+\subsubsection{Matching the interaction strengths}
+\label{syn:regular-action}
+The operators and their localization prescription are now fixed.
+We determine their strengths by requiring the effective theory to
+reproduce known regular Calabi--Yau coefficients, including the
+contributions already generated by the retained light fields.
+
+At order $\mathfrak q$, these are the undeformed two-instanton term
+and the additional interactions evaluated in the vacuum. Each
+configuration-dependent insertion in \eqref{syn:eq-insertion-exponent}
+carries another $\mathfrak q$ and vanishes on the empty diagram.
+Odd sectors still cancel for the even traces
+(Lemma~\ref{syn:lemma-odd}), so the first surviving nonempty sector
+already carries $\mathfrak q$. Changed instanton weights consequently
+begin at $\mathfrak q^2$. We can determine the new strengths from the
+regular order-$\mathfrak q$ data before testing their later poles.
+
+Consider first one concrete term. The genus-two amplitude contains the
+regular contribution $c_{2,1}s^4$, or $6^{-4}c_{2,1}a^4$ in the gauge
+coordinate. This is a coefficient of the full amplitude, so some of it
+can already come from the light particles. Indeed, the two-instanton
+sum \eqref{syn:eq-Z2} has $[\nu^2]Z_2=3/1024$. The corresponding term in
+the logarithm of the instanton partition function is
+\begin{equation}
+ \mathfrak q\frac{3}{1024}\nu^2
+       =\eta\frac{3}{1024}\hbar^2a^4.
+ \label{syn:eq-quartic-light-contribution}
+\end{equation}
+The coefficient of $\hbar^2$ belongs to genus two. Thus the light
+instantons already account for $\eta(3/1024)a^4$ of the regular term.
+
+The already chosen quartic interaction has
+$\Tr\Phi^4=2a^4$ on the no-instanton background. With the normalization
+in \eqref{syn:eq-first-order-action}, it adds $\eta\gamma_2a^4$ to
+the genus-two amplitude. Matching the sum of these two contributions gives
+\begin{equation}
+ \underbrace{6^{-4}c_{2,1}}_{\text{Calabi--Yau amplitude}}
+   =\underbrace{\eta\frac{3}{1024}}_{\text{known light instantons}}
+     +\underbrace{\eta\gamma_2}_{\text{additional interaction}}.
+ \label{syn:eq-quartic-vacuum-match}
+\end{equation}
+This determines the interaction's strength by subtraction. Assigning
+the entire regular coefficient to $\gamma_2$ would count the known
+light-instanton contribution a second time.
+
+Apply the same subtraction to the other three operators in
+\eqref{syn:eq-first-order-action}. Their vacuum scalar powers are
+$s^8,s^6,s^4,s^2$ at genera $h=0,1,2,3$.
+For each $h$, let $c_{h,1}$ denote the known coefficient of
+$s^{8-2h}$ in \eqref{syn:regular-coefficient-definition}, and
+$z_h=[\nu^{2h-2}]Z_2$ the already calculated light-instanton coefficient.
+At genus zero and one we use the analytic remainder after removing the
+leading logarithms. The general form of \eqref{syn:eq-quartic-vacuum-match}
+is therefore
+\begin{equation}
+ 6^{2h-8}c_{h,1}
+   =\underbrace{\eta z_h}_{\text{bare instantons}}
+      +\underbrace{\eta\gamma_h}_{\text{local interaction}},
+ \qquad 0\leq h\leq3.
+ \label{syn:eq-first-order-matching}
+\end{equation}
+The factor $6^{2h-8}$ converts the coefficient from $s$ to $a=6s$.
+The operators and matching data are
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$h$ & Operator & Regular power & $c_{h,1}$ & $z_h$\\\midrule
+0 & $\Tr\Phi^8$ & $s^8$ & $153/1225$ & $57/64$\\
+1 & $W^2\Tr\Phi^6$ & $s^6$ & $-941/4200$ & $99/128$\\
+2 & $(W^2)^2\Tr\Phi^4$ & $s^4$ & $907241/3628800$ & $3/1024$\\
+3 & $(W^2)^3\Tr\Phi^2$ & $s^2$ & $-13561/10716300$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Solving for the four strengths gives
+\begin{equation}
+ \gamma_h=\eta^{-1}6^{2h-8}c_{h,1}-z_h,
+ \qquad
+ (\gamma_0,\gamma_1,\gamma_2,\gamma_3)=
+ \left(-\frac{471323}{529200},-\frac{87649}{113400},
+ -\frac{16169}{680400},\frac{13561}{3572100}\right).
+ \label{syn:eq-matched-gamma}
+\end{equation}
+The scale $\eta$ was fixed in Section~\ref{syn:first-family}; these
+four regular inputs now fix the interaction strengths. None is a
+second-family pole coefficient.
+
+To assemble the instanton sum $Z$ with these matched strengths, first
+evaluate its no-instanton term $Z_{\varnothing}$. The bare empty pair
+has weight one, since all products in \eqref{syn:eq-weight} are empty.
+The additional interaction evaluated on the constant scalar background
+gives a common exponential factor for every configuration.
+The vacuum trace $\Tr\Phi^{8-2h}=2a^{8-2h}$ cancels the factor $1/2$
+in \eqref{syn:eq-first-order-action}. Together with the background
+factor $-1/\hbar^2$, each term adds
+$\eta\gamma_h\hbar^{2h-2}a^{8-2h}
+=\mathfrak q\gamma_h\nu^{2h-2}$ to the exponent.
+For these four interactions, the normalized sum $\mathscr Z$ satisfies
+\begin{equation}
+ Z=Z_{\varnothing}\mathscr Z,\qquad
+ Z_{\varnothing}=\exp(\mathfrak qG_1),\qquad
+ G_1(\nu)=\frac{\gamma_0}{\nu^2}+\gamma_1
+                        +\gamma_2\nu^2+\gamma_3\nu^4.
+ \label{syn:eq-first-vacuum-factor}
+\end{equation}
+The exponential is the contribution already used in the regular matching;
+$\mathscr Z$ has zero-instanton term $1$. As in
+\eqref{syn:eq-bare-sum}, the one-loop determinant is calculated
+separately. We can now use the matched strengths in the localized
+insertions to calculate the second pole family.
+
+\FloatBarrier
+\subsubsection{The corrected second pole family}
+\label{syn:second-family}
+We now include all four matched interactions, expand each changed
+two-instanton weight once in their combined contribution to the
+exponent, and sum all five configurations. Denote that combined
+contribution, with its overall $\mathfrak q$ removed, by $\mathcal V_1$.
+For any function $V(Y)$, write $I_n[V]$ for the unnormalized sum with
+the original fluctuation weights:
+\begin{equation}
+ \mathcal V_1(Y;\nu)=\frac12\sum_{h=0}^3\gamma_h\nu^{2h}
+                        \mathcal O_{8-2h}(Y;\nu),\qquad
+ I_n[V]=\sum_{|Y|=n}w_YV(Y).
+ \label{syn:eq-source-one}
+\end{equation}
+In particular, $I_n[1]=Z_n$; this is a weighted sum, not a normalized
+expectation value. After dividing by the common vacuum factor in
+\eqref{syn:eq-first-vacuum-factor}, the deformed sum is
+\[
+ \mathscr Z=1+\mathfrak qZ_2+
+ \mathfrak q^2\{Z_4+I_2[\mathcal V_1]\}+O(\mathfrak q^3).
+\]
+At order $\mathfrak q^2$ there are two contributions: the bare
+four-instanton sum $Z_4$, and the two-instanton sum with one matched
+interaction. The latter has one power of $\mathfrak q$ from the
+instantons and one from the interaction. To obtain the free energy we
+take the logarithm. Exponentiating the lower-order term
+$\mathfrak qZ_2$ would already produce
+$\mathfrak q^2Z_2^2/2$, so we subtract that product:
+\begin{equation}
+ \mathscr K_2=Z_4-\tfrac12Z_2^2+I_2[\mathcal V_1].
+ \label{syn:eq-K2}
+\end{equation}
+This connected subtraction is separate from removing the common
+vacuum factor, whose contribution was already included in the regular
+matching.
+At genus eight, $\mathfrak q^2\nu^{14}=
+\eta^2\hbar^{14}a^{-2}$, exactly the missing $s^{-2}$ pole.
+The regular interaction produces this pole because its polynomial
+insertion multiplies rational fluctuation weights, whose expansion
+contains arbitrarily high genus coefficients.
+
+To calculate the response to each interaction, set its coupling to
+one with the others zero, evaluate its insertion on all five
+two-instanton configurations, and sum with the weights of
+Table~\ref{syn:tab-two-box-weights}.
+For $h=0,1,2,3$, these calculated responses are the rational functions
+\begin{equation}
+ \mathcal A_h(\nu)=\frac{\nu^{2h}}2
+                 \sum_{|Y|=2}w_Y\mathcal O_{8-2h},
+ \qquad I_2[\mathcal V_1]=\sum_{h=0}^3\gamma_h\mathcal A_h.
+ \label{syn:eq-Ah}
+\end{equation}
+The $\mathcal A_h$ introduce no new input: the weights and the chosen
+trace prescription determine them, and the matched $\gamma_h$ restore
+the actual interaction strengths.
+
+We extract the genus expansion by expanding in $\nu=\hbar/a$ about
+$\nu=0$ at fixed nonzero $a$, then restoring $\hbar$ and $a$ through
+$\mathfrak q^2\nu^{2g-2}=\eta^2\hbar^{2g-2}a^{14-2g}$.
+Partial fractions make this expansion
+explicit. Their poles in the auxiliary variable $\nu$ control the
+sequence of genus coefficients; they are not singular points of the
+Calabi--Yau moduli space. For the worked quartic operator the sum gives
+\[
+ \mathcal A_2=-\frac{15}{4(1-\nu^2/4)^2}
+      +\frac{87}{4(1-\nu^2/4)}-18+12\nu^2+30\nu^4+9\nu^6.
+\]
+The polynomial contributes only through genus four, since its largest power is
+$\nu^6=\nu^{2\cdot4-2}$. For integer $g\geq1$, use the
+binomial series with a nonzero pole location $v$ and positive integer
+pole order $p$:
+\begin{equation}
+ [\nu^{2g-2}](1-\nu^2/v^2)^{-p}
+   =\binom{g+p-2}{p-1}v^{2-2g},\qquad p\geq1.
+ \label{syn:eq-binomial}
+\end{equation}
+A simple pole gives a geometric sequence in genus; a double pole gives
+that sequence times a linear polynomial. For example
+$[\nu^{14}]\mathcal A_2=(-15\cdot8+87)/4^8=-33/65536$.
+This is the final genus-eight coefficient of the entire inserted
+two-instanton sum for the quartic operator, not of one selected diagram.
+Following that one interaction from its matching datum to its pole gives
+\begin{equation}
+ \begin{aligned}
+ c_{2,1}=\frac{907241}{3628800}
+ &\ \longrightarrow\ \gamma_2=-\frac{16169}{680400}\\
+ &\ \longrightarrow\ [\nu^{14}]\mathcal A_2=-\frac{33}{65536}\\
+ &\ \longrightarrow\ %
+ \Delta c_{8,2}^{(h=2)}
+ =\eta^2 6^{-2}\gamma_2\left(-\frac{33}{65536}\right)
+ =\frac{177859}{6241270313779200}.
+ \end{aligned}
+ \label{syn:eq-quartic-chain}
+\end{equation}
+Here $\Delta c_{8,2}^{(h=2)}$ is this operator's contribution to the
+genus-eight coefficient; $6^{-2}$ converts $a^{-2}$ to $s^{-2}$.
+The complete prediction also requires the other three interaction
+corrections and the bare connected four-instanton contribution, with
+all couplings held at their matched values.
+Figure~\ref{syn:fig-regular-singular} follows the quartic interaction
+from its vacuum matching to its instanton contribution.
+\input{figures/regular_to_singular}
+
+The four inserted sums have tails
+$[\nu^{2g-2}]\mathcal A_h=(A_hg+B_h)4^{-g}$ for $g\geq5$.
+Here $A_h$ and $B_h$ are rational constants specifying the linear
+dependence on genus, rather than additional couplings. Their exact
+values and the finite remainders are proved in
+Appendix~\ref{syn:app-local}. Combining them with the matched couplings
+and the scale gives
+\begin{equation}
+ [\nu^{2g-2}]\eta^2I_2[\mathcal V_1]
+   =(\alpha g+\beta)4^{-g},\quad
+ \alpha=\frac{103613437}{12697896960},\quad
+ \beta=-\frac{321694469}{7054387200}.
+ \label{syn:eq-alpha-beta}
+\end{equation}
+Adding the bare connected contribution $K_2^{(0)}=Z_4-Z_2^2/2$
+produces our second closed expression:
+\begin{equation}
+ \boxed{c_{g,2}^{\mathrm{model}}=
+ \frac{9(20g-63)+3^{8-2g}T(g)}{2^{4g+12}},\qquad g\geq8,}
+ \label{syn:eq-second-closed}
+\end{equation}
+where
+\begin{equation}
+ T(g)=-192g^3+2880g^2+\frac{9630265796}{8505}g
+                    -\frac{31266713917}{4725}.
+ \label{syn:eq-T}
+\end{equation}
+At genus eight the sum of all four interaction corrections is
+$\Delta c_{8,2}=1249287259/149790487530700800$.
+Adding it to the incorrect bare result yields precisely
+$2742505729/38346364807859404800$, the direct-integration value quoted above.
+Here the inputs are $\eta$, fixed at genus five, and the four regular
+coefficients that determine $\gamma_0,\ldots,\gamma_3$. The chosen
+trace prescription and the fixed-point weights then calculate the
+rational response, so the genus-eight pole is an independent comparison.
+Finite rational identities prove \eqref{syn:eq-second-closed} for every
+$g\geq8$ within this specified model. Comparison with the Calabi--Yau
+amplitudes tests the identification of that model with the boundary
+theory.
+
+\subsection{Higher pole families and the finite recursion}
+\label{syn:recursion}
+We keep the same trace operators and their stated $\Omega$-background
+evaluation rule at higher orders: homogeneity specifies the scalar powers, the trace
+formula evaluates their instanton insertions, and regular amplitudes
+fix the new strengths. Consider the next step before writing the
+general recursion.
+The four first-order couplings are already fixed, so the complete
+$\mathscr K_2$, including the bare four-instanton term, is known.
+At order $\eta^2$, homogeneity gives $-12+2h+m=2$.
+The positive even scalar powers are therefore $m=14-2h$, with
+$0\leq h\leq6$. These seven interactions have vacuum contributions
+proportional to $s^{14-2h}$.
+We subtract the known instanton contribution from these seven regular
+coefficients, obtained at genera zero through six. The remainders fix
+the seven new coupling strengths. Their changes to instanton weights
+carry an additional factor $\mathfrak q^2$; combined with the
+$\mathfrak q$ of two instantons, they first enter family $j=3$, whose
+first pole occurs at genus eleven.
+
+For example, $c_{2,2}s^{10}$ determines the strength of
+$(W^2)^2\Tr\Phi^{10}$ after the known genus-two contribution is
+subtracted. Its value on an instanton changes the weight, and expansion
+of the fluctuation factors supplies further powers of $\hbar$.
+Thus the genus-two matching datum can affect a genus-eleven pole;
+the gravitational power of the interaction is not the genus of every
+amplitude to which it contributes.
+
+Write $\mathfrak q^2\mathcal V_2(Y;\nu)$ for the change in a
+configuration's exponent due to these new interactions, with the vacuum
+value subtracted as for $\mathcal V_1$. Recall that $I_n[V]$ sums
+$w_YV(Y)$ over configurations with $n$ boxes. Expanding the exponential
+and then the logarithm one order further gives
+\begin{align}
+ \mathscr K_3={}&Z_6-Z_2Z_4+\tfrac13Z_2^3
+       +I_4[\mathcal V_1]\notag\\
+       &+I_2[\mathcal V_2+\tfrac12\mathcal V_1^2]
+       -Z_2I_2[\mathcal V_1].
+ \label{syn:eq-third-kernel}
+\end{align}
+The first three terms are the bare six-instanton free energy.
+The next term inserts one previously matched interaction into four
+instantons. In the two-instanton term we can insert either one new
+interaction or two old ones; the factor $1/2$ comes from the exponential.
+The last term removes the disconnected product with the lower-order
+free energy. Appendix~\ref{syn:app-local} gives the short expansion
+that verifies this formula.
+
+We extend the chosen interaction ansatz to every order $r$ in the
+fixed parameter $\eta$, with interaction strengths determined
+separately by matching. Homogeneity of
+$(W^2)^h\Tr\Phi^m$ at order $\eta^r$ requires $-6r+2h+m=2$.
+The $M_{\rm H}^{-6r}$ part of the heavy-threshold expansion likewise
+has scalar power $a^{6r+2-2h}$.
+Within the same single-trace prescription, keeping positive even
+scalar powers gives
+\begin{equation}
+ \delta\mathcal F_{\mathrm{eff}}=-\frac12
+   \sum_{r\geq1}\eta^r\sum_{h=0}^{3r}
+   \gamma_{r,h}(W^2)^h\Tr\Phi^{6r+2-2h}.
+ \label{syn:eq-action}
+\end{equation}
+The Wilson coefficient $\gamma_{r,h}$ belongs to interaction order $r$
+and Weyl-multiplet power $h$, with $\gamma_{1,h}=\gamma_h$.
+Factoring out $\eta^r$ does not mean that this interaction was
+generated by $2r$ gauge instantons. The
+scalar-independent term at
+$h=3r+1$ is omitted for the same reason as the first-order $h=4$ term:
+it contributes to the regular vacuum amplitude, not the instanton
+insertions.
+
+We call the interaction-dependent term added to an instanton's exponent
+a source. Its order $r$ is the power of $\eta$ in
+\eqref{syn:eq-action}, distinct from instanton number and final genus.
+At order $\eta^r$, define
+\begin{equation}
+ \mathcal V_r(Y;\nu)=\frac12\sum_{h=0}^{3r}\gamma_{r,h}\nu^{2h}
+                    \mathcal O_{6r+2-2h}(Y;\nu),\qquad
+ G_r(\nu)=\sum_{h=0}^{3r}\gamma_{r,h}\nu^{2h-2}.
+ \label{syn:eq-general-source}
+\end{equation}
+The vacuum contribution at order $r$ is $\mathfrak q^rG_r$;
+$\mathcal V_r$ collects the changes caused by instantons. With the same
+normalization as in \eqref{syn:eq-first-vacuum-factor}, the full model obeys
+\begin{equation}
+ Z=\exp\!\left(\sum_{r\geq1}\mathfrak q^rG_r(\nu)\right)
+      \mathscr Z.
+ \label{syn:eq-vacuum-factorization}
+\end{equation}
+The positive sign follows from $-\delta\mathcal F_{\mathrm{eff,vac}}/\hbar^2$.
+Removing this vacuum factor leaves
+\begin{equation}
+ \mathscr Z(\mathfrak q,\nu)=\sum_Y
+ \mathfrak q^{|Y|/2}w_Y(\nu)
+ \exp\!\left(\sum_{r\geq1}\mathfrak q^r\mathcal V_r(Y;\nu)\right).
+ \label{syn:eq-general-sum}
+\end{equation}
+The sum can be understood initially as a series in $t$; cancellation of
+odd sectors, preserved by the even-trace insertions, leaves integer
+powers of $\mathfrak q=t^2$. Setting every $\gamma_{r,h}$ to zero recovers
+the bare sum $\mathcal Z^{(0)}$. Removing a common vacuum factor and
+removing disconnected products are different operations: the latter
+requires the logarithm defining $\mathscr K_j$.
+
+As the example \eqref{syn:eq-third-kernel} illustrates, the total order
+$j$ combines instanton number and interaction
+insertions. A term with $n$ boxes and $k_r$ insertions of each
+order-$r$ interaction has
+\begin{equation}
+ j=\frac n2+\sum_{r\geq1}r\,k_r,\qquad k_r\in\Z_{\geq0}.
+ \label{syn:eq-family-order}
+\end{equation}
+The inserted two-instanton term in $\mathscr K_2$ has $n=2,k_1=1$.
+In $\mathscr K_3$, two instantons can instead carry one order-two
+insertion or two order-one insertions. The index $j$ labels the
+resulting power of the boundary coordinate, rather than instanton
+number alone.
+
+The kernel $\mathscr K_r$ depends only on interactions of orders below
+$r$. Indeed, $\mathcal V_r$ vanishes on the empty diagram, and after
+odd sectors cancel its first nonempty contribution requires two boxes.
+It therefore starts at $\mathfrak q^{r+1}$. At order $\mathfrak q^r$,
+only the new vacuum term $G_r$ must be added to the already known
+$\mathscr K_r$. Matching its $\nu^{2h-2}$ coefficient to $c_{h,r}$ gives
+\begin{equation}
+ \boxed{\gamma_{r,h}=\eta^{-r}6^{2h-6r-2}c_{h,r}
+       -[\nu^{2h-2}]\mathscr K_r,\qquad 0\leq h\leq3r.}
+ \label{syn:eq-general-match}
+\end{equation}
+These data multiply the regular powers $s^{6r+2-2h}$, all at least $s^2$.
+The subtraction has the same meaning as in the quartic example.
+After calibrating $\eta$, family $j\geq2$ therefore needs regular
+matching only through genus $3j-3$, while its first pole occurs at
+$3j+2$. Previously determined global amplitudes can supply the regular
+inputs before the new poles are needed as boundary conditions.
+
+At a fixed family $j$, the calculation uses at most $2j$ boxes and
+interactions with $r<j$. There are therefore finitely many rational
+terms. To find which of them are needed at genus $g$, first require
+the boundary power $s^{2-2g+6j}$ to be negative. This bounds the
+family index by $j\leq(g-2)/3$. An order-$r$ interaction first affects
+family $r+1$, so it can affect a pole only when $g\geq3r+5$.
+The two truncation bounds are consequently
+\begin{equation}
+ J_g=\left\lfloor\frac{g-2}{3}\right\rfloor,
+ \qquad
+ R_g=\max\!\left(0,\left\lfloor\frac{g-5}{3}\right\rfloor\right).
+ \label{syn:eq-truncation}
+\end{equation}
+$J_g$ limits the required boundary families; $R_g$ limits the orders
+of the regular interactions needed to calculate them. Together they
+determine a finite calculation of the principal part, the sum of negative
+powers. Appendix~\ref{syn:app-local} proves finiteness and triangular
+matching. Figure~\ref{syn:fig-genus-lattice} shows the regular inputs
+and the first poles affected by the newly determined interactions;
+each prediction also includes contributions already fixed at earlier
+steps.
+\input{figures/genus_family_lattice}
+
+Equations \eqref{syn:eq-general-sum}, \eqref{syn:eq-general-match} and
+\eqref{syn:eq-dictionary} are our general boundary proposal. The leading
+term comes from \eqref{syn:eq-leading}; the first two subleading
+families have the explicit forms \eqref{syn:eq-first-closed} and
+\eqref{syn:eq-second-closed}. For the stated application at genus
+forty-five, $J_{45}=14$ and $R_{45}=13$: the highest interaction order
+requires regular matching through genus $3\cdot13=39$.
+The presently computed kernels through $j=14$ therefore suffice for
+the infinity principal parts through genus forty-five, beyond the range
+used here. The comparison with the $X_{3,2,2}$ amplitudes uses
+only coefficients that were not imposed as conditions when fixing the
+holomorphic ambiguity at the same genus, as described in the
+integration results below. We next count how many ambiguity coefficients
+these boundary data determine.

@@ -22,6 +22,10 @@ In these files `DTh[l]` is a placeholder whose meaning depends on the block (see
 | `GVTables_X33.m`, `GVTables_X42.m`, `GVTables_X43.m`, `GVTables_X44.m`, `GVTables_X62.m`, `GVTables_X64.m`, `GVTables_X66.m`, `GVTables_X2222.m`, `GVTables_X322.m` | complete intersections | [`x322-pseudo-hybrid`](../../notes/one-parameter/x322-pseudo-hybrid/) ($X_{3,2,2}$) |
 | `GVTables_A51.m` | double cover of $B_5$ (AESZ 51) | [`aesz51-msw`](../../notes/one-parameter/aesz51-msw/) |
 
+For $X_{3,2,2}$, `GVTables_X322.m` contains genera 0–42 and degrees 1–50. The accompanying
+[JSON/CSV tables and finite certificates](x322-pseudo-hybrid/) state the boundary and modular inputs used in this extension;
+the existing PT, DT and MSW definitions are retained.
+
 The GV invariants were computed by direct integration of the holomorphic anomaly equations (see the header of each
 file); the reduced recursion used for the high-genus runs is described in
 [`reduced-recursion`](../../notes/one-parameter/reduced-recursion/).

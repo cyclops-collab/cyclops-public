@@ -1,0 +1,43 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,
+ box/.style={draw=TheoryBlue,rounded corners,align=center,
+ text width=6cm,inner sep=7pt,fill=TheoryBlue!4},
+ result/.style={box,draw=TheoryAmber,fill=TheoryAmber!8}]
+ \node[box,text width=11.6cm] (operator) at (3.8,0)
+  {One interaction, with the same coefficient in both backgrounds\\[4pt]
+   $\displaystyle\delta\mathcal F_{\mathrm{eff}}
+      =-\tfrac12\eta\gamma_2(W^2)^2\Tr\Phi^4$};
+ \node[box] (vacuum) at (0,-2.4)
+  {Vacuum evaluation\\[4pt]
+   $\Tr\Phi^4=2a^4$\\[3pt]
+   $\delta\log Z_{\mathrm{vac}}=\eta\gamma_2\hbar^2a^4$};
+ \node[box] (instanton) at (7.6,-2.4)
+  {Localized trace on configuration $Y$\\[4pt]
+   $\delta\Tr\Phi^4=a^4\nu^2\mathcal O_4(Y;\nu)$\\[3pt]
+   $w_Y\ \mapsto\ w_Y\exp(\mathfrak q\gamma_2\nu^4\mathcal O_4/2)$};
+ \node[result] (matching) at (0,-5.1)
+  {Match the regular genus-two term\\[4pt]
+   $\displaystyle6^{-4}c_{2,1}=\eta(3/1024+\gamma_2)$\\[3pt]
+   This fixes $\gamma_2$ using the coefficient of $s^4$.};
+ \node[result] (prediction) at (7.6,-5.1)
+  {Sum all five two-instanton configurations\\[4pt]
+   $\Delta\mathscr K_2^{(h=2)}=\gamma_2\mathcal A_2(\nu)$\\[3pt]
+   $\displaystyle\Delta c_{8,2}^{(h=2)}
+      =6^{-2}\eta^2\gamma_2[\nu^{14}]\mathcal A_2$};
+ \draw[->,thick] (operator.south) -- ++(0,-.35) -| (vacuum.north);
+ \draw[->,thick] (operator.south) -- ++(0,-.35) -| (instanton.north);
+ \draw[->,thick] (vacuum)--(matching);
+ \draw[->,thick] (instanton)--(prediction);
+ \node[align=center,text width=13.4cm] at (3.8,-6.85)
+  {The regular genus-$2$ coefficient fixes the coupling;
+   the weighted instanton sum calculates its contribution to the genus-$8$ pole.};
+\end{tikzpicture}
+\caption{The quartic interaction in its vacuum and instanton backgrounds.
+Here $\gamma_2$ labels the first-order $h=2$ coupling, and $g=8$ the
+predicted amplitude. Subtracting $3/1024$ when matching $\gamma_2$
+removes the undeformed contribution. The complete $c_{8,2}$ also
+includes the other three matched interactions and the bare connected
+four-instanton kernel.}
+\label{syn:fig-regular-singular}
+\end{figure}

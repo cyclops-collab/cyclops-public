@@ -1,0 +1,51 @@
+\begin{figure}[!htbp]
+\centering
+\begingroup
+\newcommand{\TwoBoxShape}[2]{%
+ \foreach \length [count=\row from 0] in {#1}{%
+  \foreach \column in {1,...,\length}{%
+   \draw[fill=#2] ({.36*(\column-1)},{-.36*\row}) rectangle ++(.36,-.36);
+  }%
+ }%
+}
+\begin{tikzpicture}[font=\small]
+ \foreach \x in {0,2.85,5.7,8.55,11.4}{
+  \draw[rounded corners,gray!55] (\x-.18,.5) rectangle ++(2.62,-2.25);
+  \node[font=\footnotesize] at (\x+.45,.24) {$Y_+$};
+  \node[font=\footnotesize] at (\x+1.7,.24) {$Y_-$};
+ }
+ \begin{scope}[shift={(.05,-.05)}]\TwoBoxShape{2}{TheoryBlue!15}\end{scope}
+ \node at (1.7,-.3) {$\varnothing$};
+ \node at (1.12,-1.12) {$((2),\varnothing)$};
+ \node at (1.12,-1.5) {$u_-$};
+ \begin{scope}[shift={(2.9,-.05)}]\TwoBoxShape{1,1}{TheoryBlue!15}\end{scope}
+ \node at (4.55,-.3) {$\varnothing$};
+ \node at (3.97,-1.12) {$((1,1),\varnothing)$};
+ \node at (3.97,-1.5) {$u_+$};
+ \node at (6.15,-.3) {$\varnothing$};
+ \begin{scope}[shift={(7.1,-.05)}]\TwoBoxShape{2}{TheoryAmber!18}\end{scope}
+ \node at (6.82,-1.12) {$(\varnothing,(2))$};
+ \node at (6.82,-1.5) {$u_+$};
+ \node at (9,-.3) {$\varnothing$};
+ \begin{scope}[shift={(9.95,-.05)}]\TwoBoxShape{1,1}{TheoryAmber!18}\end{scope}
+ \node at (9.67,-1.12) {$(\varnothing,(1,1))$};
+ \node at (9.67,-1.5) {$u_-$};
+ \begin{scope}[shift={(11.55,-.05)}]\TwoBoxShape{1}{TheoryBlue!15}\end{scope}
+ \begin{scope}[shift={(12.8,-.05)}]\TwoBoxShape{1}{TheoryAmber!18}\end{scope}
+ \node at (12.52,-1.12) {$((1),(1))$};
+ \node at (12.52,-1.5) {$u_0$};
+ \node at (6.82,-2.15)
+  {$n=2:\quad 2+0,\ 2+0,\ 0+2,\ 0+2,\ 1+1$};
+ \node at (6.82,-2.95)
+  {$Z_2=\underbrace{2u_-}_{\text{two pairs}}
+       +\underbrace{2u_+}_{\text{two pairs}}
+       +\underbrace{u_0}_{\text{one pair}}$};
+\end{tikzpicture}
+\endgroup
+\caption{All five two-box configurations. A row $(2)$ or column
+$(1,1)$ can occupy either diagram; the boxes can also be split between
+them. Ordered pairs distinguish placing both in $Y_+$ or $Y_-$.
+The weights $u_-,u_+,u_0$ are listed in
+Table~\ref{syn:tab-two-box-weights}. Every panel has $n=2$.}
+\label{syn:fig-two-box-count}
+\end{figure}

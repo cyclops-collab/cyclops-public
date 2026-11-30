@@ -1,0 +1,261 @@
+\subsection{The ordinary wall family follows from the two sheaf estimates}
+\label{syn:ordinary-wall-consequence}
+
+\begin{corollary}[The ordinary strict-range identity]
+\label{syn:ordinary-wall-unconditional}
+For the smooth complete intersection $X_{3,2,2}$ under consideration,
+the ordinary PT-to-D4 wall identity holds whenever
+$\alpha=-3m/(2Q)>f(Q/12)$, with the function $f$ of
+\eqref{syn:eq:d4-wall-bound}. No further numerical BMT hypothesis is required in this range.
+\end{corollary}
+\begin{proof}
+Appendix~A, Remark~3 of \cite{Alexandrov:2023zjb} states that its ordinary wall
+theorem and PT support theorem require BMT only for two classes of
+sheaves. The first is the primitive rank-zero Gieseker-stable class
+on a line in the $(b,w)$ stability plane whose intersections with
+$w=b^2/2$ have separation one in the $b$ coordinate.
+Proposition~\ref{syn:spinor:sharp-rankzero-bound} supplies precisely
+that estimate.
+
+Here $b,w$ are auxiliary coordinates used to vary the stability
+condition of sheaves and complexes.
+The second class consists of rank-one torsion-free sheaves with character
+$(1,0,-\beta,e)$, $q=H\beta\leq H^3=12$, at the limiting point
+$(b,w)=(-1,1/2)$. Their double dual is $\mathcal O_X$, so they are
+ideals $I_Z$. Theorem~\ref{syn:all-low-degree-curves}, including the
+nonnegative zero-dimensional defect, gives
+\[
+ e\leq\frac{q^2}{18}+\frac q3.
+\]
+At that boundary point the BMT quadratic is
+$4q^2+24q-72e$, hence nonnegative. Both restricted BMT inputs in
+the reduction of \cite[Appendix~A, Remark~3]{Alexandrov:2023zjb} are therefore
+established.
+Its ordinary wall theorem applies. The usual openness, boundedness
+and Joyce--Song wall-crossing framework does not introduce another
+numerical BMT assumption; the removal of that auxiliary dependence
+is explained in \cite[Section~5]{Rekuski:2026gbmt}.
+
+With $\kappa=12$ the lower limit $-Q'^2/24-Q'/2$ of the correction
+window \cite[eq.~(4.15)]{Alexandrov:2023zjb} is exactly $-\mathcal C(Q')$ for integer
+$m'$, so \eqref{syn:eq:d4-wall-pairs} is their window. Their sharper
+cutoff \cite[eq.~(4.20)]{Alexandrov:2023zjb} would shrink it only at $Q'=2,10$, and
+the corresponding PT coefficients vanish by
+Theorem~\ref{syn:all-low-degree-curves} in any case.
+\end{proof}
+
+The low-degree theorem uses ordinary Bogomolov, surface-sheaf section
+bounds and elementary cohomology. The resulting ordinary wall identities will now give higher-degree
+invariant support.
+
+\subsection{Support bounds as a consequence of the wall identities}
+\label{syn:support-from-walls}
+
+The wall identities imply support bounds: PT and GV invariants vanish
+outside explicit ranges of Euler characteristic and genus, respectively.
+These are bounds on invariants, not on every curve scheme.
+We use the ordinary identities established above and the following
+formal observation about exponent bounds.
+
+
+\begin{lemma}[Support under logarithms and proper-cover subtraction]
+\label{syn:formal-support-conversion}
+Fix $N\in\Z_{\geq1}$ and lower bounds $L_d\in\Z$ for
+$1\leq d\leq N$ such that
+\[
+ L_d\leq L_a+L_{d-a}\quad(1\leq a<d\leq N),\qquad
+ L_d\leq kL_{d/k}\quad(k\mid d,\ k>1).
+\]
+Suppose the degree-zero term of the stable-pair partition function
+is one, and for every $1\leq d\leq N$ its degree-$d$ series has no
+powers below $p^{L_d}$. Then the connected and single-cover series
+have the same lower bounds. More precisely, disconnected products and proper covers
+can first affect powers at least
+\[
+ U_d=\min_{1\leq a<d}(L_a+L_{d-a}),\qquad
+ V_d=\min_{k\mid d,\,k>1}kL_{d/k},
+\]
+respectively; an empty minimum is $+\infty$.
+Under GW/PT and finiteness of the GV genus expansion, this implies
+$\GV_d^{(g)}=0$ for $g>\max(0,1-L_d)$.
+\end{lemma}
+\begin{proof}
+All series are formal in curve degree, with Laurent series in $p$
+as coefficients.
+Every term of degree $d$ added by taking the logarithm is a product
+of positive-degree series. For a product of three or more factors,
+combine all but one and apply the split inequality inductively.
+Its lowest exponent is therefore at least $U_d\geq L_d$.
+Subtract proper covers in increasing degree. By induction, a
+$k$-fold cover of the single-cover degree-$d/k$ series starts no
+earlier than $p^{kL_{d/k}}$, so this subtraction also preserves
+$L_d$, and its correction starts at least at $V_d$.
+The signs and numerical cover factors do not change these exponents.
+
+The GW/PT correspondence \cite[Theorem~1 and Corollary~2]{Pandharipande:2012re}
+identifies the resulting single-cover series with the defining GV
+expansion. There are finitely many nonzero genera in each degree
+\cite[Theorem~1.7]{Doan:2021}. If the largest nonzero genus
+were $h>\max(0,1-L_d)$, its term
+$\GV_d^{(h)}p^{1-h}(1+p)^{2h-2}$ would start below $p^{L_d}$.
+No smaller genus could cancel that leading power; the genus-zero
+series starts at $p^1$. This contradicts the lower support bound.
+\end{proof}
+
+For $1\leq d\leq6$, put
+\[
+ T_d=\left\lfloor\frac{d^2}{18}+\frac d3\right\rfloor+1
+       =1,1,2,3,4,5.
+\]
+The six values are listed in increasing order of $d$.
+The geometric bounds proved in Theorem~\ref{syn:all-low-degree-curves}
+are stronger than these six initial bounds; the low-degree result of
+\cite[Theorem~5.2(d)]{Liu:2024dol} provides them as well. They give
+$\operatorname{PT}(d,m)=0$ for $m<1-T_d$: the cokernel of a
+stable pair is zero-dimensional, so it can only raise the Euler
+characteristic of its underlying curve. For the remaining degrees
+define the following integers:
+\begin{equation}
+\begin{gathered}
+\begin{array}{c|rrrrrrrrrrrr}
+ d&7&8&9&10&11&12&13&14&15&16&17&18\\\hline
+ T_d&6&7&8&9&11&13&14&16&17&19&20&22
+\end{array}\\[4pt]
+\begin{array}{c|rrrrrrrrrrrr}
+ d&19&20&21&22&23&24&25&26&27&28&29&30\\\hline
+ T_d&24&26&28&30&33&37&38&40&43&45&48&52.
+\end{array}
+\end{gathered}
+\label{syn:tail-cutoff-table}
+\end{equation}
+\begin{proposition}[PT and GV support from ordinary walls]
+\label{syn:wall-support-proposition}
+For the threefold $X$ under consideration,
+\[
+ \operatorname{PT}(d,m)=0\quad(m<1-T_d),\qquad
+ \GV_d^{(g)}=0\quad(g>T_d),\qquad 1\leq d\leq30.
+\]
+In particular, the vanishing conditions in the adopted range
+\eqref{syn:Castelnuovo} through degree thirty follow from the
+proved low-degree and geometric D4 bounds and ordinary wall crossing.
+\end{proposition}
+\begin{proof}
+The primitive D4 bounds of
+Proposition~\ref{syn:cubic:all-polar-zeros}, together with twisting
+and canonical duality as in
+Proposition~\ref{syn:spinor:sharp-rankzero-bound}, give the following
+maximum reduced D0 charges for a nonempty sheaf sector:
+\[
+ \begin{array}{c|rrrrrrr}
+ \mu&0&1&2&3&4&5&6\\\hline
+ M_\mu&3&35/24&5/6&9/8&1/3&11/24&3/2.
+ \end{array}
+\]
+Extend the table by $M_{\mu+12}=M_\mu=M_{-\mu}$ for $\mu\in\Z$. In particular
+$\Omega_{1,\mu}(q)=0$ whenever $q>M_\mu$. This statement uses
+the sheaf bounds, rather than modularity or any fitted modular
+coefficient.
+
+At $m=-T_Q$, set
+$\alpha_Q=3T_Q/(2Q)$. Direct substitution of the finite table
+\eqref{syn:tail-cutoff-table} gives
+\begin{equation}
+ \alpha_Q>f(Q/12),\qquad
+ T_Q-\frac{Q^2}{24}-\frac Q2+3\geq M_{Q\bmod12}+1,
+ \qquad 7\leq Q\leq30.
+ \label{syn:tail-strict-and-geometric}
+\end{equation}
+The first inequality places every required identity inside the ordinary
+strict range of Corollary~\ref{syn:ordinary-wall-unconditional}. In its square-root branch both sides are positive, so
+squaring reduces the verification to rational arithmetic. The second
+inequality states that the reduced D0 charge $\widehat q'_0$ of the
+$(Q',m')=(0,0)$ term exceeds $M_{Q\bmod12}$; that D4 term therefore
+vanishes, if it is permitted by the correction window.
+
+The remaining terms, with $Q'>0$, contain no unknown stable pairs of
+higher degree. The degree window gives
+\[
+ Q'\leq Q+6-\frac{18T_Q}{Q}\leq\frac{151}{29}<6.
+\]
+Thus a positive-degree correction can only have $1\leq Q'\leq5$.
+Its Euler-characteristic upper bound at $m=-T_Q$ is
+\[
+ U_{Q,Q'}=-T_Q+\frac{(Q-Q')^2}{24}+\frac{Q+Q'}2.
+\]
+Among the permitted degrees in the finite table, the largest such
+upper bounds are
+\[
+ \begin{array}{c|rrrrr}
+ Q'&1&2&3&4&5\\\hline
+ \max_Q U_{Q,Q'}&-1/8&-4/3&-59/24&-29/6&-155/24\\
+ 1-T_{Q'}&0&0&-1&-2&-3.
+ \end{array}
+\]
+Every upper bound is strictly below the known low-degree support.
+Consequently every correction vanishes. As $m$ decreases further,
+the correction degree and Euler upper bounds decrease, whereas the
+reduced D0 charge of the uncorrected term increases. The same argument
+therefore proves $\operatorname{PT}(Q,m)=0$ for every $m\leq-T_Q$.
+
+We next pass from stable pairs to the GV expansion, without assuming
+the desired genus bound in advance. Put $L_d=1-T_d$, the smallest allowed exponent of the stable-pair
+Euler-characteristic variable $p$. The explicit
+table, including the six seed degrees, satisfies
+\begin{equation}
+ L_d\leq L_a+L_{d-a}\quad(1\leq a<d\leq30),\qquad
+ L_d\leq kL_{d/k}\quad(k\mid d,\ k>1).
+ \label{syn:support-product-cover}
+\end{equation}
+These are finitely many integer inequalities on the displayed table,
+435 ordered binary splits and 81 proper covers, and can be checked
+directly; we verified them in exact arithmetic.
+Lemma~\ref{syn:formal-support-conversion} therefore preserves the lower
+bound $L_d$ under the logarithm and proper-cover subtraction and gives
+$\GV_d^{(g)}=0$ for $g>1-L_d=T_d$.
+
+Finally $T_d\leq\Gamma(d)$ for every $d\leq30$, directly from the
+displayed tables. This proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Products and covers at the seven wall charges used]
+\label{syn:primary-product-cover-exclusions}
+The three primary charges
+\[
+ (23,-32),\ (24,-34),\ (25,-36),
+\]
+the three preparatory charges
+\[
+ (24,-36),\ (24,-35),\ (25,-37),
+\]
+and the degree-26 charge $(26,-39)$ of \eqref{syn:degree26}
+have no disconnected or proper-cover terms in the conversion from
+stable pairs to GV invariants. Here the primary charges are those at
+which the wall equations fixing the modular form are imposed, and
+the preparatory charges are those used beforehand to determine
+higher-genus GV values; see Appendix~\ref{syn:app-modular}. The GV
+invariants entering these conversions vanish above the genera
+$T_{23}=33$, $T_{24}=37$, $T_{25}=38$ and $T_{26}=40$.
+No independent higher-degree support statement is required for this
+conversion.
+\end{corollary}
+\begin{proof}
+We use one slightly stronger low-degree fact: a pure degree-one
+curve is a line, of Euler characteristic one. A stable pair on it
+has nonnegative cokernel length, so
+$\operatorname{PT}(1,m)=0$ for $m<1$. Replace the weak bound
+$L_1=0$ above by this proved bound $L_1=1$ when estimating products.
+Together with the support bounds $L_d=1-T_d$ derived in the
+proposition, the earliest possible
+product and proper-cover powers are
+\[
+ \begin{array}{c|rrrr}
+ Q&23&24&25&26\\\hline
+ \min_{1\leq a<Q}(L_a+L_{Q-a})&-28&-31&-35&-36\\
+ \min_{k\mid Q,\,k>1} kL_{Q/k}&23&-24&-15&-26.
+ \end{array}
+\]
+Every target power listed in the statement is strictly lower than
+both corresponding bounds. Lemma~\ref{syn:formal-support-conversion} shows that neither taking
+the logarithm nor subtracting covers alters those coefficients. The
+largest possible genera follow from the preceding proposition.
+\end{proof}

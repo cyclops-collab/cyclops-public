@@ -1,0 +1,284 @@
+\subsection{The plane-cubic sector}
+\label{syn:cubic-geometric-index}
+
+Let
+\[
+ \mathcal T=Q_1\cap Q_2\subset\mathbb P^6,
+ \qquad X=\mathcal T\cap\{G_3=0\},
+ \qquad H=c_1(\mathcal O_X(1)),
+\]
+where the quadrics and cubic are sufficiently general over $\mathbb C$.
+The fourfold $\mathcal T$ and the threefold $X$ are smooth, with $H^3=12$,
+$c_2(X)H=60$ and $\operatorname{Pic}(X)=\mathbb ZH$.
+Lemma~\ref{syn:cubic-64-planes} counts sixty-four planes in $\mathcal T$,
+each cut by $X$ in a smooth cubic curve.
+
+For a rank-one torsion-free sheaf $F$ on a hyperplane surface
+$i:S\hookrightarrow X$, its surface degree is
+$q=H_Sc_1(F)$, where $H_S=H|_S$.  As in the proof of
+Proposition~\ref{syn:cubic:all-polar-zeros}, $q=3$ and $\chi(F)=4$ give
+$(\operatorname{rk},c_1/H,H\operatorname{ch}_2,\operatorname{ch}_3)
+=(0,1,-3,-1)$.  Thus $q_1=-3$ and $\mu\equiv3\pmod{12}$ in \eqref{syn:D4-charges}, and
+the reduced D0 charge is
+\[
+ \widehat q_0=\chi(F)-\frac52-\frac{(q-6)^2}{24}=\frac98.
+\]
+We will prove
+\begin{equation}
+ \boxed{\Omega_{1,3}(9/8)=-256.}
+ \label{syn:cubic-index-value}
+\end{equation}
+Here $\Omega$ is the Behrend-weighted Euler characteristic of the
+stable-sheaf moduli space; the proof uses no wall formula.
+
+\begin{lemma}[The sixty-four planes of $\mathcal T$]
+\label{syn:cubic-64-planes}
+For sufficiently general $Q_1,Q_2$, the scheme of planes contained
+in $\mathcal T$ consists of sixty-four reduced points.  A sufficiently general
+cubic cuts a smooth plane cubic $D_P=X\cap P$ in every such plane
+$P\simeq\mathbb P^2$.
+\end{lemma}
+\begin{proof}
+Let $\operatorname{Gr}(3,7)$ parametrize the three-dimensional vector
+subspaces of $\mathbb C^7$, or equivalently planes in $\mathbb P^6$.
+Its tautological bundle $U$ has rank three: its fiber is the
+three-dimensional subspace represented by the point of the Grassmannian.  The restrictions of two
+quadratic equations to a plane give a section of the globally generated
+bundle
+\[
+ \mathcal E=(\operatorname{Sym}^2U^*)^{\oplus2}.
+\]
+Both $\operatorname{rk}(\mathcal E)$ and the dimension of the
+Grassmannian are twelve.  A general section is transverse to the zero
+section, so its zero scheme is finite and reduced, and its length is
+\[
+ \int_{\operatorname{Gr}(3,7)}c_6(\operatorname{Sym}^2U^*)^2=64.
+\]
+For an exact finite certificate of the last evaluation, choose
+$a_j=2^j$ for $0\leq j\leq6$.  Bott localization \cite{Bott1967}
+expresses the integral as
+\begin{equation}
+ \sum_{\substack{I\subset\{0,\ldots,6\}\\|I|=3}}
+ \frac{\displaystyle
+       \left(\prod_{\substack{i,j\in I\\i\leq j}}(a_i+a_j)\right)^2}
+      {\displaystyle
+       \prod_{\substack{i\in I\\j\notin I}}(a_i-a_j)}=64.
+ \label{syn:cubic-plane-certificate}
+\end{equation}
+The thirty-five summands have nonzero denominators.
+
+Restriction of cubic equations to each fixed plane is surjective.
+Smooth plane cubics therefore occur on a nonempty open subset of the
+cubic parameter space for each plane.  There are only sixty-four
+planes, so the intersection of these open sets, and the open set
+where $X$ is smooth, is nonempty.  This proves both assertions.
+\end{proof}
+
+\begin{lemma}[Rigidity of the plane cubic in $X$]
+\label{syn:cubic-rigidity}
+For every plane $P\subset \mathcal T$ and its smooth cubic $D=D_P$, one has
+\[
+ H^0(D,N_{D/X})=0.
+\]
+Thus $D$ is an isolated reduced point of the Hilbert scheme of curves
+in $X$.
+\end{lemma}
+\begin{proof}
+Put $N=N_{P/\mathcal T}$.  The normal-bundle sequence is
+\[
+ 0\longrightarrow N\longrightarrow
+ \mathcal O_{\mathbb P^2}(1)^{\oplus4}
+ \longrightarrow\mathcal O_{\mathbb P^2}(2)^{\oplus2}
+ \longrightarrow0.
+\]
+It is exact because $P$ and $\mathcal T$ are smooth.  The finite reduced
+plane scheme in Lemma~\ref{syn:cubic-64-planes} has zero tangent
+space at $P$, so $H^0(P,N)=0$.  Both middle and right bundles have
+twelve sections and no higher cohomology.  The cohomology sequence
+therefore gives $H^1(P,N)=H^2(P,N)=0$.
+
+The rank-two bundle $N$ has trivial determinant.  The canonical
+rank-two isomorphism $N^*\simeq N\otimes\det(N)^{-1}$ therefore
+gives $N^*\simeq N$.  Serre duality on $P\simeq\mathbb P^2$, whose
+canonical bundle is $\mathcal O_P(-3)$, yields
+\[
+ H^1(P,N(-3))\simeq H^1(P,N^*)^*=0.
+\]
+Restricting $N$ to the cubic gives
+$0\to N(-3)\to N\to N|_D\to0$, hence $H^0(D,N|_D)=0$.
+
+Finally, $D=P\cap X$ is a transverse intersection inside $\mathcal T$:
+the cubic restriction on $P$ defines a smooth curve.  The normal
+bundle consequently satisfies $N_{D/X}\simeq N_{P/\mathcal T}|_D$.
+This proves the vanishing.  The tangent space to the Hilbert scheme
+at $D$ is $H^0(D,N_{D/X})$, so the corresponding local ring is a
+reduced isolated point.
+\end{proof}
+
+\begin{lemma}[A degree-three sheaf at the Euler-characteristic bound]
+\label{syn:cubic-surface-reconstruction}
+Let $S\in|H|$ and let $F$ be rank one and torsion-free on $S$,
+with surface degree three and $\chi(F)=4$.  Then $F$ is reflexive,
+\[
+ (h^0(F),h^1(F),h^2(F))=(1,0,3),
+\]
+and its canonical dual is
+\[
+ F^D:=\mathcal Hom_S(F,\omega_S)=I_{D/S}(H)
+\]
+for a unique one of the sixty-four smooth plane cubics $D=D_P$,
+with $S$ containing its plane.  Conversely these sheaves occur for
+every hyperplane $S$ containing $D_P$.
+\end{lemma}
+\begin{proof}
+Every hyperplane support is integral and normal by
+Lemma~\ref{syn:spinor:normal-supports}; its canonical bundle is
+$\omega_S=\mathcal O_S(H)$.  Put $R=F^{**}$ and
+$\ell=\operatorname{length}(R/F)$.  Then $R$ has the same degree
+as $F$ and $\chi(R)=4+\ell$.  A rank-one reflexive sheaf on this
+normal Gorenstein surface is maximal Cohen--Macaulay: at each closed
+point its depth is two. Thus canonical duality is involutive and
+$\chi(R^D)=\chi(R)$.
+
+Choose a general smooth hyperplane curve $C\subset S$ avoiding
+the finite singular and non-locally-free loci.  It is a smooth
+complete intersection of type $(2,2,3)$ in $\mathbb P^4$, of genus
+thirteen, gonality at least six and Clifford index four, by
+Lemma~\ref{syn:cubic:clifford-four}.  Restrictions of $R$ and
+$R^D$ to $C$ are line bundles of degrees three and nine.
+Their sections inject into the restricted sections, because the
+restriction kernels have degrees $3-12<0$ and $9-12<0$.
+Gonality therefore gives $h^0(R)\leq1$.  Clifford index four gives
+$h^0(R^D)\leq3$: if the degree-nine restricted bundle has at least
+two sections, Riemann--Roch gives at least two first-cohomology
+classes, so $9-2(h^0-1)\geq4$.
+Surface Serre duality now gives
+\[
+ 4+\ell=\chi(R)\leq h^0(R)+h^2(R)
+                    =h^0(R)+h^0(R^D)\leq4.
+\]
+Equality gives $\ell=0$, $F=R$ and the stated cohomology dimensions.
+
+Exactly as in the proof of Theorem~\ref{syn:full-conic-index}, the
+unique section of $F$ dualizes to the ideal $I_{D/S}$ of a pure
+Cohen--Macaulay curve scheme $D$, now of degree three, with
+$F=\mathcal Hom_S(I_{D/S},\mathcal O_S)$,
+\[
+ F^D=I_{D/S}(H),\qquad h^0(I_{D/S}(H))=3,
+\]
+and scheme-theoretic linear span a plane $P$. Thus $D$ is a plane
+cubic, allowing at this stage reducible and nonreduced cubics.
+
+Both quadrics $Q_1,Q_2$ vanish on $D$.  No nonzero quadratic
+polynomial on a plane can vanish on a plane cubic scheme: the latter's
+ideal in the plane is generated by a cubic.  Therefore both quadrics
+vanish identically on $P$, so $P\subset \mathcal T$.  The cubic equation
+of $X$ then cuts precisely $D$ on $P$.  By
+Lemma~\ref{syn:cubic-64-planes}, this is one of the sixty-four
+smooth plane cubics.  Its plane is recovered as its linear span,
+so the cubic and plane are unique.
+
+Conversely, if $S$ contains $D_P$, the ideal $I_{D_P/S}$ is
+maximal Cohen--Macaulay, since both $S$ and the smooth curve $D_P$
+are Cohen--Macaulay.  It is therefore rank-one reflexive on $S$,
+even when $S$ is singular.  The sheaf $I_{D_P/S}(H)$ has degree
+nine and Euler characteristic four, and its canonical dual has
+degree three and the same Euler characteristic.  This supplies
+all the asserted examples.
+\end{proof}
+
+\begin{proposition}[The full cubic D4 index]
+\label{syn:cubic-index-theorem}
+The stable-sheaf moduli space of character $(0,1,-3,-1)$ is the
+disjoint union of sixty-four smooth proper components isomorphic
+to $\mathbb P^3$.  Its Behrend-weighted Euler characteristic is
+$-256$.  Thus \eqref{syn:cubic-index-value} is a geometric result.
+\end{proposition}
+\begin{proof}
+We first work with the canonically dual character $(0,1,3,-1)$.
+Fix one of the plane cubics $D$ and put $A=I_{D/X}(H)$.
+The exact sequence
+\[
+ 0\longrightarrow A\longrightarrow\mathcal O_X(H)
+ \longrightarrow\mathcal O_D(H)\longrightarrow0
+\]
+has a surjective map on sections: ambient linear forms restrict
+surjectively to the three-dimensional space of linear forms on
+the plane cubic.  Since $\mathcal O_D(H)$ has degree three on a
+genus-one curve, its first cohomology vanishes.  Kodaira vanishing
+on $X$ then gives
+\[
+ (h^0(A),h^1(A),h^2(A),h^3(A))=(4,0,0,0).
+\]
+
+The sheaf $A$ is simple and rigid.  Simplicity follows from rank
+one and $A^{**}=\mathcal O_X(H)$. For rigidity, the untwisted ideal
+$I=I_{D/X}$ has
+$\operatorname{Hom}(I,\mathcal O_D)=H^0(D,N_{D/X})=0$.
+Applying $\operatorname{Hom}(I,-)$ to
+$0\to I\to\mathcal O_X\to\mathcal O_D\to0$ therefore injects
+$\operatorname{Ext}^1(I,I)$ into
+$\operatorname{Ext}^1(I,\mathcal O_X)$, with image in the kernel of
+\[
+ \operatorname{Ext}^1(I,\mathcal O_X)
+ \longrightarrow\operatorname{Ext}^1(I,\mathcal O_D).
+\]
+This last map is injective.  Indeed
+$\mathcal Hom(I,\mathcal O_X)=\mathcal O_X$ and
+$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$, so the local-to-global
+Ext sequence, which relates sheaf-valued Ext to global extension
+groups, identifies its source with
+$H^0(\mathcal Ext^1(I,\mathcal O_X))$.
+Locally $I$ is generated by a regular sequence of length two.
+Its two-term resolution shows that
+\[
+ \mathcal Ext^1(I,\mathcal O_X)
+ \longrightarrow\mathcal Ext^1(I,\mathcal O_D)
+\]
+is an isomorphism.  Naturality of the local-to-global Ext sequence
+then proves the required injectivity.  Consequently
+$\operatorname{Ext}^1(I,I)=0$, and twisting gives
+$\operatorname{Ext}^1(A,A)=0$.  Calabi--Yau duality also gives
+\[
+ \operatorname{Ext}^j(A,A)=
+ \begin{cases}\mathbb C,&j=0,3,\\0,&j=1,2.\end{cases}
+\]
+Here $\operatorname{Ext}^1(I,\mathcal O_X)$ is one-dimensional because
+$D$ has genus one; its injective map above replaces the vanishing
+used for a conic.
+
+Every nonzero section $s$ of $A$ gives
+\[
+ 0\longrightarrow\mathcal O_X\xrightarrow{s}A
+ \longrightarrow G_s\longrightarrow0,
+ \qquad G_s=i_*I_{D/S}(H),
+\]
+where $S$ is the hyperplane containing the plane of $D$ defined
+by $s$. The ideal sheaf $I_{D/S}(H)$ is rank one and torsion-free
+on the integral support. Lemma~\ref{syn:primitive-surface-reduction}
+therefore makes its pushforward pure and Gieseker-stable, including
+for singular $S$. Its
+character is $(0,1,3,-1)$. We have verified simplicity, rigidity
+and the required cohomology of $A$, so
+Lemma~\ref{syn:rigid-section-quotients} identifies the section family
+with a full smooth proper $\mathbb P^3$ component. Finally,
+$A^{**}/A=\mathcal O_D(H)$ recovers $D$, so the sixty-four cubics
+give nonisomorphic sheaves $A$ and disjoint components.
+
+Lemma~\ref{syn:cubic-surface-reconstruction} proves that these
+components exhaust the full moduli space in the degree-three
+representative, and also in its degree-nine canonical dual.
+To see the latter without assuming reflexivity in advance, take
+the reflexive hull of any degree-nine sheaf of Euler characteristic
+four.  The same bounds $h^0\leq3$ and $h^2\leq1$ force its defect
+length to be zero.  As for the conic sector, canonical duality,
+equivalently $\mathcal Ext^1_X(-,\mathcal O_X)$, then identifies the
+two moduli spaces of maximal Cohen--Macaulay sheaves, including their
+scheme structures and Behrend functions.
+
+Each component contributes $-4$ by
+Lemma~\ref{syn:rigid-section-quotients}, so the full index is
+\[
+ -64\,\chi(\mathbb P^3)=-64\cdot4=-256.
+\]
+\end{proof}

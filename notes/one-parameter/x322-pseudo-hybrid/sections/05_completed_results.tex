@@ -1,0 +1,134 @@
+\section{Completed amplitudes and the reach of the boundary data}
+\label{syn:results}
+We now apply the curve data of Section~\ref{syn:d4} to the boundary
+rank count and state the completed amplitudes and their comparisons.
+
+\subsection{Completing the reconstruction through genus forty-two}
+\label{syn:completion-through42}
+The wall consequences derived in Section~\ref{syn:future-integration}
+justify the additional conditions at genera 39--41 geometrically,
+independently of modularity. Their zeros also follow from $T_{25}=38$
+and $T_{26}=40$. Thus Assumptions~\ref{syn:ass-boundary-law}
+and~\ref{syn:ass-B-model}, together with these proved conditions,
+suffice through genus 41. At genus 42, the degree-26 zero is again
+geometric, while the degree-27 value uses
+Assumption~\ref{syn:ass-modularity} through the completed modular series.
+Table~\ref{syn:frontier-table} retains the imposed conditions and their
+independent ranks; stronger support zeros remain separately identified
+rather than being substituted for the adopted curve cutoff.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$g$&Unknowns&CM&Gap&Curves&Infinity&Extra&Additional datum\\
+\midrule
+36&106&1&70&23&12&0&---\\
+37&109&1&72&23&12&1&$\GV_{24}^{(37)}=133$\\
+38&112&1&74&24&13&0&---\\
+39&115&1&76&24&13&1&$\GV_{25}^{(39)}=0$\\
+40&118&1&78&25&13&1&$\GV_{26}^{(40)}=1794240$\\
+41&121&1&80&25&14&1&$\GV_{26}^{(41)}=0$\\
+42&124&1&82&25&14&2&$\GV_{26}^{(42)}=0,\ \GV_{27}^{(42)}=101632272$\\
+\bottomrule
+\end{tabular}
+\caption{Independent conditions in the last completed genera. CM means
+constant maps; ``Curves'' counts Castelnuovo zeros. Infinity counts all
+available singular slots in these rows. Every row assumes fixed lower
+genera.}
+\label{syn:frontier-table}
+\end{table}
+
+At genus 42, the extra curve data act on two remaining ambiguity directions.
+The Castelnuovo bound forces zeros through degree 25, while the principal
+part at infinity has fourteen slots. After constant maps and the
+conifold gap there are 41 residual coefficients, so
+\begin{equation}
+d_{42}^{\mathrm{rem}}=41-25-14=2.
+ \label{syn:next-genus-rank}
+\end{equation}
+The conditions in Table~\ref{syn:frontier-table} fix the degree-26
+coefficient first and then the degree-27 coefficient, with all lower
+genera held fixed
+(Corollary~\ref{syn:next-genus-proof}).
+The last infinity family used here is $j=13$, whose regular matching
+requires only genera through $36$; the extension introduces no unknown
+higher-genus matching data.
+
+The reconstruction remains sequential: each completed amplitude feeds
+the next anomaly equation, so a sufficient count at a later genus cannot
+bypass an unresolved earlier amplitude.
+
+\subsection{Completed amplitudes and what the comparisons test}
+\label{cyc:sections-04-global-reconstruction:subsection:10999}
+Under Assumptions~\ref{syn:ass-boundary-law}--\ref{syn:ass-modularity},
+the calculation determines every amplitude from genus two through genus
+42 and its GV expansion in degrees one through fifty, giving 2050
+higher-genus integer entries.\footnote{
+The calculated table also satisfies $144\mid d^2\GV_{d}^{(g)}$, equivalently
+$\bigl(12/\gcd(12,d)\bigr)^2\mid \GV_{d}^{(g)}$, at every entry with
+$0\leq g\leq42$ and $1\leq d\leq50$. This divisibility was not imposed
+in the integration. Its geometric origin and all-genus validity remain
+open; a congruence alone does not fix a rational ambiguity direction.}
+Table~\ref{syn:sample-GV} lists the first three nonzero invariants at
+selected genera and marks the prescribed values.
+\input{research/computation/gv_examples}
+
+Each genus-$g$ fit supplies the shortest initial run of infinity
+coefficients needed for uniqueness and holds back the rest for
+comparison. Table~\ref{syn:input-check-table} distinguishes reproducing
+inputs, which checks the solver, from testing withheld coefficients.
+Both comparisons depend on fixed lower-genus boundary data. A new
+geometric proof of an input does not change its role in the fit.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}
+ >{\raggedright\arraybackslash}p{.32\linewidth}
+ >{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Quantity fixed & Information supplied & Further output compared\\\midrule
+Instanton scale $\eta$ & One pole of $F_5^\infty$, $c_{5,1}$ & First-family coefficients at other genera\\[4pt]
+Regular interactions & Analytic lower-genus $c_{h,r}$ & Later singular families, starting with $c_{g,2}$\\[4pt]
+Genus-$g$ ambiguity & Constant map, gap, curve zeros and the required leading infinity coefficients & Unused poles and GV integrality\\[4pt]
+Genus 38 & Its ordinary boundary fit & Wall prediction $\GV_{25}^{(38)}=68400$\\[4pt]
+Genera 39--42 & Additional wall-derived GV conditions & Remaining degree expansions; the imposed values are not tests\\
+\bottomrule
+\end{tabular}
+\caption{Matching information and subsequent comparisons.}
+\label{syn:input-check-table}
+\end{table}
+
+At genera 14--39, fifty-five subleading infinity coefficients that
+were not inputs to the fit at their own genus agree with the local
+model, and the prediction $\GV_{25}^{(38)}=68400$ is recovered without
+entering the genus-38 fit. All available infinity poles at genera
+40--42 are fit inputs. As a regression check, the implementation reproduces all 600 supplied
+entries at genera two through thirteen and degrees one through fifty,
+including 515 comparisons not supplied to their own genus fits.\footnote{
+One of the 600 entries is a prescribed extremal invariant and 84 are
+imposed Castelnuovo zeros. Subtracting these gives 515 comparisons.
+Counting all 86 zeros below the sharper cutoff of
+\cite[eq.~(3.9)]{Alexandrov:2023zjb} as supplied would give 513;
+$\GV_2^{(2)}=\GV_{10}^{(10)}=0$ are instead checks after reconstruction.}
+Replacing the genus-thirteen extremal input by the leading
+infinity coefficient yields the same amplitudes. Finally, supplying the
+curve-family values $\GV_{24}^{(35)}=92412$ or $\GV_{24}^{(36)}=5976$ in place
+of the last imposed infinity coefficient recovers the same amplitude at
+genus 35 or 36 (Appendix~\ref{syn:app-kkv-near-bound}).
+
+\subsection{Beyond genus forty-two}
+\label{syn:beyond45}
+At genus 43 the residual ambiguity is again two-dimensional and is
+visible in degrees 27 and 28. The ordinary wall relation gives
+$\GV_{27}^{(43)}=5632$. The degree-28 condition, however, requires the wall
+at $(d,m)=(28,-42)$, which lies just outside the ordinary range:
+there $\alpha=9/4$ while $f(7/3)=41/18$. Using it requires excluding an
+additional rank-two wall factor and an assumption on the starting
+chamber, namely the uncorrected Bayer--Macr\`i--Toda (BMT)
+inequality \cite{Bayer:2011xb}, which is not proved for $X$.
+The charge ratio $\alpha$ and ordinary-range boundary $f$ are those of
+Section~\ref{syn:d4} and Appendix~\ref{syn:app-global}. Under such
+assumptions the reconstruction can be continued further; we do not
+pursue this here. Beyond genus 45, the next obstruction involves
+degree-30 curves and D4 charge two.
+
+\FloatBarrier

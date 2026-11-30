@@ -1,0 +1,250 @@
+\section{Reconstructing the amplitudes of \texorpdfstring{$X_{3,2,2}$}{X322}}
+\label{syn:global}
+We turn the local pole formulas into GV invariants by solving the
+holomorphic anomaly equation on the full moduli space. We first count
+which coefficients are fixed by boundary and curve data, then explain
+how one geometric input completes the amplitudes through genus 38.
+This step uses Assumptions~\ref{syn:ass-boundary-law}
+and~\ref{syn:ass-B-model}. Section~\ref{syn:d4} constructs the D4 index
+and derives further curve data; Section~\ref{syn:results} uses those data
+to complete the reconstruction through genus 42.
+
+\subsection{What direct integration leaves undetermined}
+\label{cyc:sections-04-global-reconstruction:subsection:640}
+For $g\geq2$, the BCOV equation is \cite{Bershadsky:1993cx}
+\begin{equation}
+ \partial_{\bar z}F_g=\frac12\bar C_{\bar z}^{zz}
+ \left(D_zD_zF_{g-1}+\sum_{h=1}^{g-1}D_zF_h\,D_zF_{g-h}\right).
+ \label{syn:BCOV-equation}
+\end{equation}
+Here $D_z$ is the special-K\"ahler covariant derivative, incorporating
+the metric and the connection on the Hodge line bundle, and
+$\bar C_{\bar z}^{zz}$ is the complex-conjugate Yukawa coupling with
+indices raised using that metric and the appropriate line-bundle factor.
+The right side is known from lower genera. Propagators are auxiliary
+functions whose antiholomorphic derivatives reproduce these couplings.
+Writing $F_g$ as a polynomial in them turns integration into algebraic
+operations \cite{Yamaguchi:2004bt,Huang:2006hq}. The integration constant
+is the holomorphic ambiguity: solutions with the same lower-genus data differ by a
+holomorphic term.
+
+At genus $g$ we construct a particular polynomial solution, expand it
+at the three boundaries and solve linear equations for the ambiguity.
+We call this solve the \emph{genus-$g$ fit} and its conditions the
+inputs. We then expand the amplitude in large-volume flat coordinates
+to extract GV invariants.
+In the one-parameter model at hand, the standard allowed homogeneous
+variation is
+\begin{equation}
+ \delta F_g^{\rm LV}(z)=\varpi_0(z)^{2g-2}\delta f_g(z),\qquad
+ \delta f_g(z)=\frac{p_g(z)}{(1-432z)^{2g-2}},\quad
+ \deg p_g\leq3g-3.
+ \label{syn:ambiguity}
+\end{equation}
+Here $p_g$ is a polynomial with genus-dependent coefficients,
+$\varpi_0=1+O(z)$ is the large-volume fundamental period, and LV
+denotes that holomorphic frame. We write $\delta$ because the counting
+concerns differences between solutions with the same fixed lower genera;
+the particular solution may already contain conifold poles.
+There are $3g-2$ numerator coefficients.
+The degree bound already incorporates the permitted growth at infinity;
+that bound is not an additional equation when we count the known poles.
+
+The constant-map formula fixes the degree-zero term at large volume:
+\begin{equation}
+ F_g^{\rm const}=
+ \frac{(-1)^{g-1}\chi(X)B_{2g}B_{2g-2}}
+ {4g(2g-2)(2g-2)!},\qquad \chi(X)=-144.
+ \label{syn:constantmap}
+\end{equation}
+It supplies one condition. The ordinary conifold supplies $2g-2$:
+its leading pole has the Schwinger coefficient and the following
+$2g-3$ negative powers vanish. The regular conifold constant is not fixed
+by that gap. Our conifold flat coordinate has the phase for which the
+leading coefficient is $(-1)^{g-1}B_{2g}/[2g(2g-2)]$
+\cite[\S2.2]{Huang:2006hq}. Relative to $b_g$ in
+\eqref{syn:eq-schwinger}, this is the replacement $t_c\mapsto\mathrm i\,t_c$.
+Preserving both sets of conditions reduces
+\eqref{syn:ambiguity} exactly to
+\begin{equation}
+ \delta f_g(z)=\lambda_{g,1}z+\cdots+\lambda_{g,g-1}z^{g-1}.
+ \label{syn:residual}
+\end{equation}
+Indeed, absence of conifold poles makes the original numerator divisible
+by $(1-432z)^{2g-2}$, leaving degree at most $g-1$; the constant map
+then removes its constant coefficient.
+
+\subsection{Conditions from curves and from infinity}
+\label{cyc:sections-04-global-reconstruction:subsection:4020}
+Let $\GV_{d}^{(g)}$ be the genus-$g$, degree-$d$ Gopakumar--Vafa invariant. In our
+convention the instanton part of the large-volume free energy is
+\begin{equation}
+ \sum_{g\geq0}g_s^{2g-2}F_g^{\rm inst}
+ =\sum_{d\geq1}\sum_{h\geq0}\sum_{k\geq1}
+ \frac{\GV_{d}^{(h)}}{k}\left(2\sin\frac{kg_s}{2}\right)^{2h-2}
+ Q^{kd},
+ \label{syn:GV-conversion}
+\end{equation}
+where $t_{\mathrm{LV}}$ is the large-volume flat K\"ahler coordinate and
+$Q=e^{2\pi i t_{\mathrm{LV}}}=z+O(z^2)$ is its exponentiated curve-counting
+variable. The integer $k$ counts multiple covers; $k=1$ gives the
+single-cover contribution, with GV genus label $h$. At fixed $g,d$, the lower-genus and
+proper-cover terms in this expansion are already known in a sequential
+calculation. The remaining coefficient of $\GV_{d}^{(g)}$ is one.
+
+For the reconstruction it is sufficient to use the usual quadratic
+Castelnuovo-type cutoff
+\begin{equation}
+ \GV_{d}^{(g)}=0\quad(g>\Gamma_{\mathrm{std}}(d)),\qquad
+ \Gamma_{\mathrm{std}}(d)=\left\lfloor\frac{d^2}{24}+\frac d2\right\rfloor+1.
+ \label{syn:Castelnuovo}
+\end{equation}
+For brevity write $\Gamma=\Gamma_{\mathrm{std}}$ below and set
+$D_g:=\max\{d\in\Z_{\geq1}:\Gamma(d)<g\}$.
+The forced zeros occupy consecutive degrees $1,\ldots,D_g$.
+Because $\varpi_0^{2g-2}z^r$ begins with $Q^r$, their equations fix
+the coefficients $\lambda_{g,r}$ from the low-degree end of
+\eqref{syn:residual}. The independent rank is
+$C_g=\min(D_g,g-1)$, not necessarily the number of zeros checked.
+
+The pole coefficients at infinity determine the coefficients of the
+highest powers of $z$ in the residual ambiguity. Since all lower-genus amplitudes
+are fixed, the terms built from them in the wavefunction transformation
+cancel between the two solutions. After the common coordinate change,
+the remaining genus-$g$ variation is multiplied only by the prescribed
+period factor of Section~\ref{syn:setup}. In that local frame a residual
+monomial begins, up to a fixed nonzero constant normalization, as
+\begin{equation}
+ \omega_0^{2g-2}z^r\sim
+ s^{4g-4-6r}=s^{2-2g+6j},\qquad j=g-1-r.
+ \label{syn:opposite-triangles}
+\end{equation}
+Thus the leading infinity coefficient fixes $\lambda_{g,g-1}$, the next
+fixes $\lambda_{g,g-2}$, and so on. Analytic period corrections only add
+later terms in these triangular systems. If $K_g$ consecutive infinity
+coefficients, starting with the leading pole, are supplied, their additional rank and the remaining
+dimension are
+\begin{equation}
+ I_g=\min(K_g,g-1-C_g),\qquad
+ d_g^{\mathrm{rem}}=\max(0,g-1-D_g-K_g).
+ \label{syn:rankcount}
+\end{equation}
+Here $K_g$ is the supplied initial run, not necessarily all
+$m_g=\lceil(g-1)/3\rceil$ available polar slots, and
+\(d_g^{\mathrm{rem}}\) counts the coefficients still unfixed.
+The bound \(R_g\) in \eqref{syn:eq-truncation} instead counts
+the interaction orders needed in the local calculation.
+Appendix~\ref{syn:app-global} proves the independence and gives the
+genus-by-genus counts. Overlapping conditions are useful checks, but
+cannot fix more coefficients than the ambiguity contains.
+
+At genus twenty, for example, there are 58 initial coefficients.
+The constant map, 38 conifold conditions and sixteen curve zeros leave
+three. Only the first three of the seven infinity poles are needed
+for uniqueness; the other four can be checked afterwards.
+
+Proposition~\ref{syn:wall-support-proposition} and
+Corollary~\ref{syn:ordinary-wall-unconditional} establish the cutoff
+\eqref{syn:Castelnuovo} through degree thirty, covering every degree at which
+we impose it. Its proof uses two stronger bounds with different roles.
+Let $B_d$, for $1\leq d\leq12$, be the arithmetic-genus bounds in
+\eqref{syn:refined-bound-table}, and let $T_d$, for $1\leq d\leq30$,
+be the PT/GV support cutoffs specified with
+\eqref{syn:tail-cutoff-table}. Table~\ref{syn:genus-cutoffs} distinguishes
+them from the cutoff used to record our fits.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}
+ >{\raggedright\arraybackslash}p{.43\linewidth}
+ >{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+Bound & Statement proved or adopted here & Use in the reconstruction\\\midrule
+$\Gamma_{\mathrm{std}}(d)$ &
+$\GV_d^{(g)}=0$ for $g>\Gamma_{\mathrm{std}}(d)$, proved for $d\leq30$ &
+Adopted curve zeros in the reported ambiguity counts\\[4pt]
+$T_d$ &
+$\operatorname{PT}(d,m)=0$ for $m<1-T_d$ and
+$\GV_d^{(g)}=0$ for $g>T_d$, for $d\leq30$ &
+Support in wall conversion and selected additional zero conditions\\[4pt]
+$B_d$ &
+$p_a(C)\leq B_d$ for every pure degree-$d$ curve, for $d\leq12$ &
+Geometric input to the wall theorem and low-degree PT support\\
+\bottomrule
+\end{tabular}
+\caption{Three genus bounds and their roles. The arithmetic genus is
+$p_a(C)=1-\chi(\mathcal O_C)$, where $\chi(\mathcal O_C)$ is the
+cohomological Euler characteristic. A pure curve has no embedded or
+isolated zero-dimensional components. The stable-pair invariant
+$\operatorname{PT}(d,m)$ counts pure one-dimensional sheaves of degree
+$d$ and Euler characteristic $m$, with a section whose cokernel is
+zero-dimensional; Section~\ref{syn:d4} explains its use.}
+\label{syn:genus-cutoffs}
+\end{table}
+
+The geometric $B_d$ bounds and primitive D4 sheaf bounds establish the
+ordinary wall identities. Those identities, the GW/PT correspondence
+and finiteness of the GV expansion in genus at each degree then imply
+the $T_d$ support, and hence the weaker quadratic cutoff.
+The invariant-support statements do not bound the
+genus of every higher-degree curve scheme.
+For example, $\Gamma_{\mathrm{std}}(26)=42$, whereas $T_{26}=40$ proves
+the additional zeros $\GV_{26}^{(41)}=\GV_{26}^{(42)}=0$.
+We retain the cutoff \eqref{syn:Castelnuovo} in the reported fit counts;
+stronger conditions are identified separately when they are supplied.
+
+Vanishing constraints come from these support bounds or from separately
+established geometric and wall-crossing values. In particular, we do not
+propagate isolated zeros by imposing the additional rule
+\[
+ \GV_d^{(g)}=0\quad\Longrightarrow\quad\GV_d^{(g+1)}=0.
+\]
+
+The piecewise cutoff in \cite[eq.~(3.9)]{Alexandrov:2023zjb}
+sharpens the quadratic cutoff only at degrees two and ten in the
+range used here.\footnote{The additional zeros
+$\GV_2^{(2)}=\GV_{10}^{(10)}=0$ follow from the low-degree theorem.
+Their degrees exceed the residual degree $g-1$ at those genera, so they
+add no independent rank. Using the weaker cutoff therefore gives the
+same per-genus ranks without requiring more infinity coefficients;
+these two sharper zeros can be checked after reconstruction.}
+Section~\ref{syn:stability-input} explains the finite support needed
+for the wall conversion.
+
+Supplying all $m_g$ polar coefficients gives
+uniqueness through genus 36 from constant maps, conifold gap and
+Castelnuovo vanishing alone. At genus 37 a monomial $z^{24}$ survives:
+its infinity expansion begins at $s^0$, so no polar coefficient constrains it.
+The surviving low-degree invariant and regular infinity term describe
+the same ambiguity direction.
+Figure~\ref{syn:fig-ambiguity-ends} makes the two triangular eliminations
+visible. Its second row previews the genus-$42$ rank calculation in
+Section~\ref{syn:results}: additional curve data must determine the amber
+coefficients, because infinity poles cannot see their regular terms.
+\input{figures/ambiguity_two_ends}
+
+\subsection{A geometric input completes the baseline calculation}
+\label{cyc:sections-04-global-reconstruction:subsection:8914}
+The first missing datum is the maximal-genus invariant
+\begin{equation}
+ \GV_{24}^{(37)}=133
+ \label{syn:extremal37}
+\end{equation}
+given in \cite[eq.~(4.29)]{Alexandrov:2023zjb}. The hyperplane D4 index
+seven and ordinary-wall factor nineteen give $133=19\cdot7$,
+independently of determining the modular series
+(Corollary~\ref{syn:extremal-genus37-wall});
+Section~\ref{syn:d4} explains that wall relation.
+
+This value fixes the surviving $z^{24}$ coefficient at genus 37,
+after which the boundary conditions determine genus 38 without further
+input. The modular fit uses amplitudes only through genus 37;
+genus 38 remains available for comparison with its curve predictions.
+
+The recursive boundary law introduces no dependence on future amplitudes.
+After calibrating $\eta$ from $c_{5,1}$, family $j\geq2$ first becomes
+singular at $g=3j+2$, while its regular matching uses genera at most
+$3j-3$. Section~\ref{syn:results} records the supplied conditions and
+unused comparisons for the completed calculation.
+
+\FloatBarrier

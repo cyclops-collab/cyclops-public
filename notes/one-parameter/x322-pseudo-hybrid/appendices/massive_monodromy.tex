@@ -1,0 +1,297 @@
+\section{Massive monodromy orbits and the allowed interaction powers}
+\label{syn:app-massive-monodromy}
+Section~\ref{syn:interaction-ansatz} motivates regular interactions by
+integrating out massive particles, but a generic particle generates more
+scalar powers than the proposed boundary action contains. This appendix
+examines a possible cancellation between particles related by monodromy.
+The cancellation is an exact algebraic statement under the hypotheses
+below. Identifying its terms with the actual stable massive spectrum of
+$X_{3,2,2}$ remains a physical question.
+
+\subsection{How a massive brane can couple to the light gauge sector}
+\label{syn:massive-charge-coupling}
+The curve $\mathcal C$ of Section~\ref{syn:geometry} organizes Clifford
+modules and their brane images. It is an auxiliary parameter curve,
+rather than an embedded curve on $X$ carrying gauge fields. A massive
+brane therefore need not intersect $\mathcal C$ or belong to the selected
+Clifford category in order to carry an $SU(2)$ charge.
+
+In the integral electric--magnetic basis of Appendix~\ref{syn:app-light},
+the light pair is $(e,m)$ and the spectator pair is $(v,u)$, with
+$\chi(e,m)=\chi(v,u)=1$ and all mixed pairings zero. A charge with no
+light magnetic component has the form
+\[
+ \Gamma=\delta+q e,\qquad
+ \delta\in\Z v\oplus\Z u,\qquad q=\chi(\Gamma,m)\in\Z.
+\]
+The spectator component can give a nonzero limiting mass, while $q$
+is its electric Cartan charge. In particular, possible charges
+$\delta\pm e$ have the two fundamental weights. They can be charged
+even though $\chi(e,\Gamma)=0$: the Dirac pairing with an electric
+particle measures magnetic nonlocality, not its electric charge.
+Open strings between a massive brane and the constructed light branes
+provide further data about their interactions. Finding these data is
+distinct from requiring the massive brane itself to lie in the light
+Clifford category.
+This describes the minimally coupled charged-particle mechanism used
+in Section~\ref{syn:interaction-ansatz}. More general massive modes can
+affect regular interactions through other couplings. Even a spectator
+central charge can depend on $a$ beyond its constant leading term.
+
+\subsection{An explicit cancellation between three massive thresholds}
+\label{syn:massive-triplet-filter}
+Set $\omega=\exp(2\pi\mathrm i/3)$. Consider three formal copies of
+the massive fundamental hypermultiplet of
+\eqref{syn:eq-heavy-threshold}, with equal multiplicities and complex
+central charges $M,\omega M,\omega^2M$ at $a=0$, where $M\ne0$.
+Each has fundamental electric charges $\pm1$ and holomorphic mass
+eigenvalues $\omega^jM\pm a$. These complex phases are
+phases of holomorphic masses; their limiting physical masses have the
+same magnitude. For $h\geq2$, their combined threshold is
+\begin{equation}
+ H_h(a)=b_h\sum_{j=0}^{2}
+ \left[(\omega^jM+a)^{2-2h}+(\omega^jM-a)^{2-2h}\right],
+ \qquad b_h=\frac{B_{2h}}{2h(2h-2)}.
+ \label{syn:eq-massive-triplet}
+\end{equation}
+The Bernoulli numbers and the particle-loop convention are those of
+\eqref{syn:eq-schwinger}. We expand for $|a|<|M|$.
+
+\begin{lemma}[The phase sum selects inverse sixth powers]
+\label{syn:lemma-massive-triplet}
+In \eqref{syn:eq-massive-triplet}, the coefficient of $a^n$ vanishes
+unless
+\begin{equation}
+ n=6r+2-2h,\qquad r\in\Z_{\geq1}.
+ \label{syn:eq-massive-selection}
+\end{equation}
+Its surviving terms are proportional to $a^nM^{-6r}$. For positive
+scalar powers, $n\geq2$, this implies $h\leq3r$.
+\end{lemma}
+\begin{proof}
+The two signs of $a$ cancel every odd $n$. For even $n$, the binomial
+expansion gives
+\[
+ [a^n]H_h
+ =2b_h\binom{2-2h}{n}M^{-p}
+       \sum_{j=0}^{2}\omega^{-jp},\qquad p=2h+n-2.
+\]
+The finite geometric sum is three if $3$ divides $p$, and zero
+otherwise. Since $n$ is even, $p$ is even as well. Hence a nonzero
+coefficient requires $p=6r$. Here $p\geq2$, so $r\geq1$.
+Solving for $n$ proves the stated power and inverse-mass order.
+For positive even $n$, the inequality $6r+2-2h\geq2$ is $h\leq3r$.
+\end{proof}
+
+For example, at genus two this removes the constant and quadratic
+terms present for one massive fundamental. Summing the six inverse
+squares gives
+\begin{equation}
+ H_2(a)=6b_2\frac{a^4(a^6+5M^6)}{(a^6-M^6)^2}
+ =b_2\left(\frac{30a^4}{M^6}
+             +\frac{66a^{10}}{M^{12}}+\cdots\right).
+ \label{syn:eq-massive-triplet-example}
+\end{equation}
+Indeed, the six masses up to sign are the roots of $x^6-M^6$;
+differentiating its logarithmic derivative evaluates their inverse
+squares. The first term has the scalar dependence of
+$(W^2)^2\Tr\Phi^4$. With the chiral completion chosen in
+Section~\ref{syn:interaction-ansatz}, the positive scalar powers in the
+lemma give the operator pattern
+\[
+ M^{-6r}(W^2)^h\Tr\Phi^{6r+2-2h},\qquad 2\leq h\leq3r.
+\]
+Here $\Phi$ is the chiral superfield of the retained gauge vector
+multiplet, whose lowest component is $\phi$, and $W$ is the
+gravitational Weyl multiplet, as in
+Section~\ref{syn:interaction-ansatz}.
+The scalar-independent term at $h=3r+1$ can also survive; it belongs
+to the regular gravitational vacuum amplitude and is omitted from
+the instanton-dependent interaction ansatz.
+
+\subsection{Why the boundary monodromy suggests such an orbit}
+\label{syn:massive-monodromy-covariance}
+The third roots of unity in this illustration have a geometric source.
+Let $T$ denote positive monodromy around $\psi=0$, with convention
+$Z_{T\Gamma}(\psi)=Z_\Gamma(e^{2\pi\mathrm i}\psi)$.
+The local exponents of \eqref{syn:local-PF} are
+$1/3,1/2,1/2,2/3$. Thus the spectator periods have order-three
+phases, whereas the electric period changes sign and its magnetic
+companion also acquires a logarithmic shift. This structure was
+identified in \cite[Secs.~4.1 and 4.3]{Aspinwall:2009qy}.
+
+\begin{lemma}[Monodromy in the integral charge basis]
+\label{syn:lemma-massive-charge-monodromy}
+In the charge basis of Appendix~\ref{syn:app-light},
+\begin{equation}
+ Tv=4v-3u,\qquad Tu=7v-5u,\qquad
+ Te=-e,\qquad Tm=-m-e.
+ \label{syn:eq-massive-charge-monodromy}
+\end{equation}
+In particular, $T^3=1$ on the spectator lattice, while $T^6=1$
+on $\Z v\oplus\Z u\oplus\Z e$.
+\end{lemma}
+\begin{proof}
+The electric period and the ratio \eqref{syn:geom-magnetic} give
+$Te=-e$ and $Tm=-m-e$. Monodromy preserves the Euler pairing, so it
+preserves the symplectic orthogonal spectator lattice. Relative to the
+common leading residue in Appendix~\ref{syn:app-light}, the coefficients
+of $Z_v,Z_u$ are $1,c_-$, where
+$c_-=3/2-\mathrm i\sqrt3/6$. Continuation multiplies that residue
+by $\omega$. Since $1,c_-$ are linearly independent over $\mathbb R$,
+the equations
+\[
+ \omega=4-3c_-,\qquad \omega c_-=7-5c_-
+\]
+determine the two spectator images. The matrix
+$\left(\begin{smallmatrix}4&7\\-3&-5\end{smallmatrix}\right)$
+has characteristic polynomial $x^2+x+1$, hence its cube is the
+identity. Together with $Te=-e$, this proves the finite-order claims.
+\end{proof}
+
+The masses in the compactification need not be constant plus a
+linear electric term. Their exact period dependence can be retained.
+Define the holomorphic mass in our electric units by
+\begin{equation}
+ \mathfrak m_\Gamma(a)=\frac{\pi}{\sqrt3}\frac{Z_\Gamma}{\omega_0},
+ \qquad \mathfrak m_e=a.
+ \label{syn:eq-massive-holomorphic-mass}
+\end{equation}
+This is distinct from the physical norm $e^{K/2}|Z_\Gamma|$.
+Set $\zeta=\exp(\pi\mathrm i/3)$, so $\omega=\zeta^2$.
+The reference period obeys $\omega_0\mapsto\omega\omega_0$ and
+$a\mapsto\zeta a$. Consequently
+\begin{equation}
+ \mathfrak m_{T\Gamma}(a)=\omega\mathfrak m_\Gamma(\zeta a).
+ \label{syn:eq-massive-mass-covariance}
+\end{equation}
+For charges without a light magnetic component, division by
+$\omega_0$ leaves analytic functions of $a$: the second spectator
+solution starts at $a^2$ times a Taylor series in $a^6$, and the
+electric solution is proportional to $a$.
+
+\begin{proposition}[Conditional selection for exact massive periods]
+\label{syn:prop-massive-orbit-covariance}
+Let $\mathcal O$ be a finite $T$-invariant set of charges without a
+light magnetic component. Suppose their functions
+$\mathfrak m_\Gamma(a)$ are nonzero at $a=0$. At a fixed $h\geq2$,
+assume that their combined protected contribution is
+\[
+ H_h^{\mathcal O}(a)=\sum_{\Gamma\in\mathcal O}
+ C_{\Gamma,h}\mathfrak m_\Gamma(a)^{2-2h},\qquad
+ C_{T\Gamma,h}=C_{\Gamma,h},
+\]
+with constant coefficients $C_{\Gamma,h}$. Then
+\begin{equation}
+ H_h^{\mathcal O}(\zeta a)
+ =\zeta^{2-2h}H_h^{\mathcal O}(a).
+ \label{syn:eq-massive-orbit-covariance}
+\end{equation}
+Its Taylor coefficients vanish unless their scalar degree satisfies
+\eqref{syn:eq-massive-selection}.
+\end{proposition}
+\begin{proof}
+Use \eqref{syn:eq-massive-mass-covariance} and reindex the finite sum
+by $\Gamma\mapsto T\Gamma$. This gives a factor
+$\omega^{2h-2}=\zeta^{2-2h}$, proving
+\eqref{syn:eq-massive-orbit-covariance}. Each summand is analytic at
+$a=0$. Comparing Taylor coefficients requires
+$\zeta^n=\zeta^{2-2h}$, or $n+2h-2\in6\Z$. Since $h\geq2$
+and $n\geq0$, the multiple of six is positive.
+\end{proof}
+
+For hypermultiplet kernels $C_{\Gamma,h}$ is $b_h$ times their
+protected multiplicity. More general multiplets require the appropriate
+spin-dependent particle contribution; a universal protected calculation
+in a graviphoton background is described in
+\cite[Secs.~1.1--1.2 and 3.4]{Dedushenko:2014nya}.
+The proposition specifies the required form and covariance of the sum;
+it does not infer that form from a list of stable charges alone.
+
+\subsection{Logarithmic thresholds in the constant-mass model}
+\label{syn:massive-logarithmic-thresholds}
+The constant-mass illustration also extends to the logarithmic
+thresholds at $h=0,1$. Suppressing overall threshold normalizations,
+define
+\begin{align*}
+ L_1(a)&=\sum_{j=0}^2\sum_{\sigma=\pm1}
+   \log\frac{\omega^jM+\sigma a}{M_{\mathrm{ref}}},\\
+ L_0(a)&=\sum_{j=0}^2\sum_{\sigma=\pm1}
+   (\omega^jM+\sigma a)^2
+   \log\frac{\omega^jM+\sigma a}{M_{\mathrm{ref}}}.
+\end{align*}
+Here $M_{\mathrm{ref}}\ne0$ is a fixed reference mass, and the logarithms
+use analytic branches for $|a|<|M|$. These functions concern the toy
+thresholds, rather than a complete prescription for the genus-zero
+and genus-one amplitudes.
+\begin{lemma}[Logarithmic thresholds in the constant-mass model]
+\label{syn:lemma-massive-logarithms}
+Let $P_2(a)$ be the Taylor polynomial of $L_0(a)$ through degree two.
+Then $L_1(a)-L_1(0)$ contains only powers $a^{6r}M^{-6r}$, and
+$L_0(a)-P_2(a)$ only powers $a^{6r+2}M^{-6r}$, with $r\geq1$.
+\end{lemma}
+\begin{proof}
+For each $j$, subtracting the value at $a=0$ from the sign pair gives
+$\log(1-a^2/(\omega^jM)^2)$. Multiplying its three arguments and
+fixing the logarithm to vanish at $a=0$ gives
+\[
+ L_1(a)-L_1(0)=\log(1-a^6/M^6)
+   =-\sum_{r\geq1}\frac{a^{6r}}{rM^{6r}}.
+\]
+Differentiating each term of $L_0$ twice gives
+$L_0''(a)=2L_1(a)+18$. Subtract the value of this relation at zero
+and integrate twice with zero constant and linear terms. The result is
+\[
+ L_0(a)-P_2(a)
+ =-2\sum_{r\geq1}
+ \frac{a^{6r+2}}{r(6r+1)(6r+2)M^{6r}}.
+\]
+Changes of logarithm branch or reference mass affect only the
+constant or quadratic-polynomial terms removed here.
+\end{proof}
+Together, the power and logarithmic kernels give the displayed operator
+pattern with positive scalar powers and $0\leq h\leq3r$ in this
+constant-mass model.
+
+\subsection{What remains to establish physically}
+\label{syn:massive-monodromy-status}
+The integral monodromy supplies the order-three phases,
+but does not ensure equal protected contributions in one stability
+chamber. Monodromy transports stability conditions; wall crossing may
+change which particles are present. A microscopic derivation must
+identify either complete contributing orbits or a wall-crossing
+completion with the required covariance.
+
+There is also an electric--magnetic issue. The orbit in
+\eqref{syn:eq-massive-charge-monodromy} satisfies
+$\chi(v,Tv)=-3$. Thus its members are mutually nonlocal with respect
+to the spectator gauge field. They cannot all be treated as ordinary
+electric hypermultiplets in one local Lagrangian. The illustrative sum
+must be justified by an appropriate duality-covariant protected
+calculation. The logarithmic kernels at $h=0,1$ also require control of
+their branches and local terms when the exact, nonconstant periods are
+used.
+
+The finite-orbit hypothesis also restricts the charges being considered.
+A brane with spectator charge and a light magnetic component can still
+have a nonzero limiting mass. Its normalized central charge generally
+contains $a\log a$, and the shift of $m$ in
+\eqref{syn:eq-massive-charge-monodromy} can produce an infinite orbit.
+The finite-orbit calculation therefore does not account for every possible
+massive brane. One must identify which sectors contribute and justify
+the covariance of their complete protected contribution.
+
+Finally, the selection rule concerns scalar and gravitational degrees.
+The instanton parameter $\eta=\rho^2$ has mass dimension $-6$, so
+the allowed $M^{-6r}$ terms have the dimensions of $\eta^r$. This
+does not identify $M^{-6}$ with the calibrated $\eta$ or determine the
+strengths $\gamma_{r,h}$. Nor does the calculation determine the
+instanton operator prescription of Section~\ref{syn:worked-insertion}:
+terms that vanish on the constant commuting scalar background can
+still matter on instanton configurations. The present proof constrains
+the scalar-dependent thresholds, rather than all such non-Abelian
+couplings and contact terms.
+The proposed mechanism would explain why the allowed operators are
+separated by six powers, while their numerical coefficients and their
+evaluation on instantons still require a microscopic calculation or the
+matching procedure used in the main text.

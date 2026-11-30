@@ -1,0 +1,63 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.72cm,y=.9cm,>=Latex,font=\small]
+ \foreach \j in {1,...,4}{
+  \pgfmathtruncatemacro{\row}{\j-1}
+  \pgfmathtruncatemacro{\threshold}{3*\j+2}
+  \foreach \g in {0,...,14}{
+   \ifnum\g<\threshold
+    \fill[gray!7] (\g,\row) rectangle ++(1,1);
+   \else
+    \fill[TheoryBlue!20] (\g,\row) rectangle ++(1,1);
+   \fi
+   \draw[gray!40] (\g,\row) rectangle ++(1,1);
+  }
+  \node[left] at (-.2,\row+.5) {$j=\j$};
+ }
+ \foreach \g in {0,...,3}{
+  \fill[TheoryAmber!30] (\g,0) rectangle ++(1,1);
+  \draw[gray!40] (\g,0) rectangle ++(1,1);
+ }
+ \foreach \g in {0,...,6}{
+  \fill[TheoryAmber!30] (\g,1) rectangle ++(1,1);
+  \draw[gray!40] (\g,1) rectangle ++(1,1);
+ }
+ \draw[TheoryBlue,thick] (5,0)--(5,1)--(8,1)--(8,2)--(11,2)--(11,3)--(14,3)--(14,4);
+ \draw[TheoryAmber,thick,rounded corners] (0,0) rectangle (4,1);
+ \draw[TheoryAmber,thick,rounded corners] (0,1) rectangle (7,2);
+ \draw[TheoryBlue,very thick] (8.5,1.5) circle (.27);
+ \draw[TheoryBlue,very thick] (11.5,2.5) circle (.27);
+ \draw[->,very thick,TheoryAmber] (2,.55)
+  to[bend left=12] node[pos=.6,above,fill=white,inner sep=1pt] {$r=1$} (8.2,1.5);
+ \draw[->,very thick,TheoryAmber] (4,1.6)
+  to[bend left=12] node[pos=.6,above,fill=white,inner sep=1pt] {$r=2$} (11.2,2.5);
+ \foreach \g in {0,...,14}{\node[below,font=\footnotesize] at (\g+.5,-.08) {$\g$};}
+ \node[below] at (7.5,-.65) {genus $g$};
+ \node[align=center] at (7.5,4.65)
+  {$c_{g,j}$ is singular for $g\geq3j+2$ (blue region)};
+ \fill[gray!7] (0,-1.65) rectangle ++(.4,.35);
+ \draw[gray!60] (0,-1.65) rectangle ++(.4,.35);
+ \node[anchor=west,font=\footnotesize] at (.65,-1.48) {regular coefficient};
+ \fill[TheoryAmber!30] (5.4,-1.65) rectangle ++(.4,.35);
+ \node[anchor=west,font=\footnotesize] at (6.05,-1.48) {matching inputs};
+ \fill[TheoryBlue!20] (11.1,-1.65) rectangle ++(.4,.35);
+ \node[anchor=west,font=\footnotesize] at (11.75,-1.48) {pole};
+\end{tikzpicture}
+\caption{Regular matching precedes the poles it predicts. A cell denotes
+the coefficient $c_{g,j}$ of $s^{2-2g+6j}$, with the leading logarithms
+removed at $g=0,1$. The leading family $j=0$ is not shown. At order
+$r=1$, the four amber inputs $c_{h,1}$, $0\leq h\leq3$, fix four
+couplings whose first singular effect is at $(g,j)=(8,2)$.
+At order $r=2$, seven inputs $c_{h,2}$ through $h=6$ first affect the
+pole at $(11,3)$. In both cases the inputs fix new couplings after
+subtracting already known instanton contributions. The arrows point
+to the first affected pole, which combines the new interactions with
+contributions fixed at earlier steps. Each interaction also affects
+later genera and can enter later families.
+The largest family indices at genera $2,5,8,11$ are $0,1,2,3$,
+respectively; no extra regular interaction is needed at genus five.
+At genus eight the one-loop determinant, bare two- and connected
+four-instanton terms, and order-one insertions on two instantons suffice.
+In general the first pole influenced by order $r$ is at $g=3r+5$.}
+\label{syn:fig-genus-lattice}
+\end{figure}

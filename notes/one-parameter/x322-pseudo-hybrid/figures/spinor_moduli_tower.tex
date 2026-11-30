@@ -1,0 +1,52 @@
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,
+ box/.style={draw=TheoryBlue,rounded corners,align=center,
+ text width=5.8cm,inner sep=7pt,fill=TheoryBlue!4}]
+ \node[align=center] at (3.8,.7)
+  {Fix one of the fourteen spinor bundles $V$, with $H^0(X,V)\simeq\C^4$.};
+ \node[box] (leading) at (0,-.6)
+  {$\mathcal M_V^{(0)}=\operatorname{Gr}(2,4)$\\[4pt]
+   choose $W\subset H^0(X,V)$, $\dim W=2$};
+ \node[box] (sheaf) at (0,-3.4)
+  {$i_*F=\operatorname{coker}(W\otimes\mathcal O_X\to V)$\\[4pt]
+   $\widehat q_0=3/2$};
+ \draw[->,thick] (leading)--node[right,font=\footnotesize] {evaluation map} (sheaf);
+ \node[box] (defect) at (7.6,-.6)
+  {$\mathcal M_V^{(1)}=\{(p,[\ell],W):W\subset\mathsf H_{p,\ell}\}$\\[4pt]
+   $\mathsf H_{p,\ell}=\ker(H^0(X,V)\xrightarrow{\ell\circ\mathrm{ev}_p}\C)
+      \simeq\C^3$};
+ \node[box] (quotient) at (7.6,-3.4)
+  {$\PP(V^*)$\\[4pt]
+   choose $p$ and a quotient $\ell:V_p\twoheadrightarrow\C$};
+ \node[box] (base) at (7.6,-5.6) {$X$: choose the point $p$};
+ \draw[->,thick] (defect)--node[right,font=\footnotesize,align=left]
+  {forget $W$\\fiber $\operatorname{Gr}(2,3)=\PP^2$} (quotient);
+ \draw[->,thick] (quotient)--node[right,font=\footnotesize,align=left]
+  {forget $[\ell]$\\fiber $\PP^1$} (base);
+ \node[align=center] at (0,-5.6)
+  {$\dim\mathcal M_V^{(0)}=4$\\[5pt]
+   $\chi(\mathcal M_V^{(0)})=6$};
+ \node[align=center] at (7.6,-7.0)
+  {$\dim\mathcal M_V^{(1)}=3+1+2=6$\\[5pt]
+   $\chi(\mathcal M_V^{(1)})=\chi(X)\cdot2\cdot3=-864$};
+ \node[draw=TheoryGreen,rounded corners,fill=TheoryGreen!7,
+  align=center,inner sep=7pt] at (0,-8.2)
+  {$\Omega_{1,6}(3/2)=14\cdot6=84$};
+ \node[draw=TheoryGreen,rounded corners,fill=TheoryGreen!7,
+  align=center,inner sep=7pt] at (7.6,-8.2)
+  {$\Omega_{1,6}(1/2)=14\cdot(-864)=-12096$};
+\end{tikzpicture}
+\caption{For fixed $V$, the superscripts $(0)$ and $(1)$ count point
+defects. Here $\PP(V^*)$ parametrizes lines in $V_p^*$, equivalently
+one-dimensional quotients of $V_p$; $[\ell]$ identifies maps up to a
+nonzero scalar, and $\mathrm{ev}_p$ evaluates a section at $p$.
+The left arrow constructs the cokernel; the right arrows forget the
+indicated choices. On the right the sheaf is $\ker(F\twoheadrightarrow k_p)$,
+with $W\subset\mathsf H_{p,\ell}$ ensuring that the quotient descends.
+Both spaces are smooth and even-dimensional, so their Behrend signs
+are positive. The full indices use the completeness proof in
+Appendix~\ref{syn:app-global}; Remark~\ref{syn:spinor-bound-states}
+gives the brane interpretation.}
+\label{syn:fig-spinor-tower}
+\end{figure}

@@ -1,0 +1,67 @@
+\subsection{One deformation calculation for the conic and cubic families}
+\label{syn:rigid-presentations}
+
+Varying a section changes its quotient sheaf. The following calculation
+shows when these variations exhaust the quotient's infinitesimal
+deformations; the conic and cubic applications verify its hypotheses
+separately. All Hom and Ext groups are computed on $X$.
+
+\begin{lemma}[Quotients of a rigid sheaf by one section]
+\label{syn:rigid-section-quotients}
+Let $X$ be a smooth projective Calabi--Yau threefold with
+$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$. Let $A$ be a rank-one
+torsion-free sheaf such that
+\[
+ \operatorname{Hom}(A,A)=\mathbb C,\qquad
+ \operatorname{Ext}^1(A,A)=0,\qquad
+ h^0(A)=4,\quad H^{i>0}(A)=0.
+\]
+Thus $A$ is simple, meaning its only endomorphisms are scalars, and
+rigid, meaning it has no nontrivial first-order deformation. Suppose every nonzero section has a
+pure Gieseker-stable quotient $G_s$ in
+\[
+ 0\longrightarrow\mathcal O_X\xrightarrow{s}A
+   \longrightarrow G_s\longrightarrow0.
+\]
+Then $\mathbb P H^0(A)\simeq\mathbb P^3$ is a full smooth proper
+component of the stable-sheaf moduli space. Its weighted Euler
+characteristic is $-4$. Families arising from nonisomorphic sheaves
+$A$ are disjoint.
+\end{lemma}
+\begin{proof}
+Calabi--Yau duality and the cohomology of $A$ give
+$\operatorname{Ext}^{0,1,2}(A,\mathcal O_X)=0$.
+The section sequence gives $h^0(G_s)=3$. Applying
+$\operatorname{Hom}(A,-)$ gives
+\[
+ \operatorname{Hom}(A,G_s)=\mathbb C,\qquad
+ \operatorname{Ext}^1(A,G_s)=0.
+\]
+The generator of $\operatorname{Hom}(A,G_s)$ is the quotient map
+$A\to G_s$; its composition with $s$ is zero.
+Since $G_s$ is stable and hence simple, applying
+$\operatorname{Hom}(-,G_s)$ therefore gives
+\[
+ \operatorname{Ext}^1(G_s,G_s)
+       \simeq H^0(G_s)=H^0(A)/\mathbb Cs\simeq\mathbb C^3.
+\]
+The connecting map is the deformation obtained by varying $s$
+modulo scale, so it identifies the tangent map of the section family.
+The universal section is fiberwise injective and has a flat cokernel.
+
+Applying $\operatorname{Hom}(-,\mathcal O_X)$ to the same sequence
+gives $\operatorname{Ext}^1(G_s,\mathcal O_X)=\mathbb C$.
+The unique nonsplit extension recovers $A$ and its section line
+up to scalar. This proves injectivity on geometric points, and
+families from nonisomorphic $A$ cannot meet.
+
+The parameter map from $\mathbb P^3$ to the separated stable-sheaf
+moduli space is proper. It is injective on geometric points and
+unramified, by the tangent calculation, hence is a closed immersion.
+The image gives a lower bound of three for the local dimension of the
+moduli space, while its three-dimensional tangent space gives an upper
+bound of three. Equality makes the local ring regular of dimension
+three, and the image is open as well as closed. Its Behrend function is
+$(-1)^3=-1$, so its weighted Euler characteristic is
+$-\chi(\mathbb P^3)=-4$ \cite{Behrend:2005wzg}.
+\end{proof}

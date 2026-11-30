@@ -1,0 +1,245 @@
+% Based on the CYCLOPS note template; cyclops.bib contains the cited collaboration entries.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,longtable,graphicx}
+\usepackage{mathrsfs,microtype,xcolor,tikz,placeins}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{TheoryBlue}{HTML}{245B78}
+\definecolor{TheoryAmber}{HTML}{956014}
+\definecolor{TheoryGreen}{HTML}{326A51}
+\definecolor{ConjecturalResultColor}{HTML}{7B3294}
+\newcommand{\conjecturalresult}[1]{\textcolor{ConjecturalResultColor}{#1}}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+%---------------------------------------------------------------------
+% CYCLOPS header at the top of the first page, with the stage of the
+% document and the validation status of its results (\notestage and
+% \notestatus, defined below). The logo is taken from
+% collaboration/assets/ of the repository (or from the note's own folder);
+% if it is not found, the header is printed without it.
+%---------------------------------------------------------------------
+\newcommand{\cyclopslogo}{%
+  \IfFileExists{cyclops_mark.png}{\includegraphics[height=1.1cm]{cyclops_mark.png}}{%
+  \IfFileExists{../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../collaboration/assets/cyclops_mark.png}}{%
+  \IfFileExists{../../../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../../../collaboration/assets/cyclops_mark.png}}{}}}}
+\makeatletter
+\def\cyclops@capfirst#1#2\@nil{\MakeUppercase{#1}#2}
+\newcommand{\cyclopsheader}{%
+  \vspace*{-1.6cm}%
+  \noindent\makebox[0pt][l]{\large\sffamily The CYCLOPS collaboration}%
+  \hfill\raisebox{-0.4\height}{\cyclopslogo}\hfill
+  \makebox[0pt][r]{\large\sffamily\expandafter\cyclops@capfirst\notestage\@nil
+    \edef\cyclops@status{\notestatus}\ifx\cyclops@status\@empty\else\ $\cdot$\ \notestatus\fi}\par
+  \vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\par}
+\let\cyclops@maketitle\maketitle
+\renewcommand{\maketitle}{\cyclopsheader{\let\newpage\relax\cyclops@maketitle}}
+\makeatother
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Db}{D^b}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\Fg}{F_g^{\infty}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\Li}{Li}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% CYCLOPS notation for curve and sheaf invariants.
+\newcommand{\GV}{\mathrm{GV}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\DT}{\mathrm{DT}}
+
+%---------------------------------------------------------------------
+% Tailpieces, to separate parts of a note, e.g. \begin{center}\greekkey{5}\end{center}.
+% Each takes the number of units and an optional colour: \meander[minoanred]{6}.
+%---------------------------------------------------------------------
+\definecolor{minoanred}{RGB}{150,45,30}
+% Simple Greek key
+\newcommand{\greekkey}[2][black]{%
+\begin{tikzpicture}[x=0.1cm,y=0.1cm,line width=0.7pt,line cap=rect,line join=miter,color=#1]
+  \pgfmathtruncatemacro{\n}{#2-1}
+  \draw (-2,0) -- (0,0) \foreach \k in {0,...,\n}{
+    -- ++(0,3) -- ++(3,0) -- ++(0,-2) -- ++(-1,0) -- ++(0,1) -- ++(-1,0) -- ++(0,-2) -- ++(3,0)} -- ++(1,0);
+\end{tikzpicture}}
+% Full Greek meander (double turn) between two rules
+\newcommand{\meander}[2][black]{%
+\begin{tikzpicture}[x=0.075cm,y=0.075cm,line width=0.7pt,line cap=rect,line join=miter,color=#1]
+  \pgfmathtruncatemacro{\n}{#2-1}
+  \draw (-2,0) -- (0,0) \foreach \k in {0,...,\n}{
+    -- ++(0,4) -- ++(4,0) -- ++(0,-3) -- ++(-2,0) -- ++(0,1) -- ++(1,0) -- ++(0,1)
+    -- ++(-2,0) -- ++(0,-3) -- ++(4,0)} -- ++(1,0);
+  \draw (-2,-1) -- ({5*#2+1},-1);
+  \draw (-2,5) -- ({5*#2+1},5);
+\end{tikzpicture}}
+% Minoan running double spirals
+\newcommand{\runningspiral}[2][black]{%
+\begin{tikzpicture}[line width=0.7pt,line cap=round,color=#1]
+  \def\R{0.22}\def\D{0.62}
+  \pgfmathtruncatemacro{\n}{#2-1}
+  \foreach \k in {0,...,\n}{
+    \draw[domain=0:540,samples=120,smooth,variable=\s]
+      plot ({\k*\D+\R*(1-\s/600)*cos(270+\s)},{\R*(1-\s/600)*sin(270+\s)});
+    \draw[domain=0:540,samples=120,smooth,variable=\s]
+      plot ({\k*\D+\R*(1-\s/600)*cos(90+\s)},{\R*(1-\s/600)*sin(90+\s)});
+    \fill (\k*\D,0) circle (0.9pt);
+  }
+  \ifnum\n>0 \foreach \k in {1,...,\n}{
+    \draw ({(\k-1)*\D},\R) .. controls +(0.45*\D,0) and +(-0.45*\D,0) .. ({\k*\D},-\R);
+  }\fi
+  \draw (0,-\R) .. controls +(-0.3*\D,0) and +(0.15*\D,0) .. (-0.45*\D,-0.25*\R);
+  \draw ({\n*\D},\R) .. controls +(0.3*\D,0) and +(-0.15*\D,0) .. ({\n*\D+0.45*\D},0.25*\R);
+\end{tikzpicture}}
+
+% Stage of the document, shown in the header: exploratory note, research note,
+% public note (or preliminary draft), draft in progress, final draft or published.
+\newcommand{\notestage}{preliminary draft}
+% Validation status of the results, shown in the header (internal notes only):
+% announced, cross-checked, understood or proven. Leave empty for the later stages.
+\newcommand{\notestatus}{}
+
+\setlength{\emergencystretch}{1em}
+\title{Light branes, effective interactions and topological strings\\
+at the pseudo-hybrid boundary of $X_{3,2,2}$}
+\author{Thorsten Schimannek\\[3pt]
+ {\small Institute for Theoretical Physics \& Department of Mathematics}\\
+ {\small Utrecht University, 3584 CC Utrecht, The Netherlands}\\[3pt]
+ {\small\href{mailto:thorsten.schimannek@gmail.com}{\texttt{thorsten.schimannek@gmail.com}}}}
+\date{Version of 30 November 2026, 11:13 CET}
+\hypersetup{pdftitle={Light branes, effective interactions and topological strings at the pseudo-hybrid boundary of X322},pdfauthor={Thorsten Schimannek}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the singular topological-string free energies at the
+pseudo-hybrid boundary of the one-parameter Calabi--Yau complete
+intersection $X_{3,2,2}$. The two quadrics provide a geometric construction
+of branes on $X$. Analytically continued mirror periods give their central
+charges and show that their physical norms vanish at the boundary.
+The charge pattern and protected counts motivate a candidate gauge sector
+whose coupling becomes weak at low energies. We propose a calculation of its
+corrections to gravitational couplings using protected interactions
+matched to analytic terms of the Calabi--Yau amplitudes. This gives closed expressions
+for subleading singular terms and a recursion for the remaining
+pole families. Geometric sheaf indices and wall crossing then
+determine a candidate rank-one D4--D2--D0 modular series and supply
+additional conditions for direct integration. We state the physical
+inputs, prove the geometric and finite algebraic results, and
+record exact numerical checks. A microscopic derivation of the
+instanton prescription and its ultraviolet matching remains open.
+\end{abstract}
+\paragraph{Provenance.}
+Thorsten Schimannek directed the
+research and takes authorship of this note. OpenAI Codex assisted with
+research proposals, code, exact calculations and drafting; the recorded
+model is \texttt{gpt-6.1-sol}, with earlier model settings unavailable.
+Anthropic Claude assisted with editing, consistency checks and
+restructuring; its model identifier was not recorded. Checks include
+exact rational arithmetic, boundary identities, integrality of the
+reported GV window and the modular determinant. The subleading singular
+coefficients and the GV invariants for $g\le20$, $d\le24$ agree with an
+independent direct integration by B.~Pioline. Machine-readable
+data and check records are in
+\path{data/one-parameter/x322-pseudo-hybrid/}; the accompanying audit code is in
+\path{code/one-parameter/x322-pseudo-hybrid/}
+\cite{CYCLOPS:x322data,CYCLOPS:x322code}.
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\input{sections/01_introduction}
+\input{sections/01_boundary_setup}
+\input{sections/02_geometry}
+\input{sections/03_boundary_calculation}
+\input{sections/04_global_reconstruction}
+\input{sections/05_d4_index}
+\input{sections/05_completed_results}
+\input{sections/06_discussion}
+\FloatBarrier
+\label{syn:last-main-page}
+\clearpage
+\appendix
+\input{appendices/A_light_sector}
+\input{appendices/B_local_calculations}
+\input{appendices/massive_monodromy}
+\input{appendices/C_global_proofs}
+\input{appendices/D_modular_expression}
+\input{appendices/H_kkv_near_bound}
+\clearpage
+\section*{Version history}
+\begin{itemize}
+\item 12 November 2026: first source release in CYCLOPS format,
+with repository data, reproducible finite audits and explicit provenance.
+\item 24 November 2026: adopted the common note template; clarified the
+geometric light sector, boundary calculation and reconstruction; moved
+the integration-method discussion to its separate note.
+\item 25 November 2026: added the equivariant intersection-theory
+formulation and physical dictionary; shortened
+Section~\ref{syn:instanton-contributions} and clarified its literature input.
+Regular-interaction matching is explained through the quartic example,
+with its normalization stated in Section~\ref{syn:matched-instantons}.
+Section~\ref{syn:boundary} now develops the instanton corrections and
+higher-order recursion through worked examples before introducing
+their general formulas. Its argument separates the heavy-mode motivation
+and operator ansatz, established localization of trace interactions,
+regular matching and pole predictions.
+The protected interaction ansatz is motivated by a heavy-particle
+threshold expansion, with the restriction on inverse-mass orders and
+the rule for evaluating mixed gauge--gravity couplings stated explicitly.
+The extended intersection-theory discussion was subsequently moved to
+the separate instanton-partition-function note; the normalizations and
+finite calculations needed here remain in the text and
+Appendix~\ref{syn:app-local}.
+\item 27 November 2026: added the massive-monodromy cancellation
+proposal, with proofs of its algebraic selection rule and conditional
+extension to exact periods, and explicit physical assumptions; clarified
+the brane geometry, the Aspinwall--Plesser attribution and the
+evaluation of trace interactions in the instanton calculation.
+\item 27 November 2026: made the vanishing inputs explicit,
+standardized MSW terminology and
+consolidated the GW/PT conversion with its charge-specific support checks.
+\item 27 November 2026: consolidated the surface-sheaf and rank-two
+proofs, put ordinary-wall applicability before its support consequences,
+and gave the modular determination one proof. Reordered the instanton
+and stability explanations and shortened repeated fitting, comparison,
+degree-25 wall and rank-closure details.
+\item 28 November 2026: comparison with an independent direct integration reduced to one sentence in the Provenance
+paragraph; the tables in \path{data/one-parameter/GVTables_X322.m} mentioned under data availability;
+bibliography switched to the collaboration file \path{cyclops.bib}.
+\item 28 November 2026: Section~\ref{syn:discussion} renamed ``Summary and further directions'', opening with a
+summary of the main results.
+\item 29 November 2026: stage changed to preliminary draft.
+\item 30 November 2026: merged the updated collaboration bibliography, summary, provenance and preliminary-draft stage with the local exposition and proof consolidations. Prepared the public source, data and finite-check package.
+\end{itemize}
+
+\bibliographystyle{utphys}
+\begingroup\small
+\setlength{\bibsep}{3pt}
+\setlength{\emergencystretch}{3em}
+\raggedright
+\bibliography{cyclops}
+\endgroup
+\end{document}

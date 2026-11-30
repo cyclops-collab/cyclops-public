@@ -1,0 +1,790 @@
+\section{Why a seven-flavor gauge theory appears}
+\label{syn:geometry}
+The $SU(2)$ interpretation of this boundary goes back to Aspinwall and
+Plesser \cite[\S4.3]{Aspinwall:2009qy}. They argued that quantizing a
+$\PP^1$-family of massless branes produces a vector multiplet, but did
+not determine its fundamental matter spectrum. Here we examine the
+geometric origin of the seven fundamental hypermultiplets and their
+relation to that vector multiplet.
+
+The two quadratic equations defining $X$ determine a family of quadric
+hypersurfaces containing it. We explain how this family arises from
+quadratic superpotentials in the pseudo-hybrid phase of the gauged
+linear sigma model (GLSM), and use it to construct candidate light
+branes on $X$. We calculate their charges and protected indices, and
+use mirror periods to test whether they become massless.
+
+\subsection{The GLSM phases and quadratic superpotentials}
+\label{syn:geom-glsm}
+The GLSM for the complete intersection \eqref{syn:X} is a
+two-dimensional supersymmetric $U(1)$
+gauge theory. We take generic defining polynomials in \eqref{syn:X}.
+Its seven chiral fields $x_0,\ldots,x_6$ have charge $+1$,
+and three chiral fields $P_0,P_1,P_2$ have charges $-3,-2,-2$.
+Its superpotential is
+\begin{equation}
+ W_{\mathrm{GLSM}}=P_0G_3+P_1G_2+P_2G'_2.
+ \label{syn:geom-glsm-potential}
+\end{equation}
+The real Fayet--Iliopoulos parameter $\zeta$ enters the D-term condition
+\begin{equation}
+ \sum_{j=0}^6|x_j|^2-3|P_0|^2-2|P_1|^2-2|P_2|^2
+      =\zeta,
+ \label{syn:geom-Dterm}
+\end{equation}
+while the superpotential gives the F-term conditions
+\begin{equation}
+ \begin{gathered}
+ G_3=G_2=G'_2=0,\\
+ P_0\partial_{x_j}G_3+P_1\partial_{x_j}G_2+
+ P_2\partial_{x_j}G'_2=0,\qquad j=0,\ldots,6.
+ \end{gathered}
+ \label{syn:geom-Fterms}
+\end{equation}
+For positive $\zeta$, the D-term requires $x\ne0$. The first F-term
+conditions then put $[x]$ on $X$. Smoothness of $X$ makes the three
+defining gradients linearly independent there, so the remaining
+F-terms force $P_0=P_1=P_2=0$. The gauge quotient is therefore $X$,
+with large volume at large positive $\zeta$.
+
+For negative $\zeta$, the D-term instead requires at least one nonzero
+$P$ field. The same gradient argument excludes $x\ne0$, while $x=0$
+satisfies all F-terms. The classical vacuum space is thus the weighted
+quotient with homogeneous coordinates $[P_0:P_1:P_2]$ of weights $(3,2,2)$;
+the $x_j$ fluctuate about zero with Landau--Ginzburg interactions.
+The pseudo-hybrid boundary $\psi=0$ is reached in the limit of this
+phase \cite[\S4]{Aspinwall:2009qy}.\footnote{A hybrid phase combines
+a base space with Landau--Ginzburg theories over it. The prefix
+\emph{pseudo} indicates that this finite-distance boundary need not
+admit a weakly coupled base-and-fiber description. Gravity remains present.}
+
+We focus on the locus $P_0=0$, where the cubic term drops out.
+The ratios $[P_1:P_2]$ give a projective line. Since both fields
+have charge $-2$, the gauge transformation $-1\in U(1)$ fixes them
+and acts on the charge-one fields by $x_j\mapsto-x_j$. Thus a
+worldsheet gauge group $\mu_2=\{+1,-1\}\cong\Z_2$ remains.
+The potential on this locus is
+\begin{equation}
+ \left.W_{\mathrm{GLSM}}\right|_{P_0=0}=P_1G_2+P_2G'_2.
+ \label{syn:geom-quadratic-potential}
+\end{equation}
+
+\subsection{The pencil and its seven singular quadrics}
+\label{cyc:sections-02-geometry:subsection:453}
+Write the two quadratic equations as
+\begin{equation}
+ G_2=x^{\mathsf T}Ax,\qquad G'_2=x^{\mathsf T}Bx,
+ \label{syn:geom-X}
+\end{equation}
+where $x$ has seven homogeneous components and $A,B$ are symmetric
+$7\times7$ matrices. The two quadrics alone intersect in a smooth
+fourfold $\mathcal T=\{G_2=G'_2=0\}$, with $X=\mathcal T\cap\{G_3=0\}$.
+
+The linear combinations of the two fixed quadratic equations form
+what is called a \emph{pencil}:
+\begin{equation}
+ q_{[u:v]}=uG_2+vG'_2,\qquad
+ d(u,v)=\det(uA+vB),\qquad [u:v]\in C=\PP^1
+ \label{syn:geom-pencil}
+\end{equation}
+Under $[u:v]=[P_1:P_2]$, $q_{[u:v]}$ is the potential in
+\eqref{syn:geom-quadratic-potential}. For $\lambda=[u:v]$, its zero locus is a projective
+quadric $Q_\lambda\subset\PP^6$. The total family and its projection are
+\begin{equation}
+ \begin{aligned}
+ \mathcal Q&:=\{(x,\lambda)\in\PP^6\times C:q_\lambda(x)=0\},\\
+ \pi:\mathcal Q&\longrightarrow C,\qquad
+ \pi(x,\lambda)=\lambda,\qquad \pi^{-1}(\lambda)\simeq Q_\lambda.
+ \end{aligned}
+ \label{syn:geom-quadric-family}
+\end{equation}
+Every $Q_\lambda$ contains the same fourfold $\mathcal T$, the base locus of the
+pencil, and hence contains $X$.
+
+The determinant $d$ detects singular quadrics. It is homogeneous of
+degree seven in $u,v$, since the matrix is $7\times7$ and its entries
+are linear in these parameters. Our generic choice of $G_2,G'_2$
+makes its seven roots $p_1,\ldots,p_7\in C$ distinct. At
+each root the matrix has rank six, so $Q_{p_i}$ has one singular
+point. A higher corank would make the determinant root multiple.
+We will associate two special branes to each of these seven quadrics.
+
+\subsection{Branes on \texorpdfstring{$X$}{X} and their charges}
+\label{cyc:sections-02-geometry:subsection:7164}
+\subsubsection{Boundary couplings and Clifford representations}
+Fix a member $q_\lambda$ of the pencil and consider its
+Landau--Ginzburg theory. A B-type brane is a boundary condition
+preserving the supersymmetry used in the topological B-model.
+It carries a graded vector space $V=V^0\oplus V^1$ of Chan--Paton
+states, the internal labels at an open-string endpoint. The two
+components describe brane and antibrane constituents. Their
+holomorphic boundary couplings are encoded by a polynomial matrix
+$\mathcal D(x)$ that exchanges $V^0$ and $V^1$; this is what it means
+for the matrix to be odd.
+
+On a worldsheet with boundary, the supersymmetry variation of the
+bulk superpotential leaves a boundary term. The boundary couplings
+cancel it when
+\begin{equation}
+ \mathcal D(x)=
+ \begin{pmatrix}0&d_1(x)\\d_0(x)&0\end{pmatrix},
+ \qquad \mathcal D(x)^2=q_\lambda(x)\,\mathbf1_V.
+ \label{syn:geom-matrix-factorization}
+\end{equation}
+Here $d_0:V^0\to V^1$ and $d_1:V^1\to V^0$ depend polynomially
+on $x$, and $\mathbf1_V$ is the identity on $V$.
+Equivalently, $d_1d_0=q_\lambda\mathbf1_{V^0}$ and
+$d_0d_1=q_\lambda\mathbf1_{V^1}$. Such a pair of matrices is called
+a \emph{matrix factorization} of the superpotential. The boundary
+supersymmetry argument is reviewed in \cite[\S7.2]{Kapustin:2002bi};
+the Landau--Ginzburg and GLSM constructions are developed in
+\cite[\S\S2.4 and 5.4]{Herbst:2008jq}.
+
+For the quadratic potential
+$q_\lambda(x)=\sum_{i,j=0}^6q_{ij}x_ix_j$, with
+$q_{ij}=(uA+vB)_{ij}$, we make a linear ansatz for $\mathcal D$.
+Its coefficients $\gamma_i$ are initially unknown constant odd
+matrices on $V$:
+\begin{equation}
+ \mathcal D(x)=\sum_{i=0}^6x_i\gamma_i,
+ \qquad
+ \mathcal D(x)^2=\frac12\sum_{i,j=0}^6x_ix_j
+       (\gamma_i\gamma_j+\gamma_j\gamma_i).
+ \label{syn:geom-linear-factorization}
+\end{equation}
+Requiring this ansatz to satisfy
+\eqref{syn:geom-matrix-factorization} and comparing coefficients gives
+\begin{equation}
+ \gamma_i\gamma_j+\gamma_j\gamma_i=2q_{ij}\mathbf1_V,
+ \qquad i,j=0,\ldots,6.
+ \label{syn:geom-clifford-relations}
+\end{equation}
+These are the defining relations of the Clifford algebra of the
+quadratic form. Thus the potential fixes the algebra, while choosing
+a graded representation, or module, specifies $V$ and matrices $\gamma_i$
+satisfying these relations, up to a grading-preserving change of
+basis. The linear ansatz \eqref{syn:geom-linear-factorization}
+therefore precedes the choice of representation
+\cite[\S7.4]{Kapustin:2002bi}.
+
+The \emph{even Clifford algebra} is the subalgebra spanned by products
+of an even number of abstract Clifford generators. In a representation,
+it acts by even products of the $\gamma_i$ and preserves $V^0,V^1$.
+The grading also
+implements the residual worldsheet $\mu_2$ action of
+Section~\ref{syn:geom-glsm}: changing $x$ to $-x$ changes
+$\mathcal D$ to $-\mathcal D$, which is conjugation by the operator
+acting as $+1$ on $V^0$ and $-1$ on $V^1$. The modules of the
+even Clifford algebra organize these branes as $\lambda$ varies
+\cite{KuznetsovQuadric}.
+\subsubsection{The auxiliary curve and sheaves supported at points}
+To select representations for the moving brane and its special
+constituents, we examine how this algebra degenerates. Near a
+discriminant point $p_i$, choose a
+local coordinate $t$ with $t(p_i)=0$ and work over the power-series
+ring $R=\C[[t]]$. A simple zero of the determinant means that exactly
+one quadratic direction degenerates, to first order in $t$. A local
+linear change of the seven fields therefore puts the potential in the form
+\begin{equation}
+ q=y_0^2+\cdots+y_5^2+t\,y_6^2.
+ \label{syn:geom-local-normal-form}
+\end{equation}
+The six nonzero coefficients can be normalized to one by taking
+square roots of invertible power series; the simple vanishing
+coefficient can be used as the coordinate $t$.
+
+For this form, the even Clifford algebra is a matrix algebra over a
+smaller algebra $\mathcal B$:
+\begin{equation}
+ \mathrm{Cl}_0(q)\cong\operatorname{Mat}_4(\mathcal B),
+ \qquad
+ \mathcal B=R\langle r,g\rangle/
+ (r^2-t,\ g^2-1,\ gr+rg).
+ \label{syn:geom-local-matrix-reduction}
+\end{equation}
+Appendix~\ref{syn:app-local-clifford} proves this identity explicitly.
+The \emph{module category} of an algebra consists of its modules
+together with the maps between them that respect the algebra action.
+For $\mathcal B$-modules $M,N$, such a map $f:M\to N$ obeys
+\[
+ f(bm)=b\,f(m),\qquad b\in\mathcal B,\quad m\in M.
+\]
+Passing from $\mathcal B$ to $4\times4$ matrices over it gives an
+equivalent module category: a $\mathcal B$-module $M$ becomes the
+column module $M^{\oplus4}$. The inverse operation takes the image
+of the projector $\operatorname{diag}(1,0,0,0)$ on a matrix-algebra
+module. This equivalence
+is called \emph{Morita equivalence}. Thus the remaining local brane
+data are described by $\mathcal B$-modules. Using $r^2=t$, we can
+write the same algebra as
+\begin{equation}
+ \C[[r]]\rtimes\mu_2,\qquad t=r^2,\qquad
+ g^2=1,\quad gr=-rg.
+ \label{syn:geom-local}
+\end{equation}
+Here $\mu_2=\{1,g\}$. The notation $\C[[r]]$ denotes formal power series
+in $r$; adjoining $g$ with the displayed relations encodes the sign
+action $r\mapsto-r$. Concretely, a module consists of two vector spaces
+carrying the eigenvalues $g=\pm1$, together with multiplication by $r$
+which interchanges them. At $r=0$ there are two irreducible modules
+supported there. Each has a one-dimensional vector space on which $r$
+acts as zero, while $g$ acts as $+1$ or $-1$. These are the two
+characters, or one-dimensional representations, of $\mu_2$.
+Away from \(t=0\), multiplication by \(r\) is
+invertible and identifies the two character spaces; there is one
+irreducible type.
+
+The local algebra also has a geometric interpretation. A finitely
+generated $\C[[r]]$-module describes a coherent sheaf on the formal
+$r$-line. A coherent sheaf is specified locally by finitely many
+generators and relations over the ring of functions, with compatible
+identifications on overlapping patches. Restoring the generator $g$
+requires this sheaf to carry a sign action compatible with $r\mapsto-r$;
+the compatibility condition is precisely $gr=-rg$. Sheaves with this
+action are, by definition, sheaves on the quotient
+$[\Spec\C[[r]]/\mu_2]$.
+
+The corresponding global geometric description uses an auxiliary curve
+$\mathcal C$ with underlying space $C=\PP^1$,
+with a $\mu_2$ stabilizer, a two-element automorphism group attached
+to the point, at each $p_i$. Such a curve is
+called a root stack. Locally at each marked point it is the quotient
+$[\Spec\C[[r]]/\mu_2]$. Its projection to the original parameter
+curve $C$ identifies functions of $t$ with invariant functions of $r$:
+\begin{equation}
+ \C[[t]]\xrightarrow{\ \sim\ }\C[[r]]^{\mu_2},
+ \qquad t\longmapsto r^2.
+ \label{syn:geom-root-projection}
+\end{equation}
+Thus $r$ is a coordinate on the double cover used to present the
+quotient, while $t$ is the coordinate on $C$. Away from the marked
+points, the projection $\mathcal C\to C$ is an isomorphism.
+Let $\mathscr B_0$
+denote the family of even Clifford algebras on $C$. For our pencil
+with only simple degenerations, the global result is
+\cite[\S3.6, Corollary~3.16]{KuznetsovQuadric}
+\begin{equation}
+ \operatorname{Coh}(C,\mathscr B_0)
+ \simeq \operatorname{Coh}(\mathcal C).
+ \label{syn:geom-curve-module-equivalence}
+\end{equation}
+The left side consists of coherent sheaves on $C$ carrying a
+$\mathscr B_0$ action; the right side consists of coherent sheaves
+on $\mathcal C$. The equivalence identifies their objects and
+compatible maps. Thus the curve is a space on which the corresponding
+sheaves live: some are supported at individual points, while others,
+such as vector bundles, extend over the curve. Its stabilizers record
+the change in Clifford-module types at the seven singular quadrics. This auxiliary
+stack is distinct from the GLSM quotient along $P_0=0$, whose residual
+worldsheet $\mu_2$ is present along the entire locus.
+
+At an ordinary point $p$, write $\mathcal O_p$ for the
+\emph{skyscraper sheaf}: it vanishes away from $p$, and a local function
+$f$ acts on its one-dimensional fiber by multiplication by $f(p)$.
+At a marked point $p_i$, a one-dimensional fiber must also carry a
+character of the stabilizer $\mu_2$. The two choices $g=\pm1$ give the
+sheaves $S_i^\pm$.
+
+We call these simple sheaves supported at individual points of
+$\mathcal C$, and their corresponding Clifford modules, \emph{point objects}.
+Here simple means having no nonzero proper subsheaf. We choose them
+for the brane construction.
+An ordinary point specializing to $p_i$ acquires these two constituents:
+\begin{equation}
+ [\mathcal O_p]=[S_i^+]+[S_i^-].
+ \label{syn:geom-point}
+\end{equation}
+Here square brackets denote additive classes of sheaves: a short
+exact sequence $0\to\mathcal A\to\mathcal E\to\mathcal G\to0$
+imposes $[\mathcal E]=[\mathcal A]+[\mathcal G]$.
+In the local description \eqref{syn:geom-local}, a natural nonsplit
+limit of $\mathcal O_p$ at $p_i$ is
+$\mathcal P_i=\C[[r]]/(r^2)$, with $g(1)=1$ and $g(r)=-r$. The submodule
+$\C r$ and quotient $\mathcal P_i/\C r$ give
+\[
+ 0\longrightarrow S_i^-\longrightarrow\mathcal P_i\longrightarrow S_i^+
+   \longrightarrow0.
+\]
+This sheaf has length two, meaning two simple constituents, but its
+geometric fiber $\mathcal P_i/r\mathcal P_i\simeq\C$ is one-dimensional.
+Taking fibers is not exact: the submodule $\C r$ maps to zero in this fiber. Thus
+\eqref{syn:geom-point} is a relation between classes, not between fiber
+dimensions. The split sheaf $S_i^+\oplus S_i^-$ has the same class but
+a two-dimensional fiber.
+These choices give fourteen special objects and a moving family
+of ordinary-point objects. We next construct their brane images on $X$
+and calculate the corresponding integral charges.
+
+\subsubsection{Spinor sheaves, restriction to \texorpdfstring{$X$}{X} and charges}
+So far we have described the chosen quadratic Landau--Ginzburg boundary
+conditions by polynomial matrices. We now use those matrices to construct
+geometric brane objects on $X$. The same variables $x_j$ are homogeneous
+coordinates on $\PP^6$, so the linear entries of $d_0$ define a map
+between sums of line bundles. Its cokernel, meaning the target modulo
+the image, is annihilated by $q_\lambda$: the relation
+$d_0d_1=q_\lambda\mathbf1_{V^1}$ puts every multiple by $q_\lambda$
+in the image of $d_0$. Hence the cokernel vanishes away from
+$Q_\lambda=\{q_\lambda=0\}$ and defines a coherent sheaf on that quadric.
+For the selected Clifford representations, this is
+the standard \emph{spinor sheaf} $S$
+\cite[\S\S2--3]{AddingtonSpinor}. On a smooth quadric it is
+the classical spinor bundle \cite{Ottaviani1988}.
+We choose its twist using the resolution in
+\cite[\S2, equation~(1)]{AddingtonSpinor} tensored by
+$\mathcal O(-1)$:
+\begin{equation}
+ 0\longrightarrow\mathcal O_{\PP^6}(-2)\otimes V^0
+ \xrightarrow{\ d_0\ }\mathcal O_{\PP^6}(-1)\otimes V^1
+ \longrightarrow i_*S\longrightarrow0,
+ \label{syn:geom-spinor-resolution}
+\end{equation}
+where $i:Q_\lambda\hookrightarrow\PP^6$ is the inclusion of the chosen
+quadric and $i_*S$ extends $S$ by zero. We call this choice of twist
+the negative spinor normalization. Set $N=\dim V^0=\dim V^1$, the
+dimension of the selected even Clifford module and the size
+of either block $d_0,d_1$; the full matrix $\mathcal D$ acts on
+$2N$ Chan--Paton states. In an ordinary fiber the reduced algebra
+is $\operatorname{Mat}_2(\C)$, whose simple module has dimension two. Restoring the
+$4\times4$ matrix factor in \eqref{syn:geom-local-matrix-reduction}
+gives $N=8$. At a discriminant point the two character modules are
+one-dimensional, so each gives $N=4$ and a half-spinor sheaf.
+Restricting a spinor sheaf to $\mathcal T$ imposes a second independent quadratic
+equation; restricting further to $X$ imposes the cubic. The Hilbert
+polynomials of the restricted sheaves, and hence their Chern characters, can therefore
+be obtained from this linear resolution and the two remaining
+equations. The factor of two in the matrix size anticipates the
+electric charge ratio to be computed below.
+
+The common fourfold $\mathcal T$ is Fano: adjunction gives
+$K_{\mathcal T}=\mathcal O_{\mathcal T}(-3)$, so the cubic cuts an anticanonical divisor
+$X\subset \mathcal T$.
+To organize these restrictions and their open strings, we use the
+intersection-of-quadrics theorem. It provides an exact embedding
+\cite[\S3.6 and Corollary~5.7]{KuznetsovQuadric}
+\begin{equation}
+ \Xi:D^b(\mathcal C)\longrightarrow D^b(\mathcal T),\qquad
+ F=Lj^*\Xi:D^b(\mathcal C)\longrightarrow D^b(X),
+ \label{syn:geom-functor}
+\end{equation}
+where $j:X\hookrightarrow \mathcal T$ is the inclusion and $Lj^*$ is derived
+restriction: it restricts complexes to $X$ while retaining the correction
+terms needed to compute their open strings. Here $D^b$ denotes the category of branes
+represented by bounded complexes of coherent sheaves. The map $\Xi$
+preserves all open-string spaces before restriction. It is built
+from a family of spinor sheaves on $\mathcal T$ indexed by
+$\mathcal C$, using Clifford multiplication
+\cite[\S\S3.4 and 4]{KuznetsovQuadric}. Applying $\Xi$ to an ordinary
+point sheaf selects the corresponding fiber of this family. At a
+marked point, the character of the point sheaf selects the component
+of the fiber carrying that $\mu_2$ character, giving one of the two half-spinors.
+This is the standard point-to-spinor correspondence for our pencil.
+Restricting further to $X$ gives the branes $E_i^\pm:=F(S_i^\pm)$ and
+$E_p:=F(\mathcal O_p)$ on $X$, for an ordinary point $p$ of $\mathcal C$.
+Thus the quadrics provide intermediate geometric representatives:
+the construction passes from a quadratic boundary condition to a spinor
+sheaf on $Q_\lambda$, then restricts through
+$Q_\lambda\supset\mathcal T\supset X$. The last restriction imposes
+the cubic equation of the full GLSM. The resulting objects on $X$ are
+the candidates whose masses and stability are studied below.
+
+Write $\Ext^k(E,G)$ for the degree-$k$ open-string space between
+branes $E,G$, and $*$ for the linear dual.
+In particular, $\Ext^1(E,E)$ parametrizes first-order deformations.
+Their alternating dimension sum
+$\chi(E,G)=\sum_k(-1)^k\dim\Ext^k(E,G)$ is the Euler pairing.
+Restriction adds the Calabi--Yau dual open strings: for coherent
+sheaves $A,B$ on $\mathcal C$,
+\[
+ \Ext_X^k(FA,FB)\cong
+ \begin{cases}
+ \Ext_{\mathcal C}^k(A,B),&k=0,1,\\
+ \Ext_{\mathcal C}^{3-k}(B,A)^*,&k=2,3,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+In particular every $E_i^\pm$ has one self-open-string in degrees
+zero and three and none in the other degrees. It is therefore a rigid
+three-spherical brane. With no internal deformation zero modes,
+quantizing its universal BPS zero modes gives the hypermultiplet
+contribution, provided the brane is stable.
+Appendix~\ref{syn:app-light} proves the restriction formula and the charge
+calculation below.
+
+Write $\ch(E)$ for the Chern character of $E$. In the negative
+spinor normalization,
+\begin{equation}
+ \ch(E_i^\pm)=2-H+\frac{H^3}{12},\qquad
+ [E_i^\pm]=e=(2,-1,-6,9),\qquad [E_p]=[F\mathcal O_p]=2e.
+ \label{syn:geom-charge}
+\end{equation}
+The vector uses the integral numerical basis
+$([\mathcal O_X],[\mathcal O_H],[\mathcal O_\ell],[\mathcal O_{\rm pt}])$,
+where $\mathcal O_H$ denotes the structure sheaf of a hyperplane
+section in the class $H$, and $\ell$ is a line.
+Numerical equivalence identifies charges with identical Euler pairings
+against every brane. The entries of $e$ have greatest common divisor one,
+so $e$ is primitive and $2e$ has twice its electric charge.
+
+There is also a brane moduli problem behind these families. Such a
+problem fixes a charge and a stability condition, then studies branes
+with those data up to isomorphism. The constructed $E_p$ all have charge
+$2e$ and vary over $U=C\setminus\{p_1,\ldots,p_7\}$. The open-string
+formula above gives $\dim\Ext_X^1(E_p,E_p)=1$, in agreement with their
+one complex position parameter; the charge-$e$ objects $E_i^\pm$ are
+rigid. At a marked parameter the moving family limits to an extension
+of the two constituents. Their stability and contribution to the index
+are addressed in Section~\ref{cyc:sections-02-geometry:subsection:16602}.
+The root stack $\mathcal C$ describes the Clifford-module category and
+organizes both this moving family and its constituents. A full moduli
+space of stable branes of one fixed charge on $X$ requires a separate
+classification.\footnote{The analogous use of spinor-brane families for
+the complete intersection of four quadrics $X_{2,2,2,2}\subset\PP^7$
+is described in \cite[Secs.~4.3--4.6]{Katz:2022lyl}.
+There, quadrics in eight variables vary over $\PP^3$, and the two
+generic spinor choices give a double-cover threefold, with the Clifford
+algebra describing its degenerate fibers. Here the seven-variable
+pencil has one generic simple-module type and two at each marked
+parameter. It organizes a one-dimensional brane family in the selected
+quadratic sector.}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \draw[thick] (0,0)--(10.4,0);
+ \foreach \x in {0.7,2.2,3.7,5.2,6.7,8.2,9.7}
+  {\fill[blue!65!black] (\x,0) circle(2.5pt);}
+ \node[below] at (0.7,0) {$p_1$};
+ \node[below] at (2.2,0) {$p_2$};
+ \node[below] at (5.2,0) {$\cdots$};
+ \node[below] at (9.7,0) {$p_7$};
+ \node[right] at (10.4,0) {$C=\PP^1$};
+ \draw[->] (3.7,0.2)--(3.7,1.1);
+ \draw[->] (7.45,0.2)--(7.45,1.1);
+ \node[draw,rounded corners,align=center,text width=4.2cm] at (2.8,1.8)
+  {at $p_i$: $S_i^+,S_i^-$\\charges on $X$: $e,e$};
+ \node[draw,rounded corners,align=center,text width=4.2cm] at (8.2,1.8)
+  {at ordinary $p$: $\mathcal O_p$\\charge on $X$: $2e$};
+ \draw[->,thick] (6.1,-1.2)--(4.6,-1.2);
+ \node[below,align=center] at (5.35,-1.2)
+  {specialization: $2e=e+e$};
+\end{tikzpicture}
+\caption{Point objects on the auxiliary curve $\mathcal C$, whose
+underlying parameter line $C$ labels the ambient quadrics. There are two
+character sheaves at each discriminant point $p_i$ and one ordinary-point
+type elsewhere. The displayed charges belong to their brane images
+$E_i^\pm=F(S_i^\pm)$ and $E_p=F(\mathcal O_p)$ on $X$.}
+\label{syn:fig-pencil}
+\end{figure}
+
+\subsection{Testing lightness and the electric hierarchy}
+\label{cyc:sections-02-geometry:subsection:10846}
+The integral charge vector of a brane on $X$ specifies a linear
+combination of mirror periods. For charge $\gamma$, denote this
+holomorphic central charge by $Z_\gamma$ and its norm by
+$\mu_\gamma=e^{K/2}|Z_\gamma|$, where $K$ is the special-K\"ahler
+potential of the Calabi--Yau moduli space. If a BPS state of charge
+$\gamma$ exists, its mass in Planck units is $\mu_\gamma$.
+Checking $Z_\gamma\to0$ alone
+would be insufficient, because the reference
+holomorphic three-form can itself vanish in a chosen normalization.
+
+Use $\psi=(432z)^{-1}$, so the boundary is $\psi=0$, and continue from
+large volume through $\arg z=-\pi$. The Gamma-class integral convention
+corrects the classical large-volume Chern-character pairing by a
+characteristic class built from Gamma functions; it fixes the integral
+brane normalization of the periods \cite{Iritani:2011sk,Hori:2013ika}.
+In this convention, the charge in
+\eqref{syn:geom-charge} has the exact period
+below. We use the hypergeometric notation
+${}_4F_3(\mathbf a;\mathbf b;\psi)
+=\sum_{n\ge0}\prod_i(a_i)_n\psi^n/[n!\prod_j(b_j)_n]$,
+where $(a)_n=a(a+1)\cdots(a+n-1)$ and $(a)_0=1$:
+\begin{equation}
+ Z_e=\frac{6\sqrt3}{\pi}\psi^{1/2}
+ {}_4F_3\!\left(\begin{matrix}\frac12,\frac12,\frac12,\frac12\\
+                      \frac56,1,\frac76\end{matrix};\psi\right),
+ \qquad e^{-K}=C_K|\psi|^{2/3}(1+o(1)),
+ \label{syn:geom-period}
+\end{equation}
+with $C_K>0$ given in \eqref{syn:app-CK}. After extracting the constant
+$6\sqrt3/\pi$, $Z_e$ is $\psi^{1/2}$ times a power series in $\psi$
+with constant coefficient one. Thus it
+contains neither the dominant $\psi^{1/3}$ spectator period nor the
+logarithmic companion at exponent $1/2$. It follows that
+\begin{equation}
+ \mu_e:=e^{K/2}|Z_e|
+ =\frac{6\sqrt3}{\pi\sqrt{C_K}}|\psi|^{1/6}(1+o(1))\longrightarrow0.
+ \label{syn:geom-mass}
+\end{equation}
+All fourteen branes $E_i^\pm$ have this central charge, and the moving
+brane $E_p$ has twice the norm. Comparing with
+\eqref{syn:local-periods} and $a=6\omega_1/\omega_0$ also gives
+$Z_e=(\sqrt3/\pi)\omega_0a$: the gauge coordinate $a$ measures the
+central charge in the chosen reference-period units.
+
+There is also a primitive magnetic charge
+$m=(1,0,-3,3)$ with Euler pairing $\chi(e,m)=1$.
+In this charge convention the Euler pairing is the electromagnetic
+Dirac pairing. Its nonzero value means that
+$e$ and $m$ cannot both be purely electric. The magnetic period obeys
+\begin{equation}
+ \frac{Z_m}{Z_e}
+  =\frac{\log\psi-b_{\rm B}+O(\psi)}{2\pi\mathrm i},
+ \qquad b_{\rm B}=6+4\log2-3\log3.
+ \label{syn:geom-magnetic}
+\end{equation}
+The branch and additive constant in this logarithmic period are
+fixed by continuing the integral charge $m$ along the same path;
+Proposition~\ref{syn:app-period} gives the residue calculation.
+The magnetic norm $\mu_m$ vanishes too, but its ratio to $\mu_e$ grows logarithmically.
+The significance of this hierarchy is particularly transparent in the
+integral light lattice $\Z e\oplus\Z m$. Set
+$R=Z_m/Z_e$ and $L=\Im R>0$. For every integral charge in this lattice,
+\begin{equation}
+ \mu_{n e+\ell m}=\mu_e|n+\ell R|
+       \geq |\ell|L\mu_e,\qquad n,\ell\in\Z.
+ \label{syn:geom-integral-window}
+\end{equation}
+The inequality follows by taking the imaginary part of $n+\ell R$;
+it is uniform in the electric integer $n$. Since $L\to\infty$, a
+possible electric cutoff is
+\begin{equation}
+ \Lambda_{\rm el}=\mu_e\sqrt L,\qquad
+ \mu_e\ll\Lambda_{\rm el}\ll L\mu_e.
+ \label{syn:geom-window}
+\end{equation}
+At sufficiently small nonzero $\psi$, the branes of charges $e$ and
+$2e$ have norms below this scale, while every state in this
+lattice with nonzero magnetic component lies above it. Thus magnetic
+norms can vanish at the boundary without forcing electric and magnetic
+particles into a single weakly coupled Lagrangian. One first studies
+the low-energy window at nonzero $\psi$ and then takes its asymptotic
+limit. Figure~\ref{syn:fig-window} summarizes this ordering.
+The heavy-sector scale $M$ used below stays nonzero at the
+boundary and sets the units of the coefficients of local interaction
+operators (Wilson coefficients).
+
+The inequality bounds charge norms independently of stability.
+Section~\ref{cyc:sections-02-geometry:subsection:16602} states the
+stability input needed for the particle interpretation. Gravity remains
+present in this limit: the window motivates a weak electric description
+inside the compactification, with gravitational couplings and higher
+local interactions inherited from it.
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[->,thick] (0,0)--(12.1,0) node[right] {energy};
+  \fill[blue!65!black] (1.1,0) circle(2.5pt);
+  \fill[blue!65!black] (2.4,0) circle(2.5pt);
+  \draw[dashed] (5.0,-0.4)--(5.0,1.1);
+  \fill[orange!75!black] (9.1,0) circle(2.5pt);
+  \node[below,align=center] at (1.1,-0.2) {$\mu_e$\\charge $e$};
+  \node[above,align=center] at (2.4,0.15) {$2\mu_e$\\charge $2e$};
+  \node[below,align=center] at (5.0,-0.4)
+      {$\Lambda_{\rm el}=\mu_e\sqrt L$\\electric cutoff};
+  \node[below,align=center] at (9.1,-0.2)
+      {$\geq L\mu_e$\\nonzero magnetic charge};
+  \draw[<->] (0.8,1.1)--(4.75,1.1);
+  \node[above] at (2.8,1.1) {electric effective description};
+ \end{tikzpicture}
+ \caption{A hierarchy at small nonzero $\psi$, with $L=\Im(Z_m/Z_e)$
+ large. The magnetic bound holds for every integral charge in
+ $\Z e\oplus\Z m$ with nonzero magnetic component. The figure is
+ schematic: all three displayed scales approach zero, but their
+ ratios separate. Four-dimensional gravity remains present.}
+ \label{syn:fig-window}
+\end{figure}
+
+\subsection{The protected spectrum}
+\label{cyc:sections-02-geometry:subsection:16602}
+Write $\Omega_{\rm el}(\gamma;y)$ for the reduced protected spin
+character at electric charge $\gamma$. Reduced means that the
+universal center-of-mass multiplet has been removed. The variable $y$
+records spin: our conventions assign $1$ to a hypermultiplet and
+$-(y+y^{-1})$ to a vector multiplet. Setting $y=1$ gives the signed
+index. The fourteen distinct rigid objects $E_i^\pm$ each contribute
+$1$ at charge $e$.
+
+To identify the multiplet represented by the charge-two family,
+we must count the moving branes $E_p$ and their degenerations.
+The ordinary-point parameter $p$ ranges over
+$U=\PP^1\setminus\{p_1,\ldots,p_7\}$: the point's position is its
+one complex deformation parameter. The relevant quantization principle
+is Witten's collective-coordinate quantization of wrapped M2-branes
+\cite[\S2.4, pp.~13--14]{Witten:1996qb}. For a smooth compact
+moduli space, supersymmetric quantization of the position moduli and
+their fermionic partners identifies the BPS ground states with harmonic
+forms, and hence with its cohomology. For a
+complete $\PP^1$, multiplication by the K\"ahler class pairs the
+degree-zero and degree-two cohomology classes. They form a spin-$1/2$
+doublet with weights $y$ and $y^{-1}$; its protected-index sign is negative.
+For the actual family over $U$, we must include the objects over the
+seven missing points to determine the full character.
+
+At a marked point $p_i\in C$, the constituent branes on $X$ are
+$E_i^+=F(S_i^+)$ and $E_i^-=F(S_i^-)$. To study their possible
+composites, we retain the light open strings between them and describe
+their dynamics by supersymmetric quantum mechanics on the particle
+worldline. A \emph{quiver} is the directed graph recording these
+degrees of freedom: a vertex denotes a constituent brane type, and
+an arrow denotes an open-string scalar field connecting its endpoint
+states. With $n$ copies of a constituent, its vertex carries a $U(n)$
+gauge group. Turning on arrow fields describes extensions of the
+constituents; the interactions and stability conditions determine
+which configurations give supersymmetric bound states. A foundational
+D-brane construction in the orbifold setting is \cite{Douglas:1996sw}; the bound-state
+quantum mechanics is explained in \cite[\S\S3--4]{Denef:2002ru}.
+
+Here we use one copy of each constituent. The restriction formula
+gives one first-extension mode in each direction, hence two vertices
+and one arrow in each direction.
+Denote the arrow amplitudes by $a_{\rm q},b_{\rm q}$.
+The local algebra \eqref{syn:geom-local} explains their relation
+to the position on $C$. On the two one-dimensional character spaces,
+the generator $r$ interchanges the characters, so it acts as
+\begin{equation}
+ r=\begin{pmatrix}0&b_{\rm q}\\a_{\rm q}&0\end{pmatrix},
+ \qquad r^2=a_{\rm q}b_{\rm q}\,\mathbf1.
+ \label{syn:geom-quiver-coordinate}
+\end{equation}
+Comparing with $r^2=t\mathbf1$ gives $t=a_{\rm q}b_{\rm q}$.
+Fixing it at $p_i$ imposes \(a_{\rm q}b_{\rm q}=0\): two affine lines meeting at
+the origin. This fixes the support of the corresponding module on
+$\mathcal C$; it is not an additional superpotential equation.
+Counting this locus with its change-of-basis symmetries and
+subtracting the independent direct sum gives a contribution $-1$ at
+charge $2e$. This is a count of semistable objects, including extensions
+of equal-phase constituents. It cannot be recovered by counting stable
+points alone. The short calculation is given in
+Appendix~\ref{syn:app-light}.
+The ordinary open family contributes $-\chi(U)=5$, where $\chi(U)$
+is the topological Euler characteristic of the parameter space;
+the seven special points contribute $-7$. To retain the spin
+information, we use the additive polynomial weights of
+Appendix~\ref{syn:app-light}: a point has weight one
+and a complex affine line has weight $y^2$. Weights add when a space is
+split into an open part and its closed complement. Thus $\PP^1$ has
+weight $y^2+1$. Removing the seven points gives $y^2+1-7=y^2-6$
+for $U=\PP^1\setminus\{p_1,\ldots,p_7\}$.
+The common factor $-1/y$ converts $y^2+1$ to the reduced vector
+character $-(y+y^{-1})$. The ordinary part contributes
+\(-(y^2-6)/y\) and each marked point contributes \(-1/y\).
+Combining these contributions with the fourteen rigid objects gives
+\begin{equation}
+ \Omega_{\rm el}(e;y)=14,\qquad
+ \Omega_{\rm el}(2e;y)=-(y+y^{-1}),\qquad
+ \Omega_{\rm el}(2e;1)=-2.
+ \label{syn:geom-indices}
+\end{equation}
+These are the reduced protected indices in the brane sector generated
+by $F(D^b(\mathcal C))$, using the refined counting prescription
+and reduced-index normalization fixed in Appendix~\ref{syn:app-light}.
+A stability condition using the central charges
+calculated from the periods of $X$ can be constructed on this sector. The physical
+identification uses this sector as the light electric particle sector;
+extending its stability to all ambient branes and excluding additional
+light sectors are the remaining spectrum assumptions.
+
+\subsection{The four-dimensional gauge interpretation}
+\label{cyc:sections-02-geometry:subsection:19665}
+The resulting matter and vector indices have the electric charge
+pattern of $SU(2)$: fundamental weights have unit magnitude and roots
+have magnitude two. To compare \eqref{syn:geom-indices} with
+$SU(2)$ multiplets, choose an adjoint gauge scalar $\Phi$ with
+$\langle\Phi\rangle=\operatorname{diag}(a,-a)$. On the Coulomb
+branch, each full fundamental hypermultiplet gives two Abelian
+hypermultiplets, with holomorphic masses $+a,-a$. Their determinants
+already include antiparticles, and the two masses contribute equally
+to $a^{2-2g}$. Writing $N_f$ for the number of full fundamental
+hypermultiplets, $2N_f=14$ gives $N_f=7$. The adjoint root pair
+$\pm2a$ contributes $-2(2a)^{2-2g}$ in the same determinant convention.
+
+Special geometry tests this interpretation independently of the index
+calculation. Let $\mathcal N_{IJ}$ be the supergravity gauge-kinetic
+matrix, with $I,J=0,1$ labelling the spectator and light electric fields,
+respectively. The spectator is the Abelian gauge field completing the
+electric--magnetic period basis alongside the light gauge field.
+The imaginary part of $\mathcal N$ determines their real Maxwell kinetic
+coefficients $\mathcal K_{IJ}=-\Im\mathcal N_{IJ}$. In the integral electric
+frame used in Appendix~\ref{syn:app-light}, the light Maxwell entry
+$\mathcal K_{11}=-\Im\mathcal N_{11}$ satisfies
+\begin{equation}
+ \mathcal K_{11}=-\frac{\log|\psi|}{2\pi}+O(1),\qquad
+ \frac{\mathcal K_{01}}{\sqrt{\mathcal K_{00}\mathcal K_{11}}}
+       \longrightarrow0,
+ \label{syn:geom-kinetic}
+\end{equation}
+while the spectator entry has a positive finite limit. The inverse
+squared electric coupling is proportional to \(\mathcal K_{11}\);
+its logarithmic growth therefore makes the coupling weak. The second
+limit removes the mixing after normalizing the two kinetic terms.
+Since \(a=6s\) and \(s=\psi^{1/6}(1+O(\psi))\), rewriting the first
+limit in terms of \(a\) gives
+\(\mathcal K_{11}=-(6/2\pi)\log|a|+O(1)\).
+Its logarithmic coefficient agrees with the protected charge-square sum
+$14\cdot1^2-2\cdot2^2=6=-2(4-7)$, corresponding to
+the one-loop beta-function coefficient $b_0=4-N_f=-3$.
+This is an infrared-free theory: its electric coupling
+decreases at low energy, and its ultraviolet behavior requires a finite
+matching scale supplied by the compactification.
+
+The full monodromy places this gauge sector within supergravity.
+Let $T$ denote analytic continuation of the periods once around
+$\psi=0$. In a suitable complex basis it has the block form
+\[
+ T\sim
+ \begin{pmatrix}\omega&0\\0&\omega^2\end{pmatrix}
+ \oplus
+ \begin{pmatrix}-1&1\\0&-1\end{pmatrix},
+ \qquad \omega=\exp(2\pi\mathrm i/3).
+\]
+The second block is the familiar $SU(2)$ electric--magnetic monodromy.
+The first acts nontrivially on the spectator pair; its integral charge
+action is derived in Appendix~\ref{syn:app-massive-monodromy}.
+In supergravity, the graviphoton is a moduli-dependent linear
+combination of the vector fields, so the spectator also participates
+in the gravitational sector. Aspinwall and Plesser emphasized this
+additional monodromy, together with the absence of an independent
+large-volume scaling direction, when interpreting the enhancement as
+an $SU(2)$ sector tied to gravity \cite[\S\S4.3 and 5]{Aspinwall:2009qy}.
+The weak coupling and suppressed kinetic mixing in
+\eqref{syn:geom-kinetic} describe a local electric regime within this
+compactification. They do not provide a limit that decouples gravity
+while keeping a finite gauge coupling.
+
+Once these particles are identified, four-dimensional $\mathcal N=2$
+supersymmetry determines the renormalizable gauge--matter interactions.
+To write them in conventional $\mathcal N=1$ notation, let
+$\Phi_{\rm ch}$ be the adjoint chiral superfield whose scalar
+component is $\Phi/\sqrt2$. Its vacuum value is therefore
+$\operatorname{diag}(a,-a)/\sqrt2$. Each hypermultiplet of flavor
+$f=1,\ldots,7$ consists of a fundamental chiral field $Q_f$ and an
+antifundamental chiral field $\widetilde Q_f$. The superpotential
+interaction is
+\begin{equation}
+ W_{\rm 4d}=\sqrt2\sum_{f=1}^7\widetilde Q_f\Phi_{\rm ch}Q_f,
+ \label{syn:geom-W4d}
+\end{equation}
+which gives the holomorphic masses $\pm a$ used above.
+This passage uses the particle multiplets, charges and weak gauge
+coupling. It does not identify arrows of brane bound-state quantum
+mechanics with four-dimensional quarks. Those arrows describe open
+strings between constituent branes; their quantum mechanics is a tool
+for determining bound states and their protected indices
+\cite{Denef:2002ru,Alim:2011kw,Cecotti:2012va}.
+
+The light spectrum fixes the leading one-loop threshold. The instanton
+calculation also requires the finite normalization of the gauge coupling
+inherited from the compactification. Let $t$ denote the dimensionless
+one-instanton weight and $\rho$ its holomorphic matching coefficient.
+For $b_0=-3$, the logarithmic running gives the mass dependence
+\[
+ t=\rho a^{-b_0}=\rho a^3,\qquad [\rho]=(\mathrm{mass})^{-3}.
+\]
+The leading logarithm in \eqref{syn:geom-kinetic} determines this
+scaling. The finite complex normalization of $\rho$ must be matched
+separately. Section~\ref{syn:boundary} shows that the massless instanton
+sum depends only on $\rho^2$, fixes this combination from a boundary
+datum, and matches the additional local interactions needed for the
+subleading poles.

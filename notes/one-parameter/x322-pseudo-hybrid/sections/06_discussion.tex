@@ -1,0 +1,128 @@
+\section{Summary and further directions}
+\label{syn:discussion}
+In this note we studied the topological string partition function on $X_{3,2,2}$ near its
+pseudo-hybrid point, where no analogue of the conifold gap condition is
+available. The states that become massless there form the spectrum of an
+infrared-free $\mathcal N=2$ $SU(2)$ gauge theory with seven fundamental
+flavors, built from branes associated with the degenerate quadrics of the
+pencil, and their one-loop gravitational threshold reproduces the leading
+singular coefficients $c_{g,0}$. Including gauge instantons and protected
+interactions matched to regular terms of the Calabi--Yau amplitudes, we
+proposed closed expressions for the first two subleading families of
+singular coefficients, \eqref{syn:intro-first}--\eqref{syn:intro-T}, and
+a recursion for the remaining ones. Combined with geometric D4--D2--D0
+indices and wall crossing, these boundary data determine a candidate
+rank-one modular generating series and allow direct integration to
+proceed through genus forty-two.
+
+The seven degenerate members of the pencil of quadrics each supply two
+branes on $X$, fourteen in all with a common primitive charge, together
+with a moving family of twice that charge. Counted with spin signs, their
+multiplicities $14$ and $-2$ match the seven fundamental hypermultiplets
+and the charged vector multiplet of $SU(2)$. Period continuation
+verifies their vanishing physical central-charge norms and the logarithmic
+electric running. The moving charge-two family yields the vector weight
+only after its exceptional fibers are included. Together these results
+support a light $SU(2)$ sector coupled to four-dimensional supergravity,
+with the physical stability identification stated in
+Section~\ref{syn:geometry}.
+
+The subleading poles probe interactions of this spectrum. Modes whose
+mass scale stays nonzero at the boundary induce couplings analytic in the
+light scalar $a$; the light charged particles remain, with their
+logarithmic running treated separately. Integrating out the latter in a
+graviphoton background produces singular thresholds that depend on those
+regular interactions. The first
+subleading family comes from the undeformed two-instanton sum; the second
+requires the matched interactions. In the quartic example followed in
+\eqref{syn:eq-quartic-chain}, the vacuum term vanishes as $a^4$,
+while its instanton insertion changes the coefficient of
+$\hbar^{14}a^{-2}$.
+
+The calculation extracts each coefficient of $\hbar$ at nonzero $a$
+before studying $a\to0$. Finite poles in $\nu=\hbar/a$ generate geometric
+sequences and polynomials in genus; their locations need not be additional
+Calabi--Yau moduli-space singularities. As in the conifold Schwinger
+calculation, the generating function and its individual genus coefficients
+can have different singularities. The logarithmic mass hierarchy permits
+the electric particles to be treated first: they become parametrically
+lighter than states of fixed magnetic charge, even when both masses
+approach zero. Ultraviolet information enters the thresholds below the
+fixed matching scale through regular interactions and the operator
+prescription.
+
+The enumerative application combines the boundary law with D4 geometry
+and ordinary wall crossing. The sheaf relations in degrees four and five
+supply two constraints that would otherwise require walls outside the
+ordinary range. The resulting modular index and geometric wall data
+complete the amplitudes through genus forty-two, with the hypotheses
+and comparisons recorded in Section~\ref{syn:results}. Further integration
+needs curve relations that reach every remaining regular ambiguity
+direction; a complete modular series alone does not guarantee this.
+Section~\ref{syn:beyond45} describes the additional stability input and
+the charge-two sector needed to extend the reconstruction.
+
+The main microscopic question is to derive the instanton measure and
+operator prescription from the Calabi--Yau compactification. A bound-state
+quiver determines open strings and particle stability; a four-dimensional
+gauge action also needs spacetime kinetic terms and couplings matched to
+massive modes. The electric hierarchy and Maxwell matrix support the
+proposed interpretation, while infrared-free running explains why the
+Calabi--Yau embedding enters its regular interactions. In particular, one
+would like to derive $\eta$ without calibrating $c_{5,1}$ and determine
+the contact terms of composite chiral operators.
+Appendix~\ref{syn:app-massive-monodromy} derives a selection rule for
+complete weighted monodromy orbits as a possible origin of the
+separation of the allowed interactions by six powers of the scalar, and states the spectrum and duality
+conditions needed to realize it physically.
+
+A possible route is a string realization of the seven-flavor gauge sector
+and its massive modes, in which one calculates amplitudes with gauge
+scalars and closed-string gravitational fields as external states. For
+space-filling branes these are mixed open/closed amplitudes. The planar
+open-string amplitudes of \cite{Antoniadis:2005sd} couple the gauge
+field-strength superfield rather than the Weyl multiplet $W$ of
+Section~\ref{syn:interaction-ansatz}, so do not by themselves supply these
+couplings. The calculation must subtract the light-sector contributions
+$z_h$ in \eqref{syn:eq-matched-gamma}, reproduce or replace the operator
+prescription \eqref{syn:eq-observable}, and use the same polarization.
+The D-brane calculation of graviphoton-induced instanton couplings
+provides a precedent \cite{Billo:2006jm}.
+
+Further geometric curve counts would supply independent tests and new
+integration data. Appendix~\ref{syn:app-kkv-near-bound} compares near-top
+GV entries with one- and two-point incidence calculations, specifying
+the completeness and index-weight assumptions needed to interpret
+the curve-family counts. It also isolates the additional families or
+index weights needed for the next calculation.
+A concrete target is that the incidence model's differences from the
+direct-integration values at $(d,g)=(24,34)$ and $(12,10)$ differ by
+exactly a factor of four. Independently computed infinity poles can test
+new families from the finite-diagram recursion, while additional geometric
+D4 coefficients can test the modular series. To probe the interaction
+mechanism beyond its light spectrum and one-loop threshold, these
+comparisons must use data not supplied to the fit.
+
+\paragraph{Data availability.}
+\label{syn:data}
+The improved direct-integration technique is treated separately in
+\cite{CYCLOPS:reduced}. The calculation reported here
+uses exact rational arithmetic. The GV values for genera zero through
+forty-two and curve degrees one through fifty are supplied in JSON and CSV
+formats in \path{data/one-parameter/x322-pseudo-hybrid/}. The Mathematica
+table \path{data/one-parameter/GVTables_X322.m} contains the same GV window,
+together with the PT and DT tables and the rank-one MSW generating series
+$h_1$. The data README specifies the indices, conventions, physical inputs
+and imposed boundary conditions. A short extract is printed in
+Table~\ref{syn:sample-GV}.
+
+The project data folder also contains the exact modular coefficients,
+the replacement-fit matrix and the worked genus-eight localization example
+\cite{CYCLOPS:x322data}. File integrity is recorded by its
+\path{SHA256SUMS} manifest. The code in
+\path{code/one-parameter/x322-pseudo-hybrid/} reconstructs the modular
+Fourier rows, verifies the determinant, checks the triangular GV/PT
+conversion, and compares the printed GV extract with the machine-readable
+tables \cite{CYCLOPS:x322code}. These scripts reproduce finite checks;
+the derivation of the amplitudes and their geometric and physical inputs
+are given in the preceding sections.

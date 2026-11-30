@@ -1,0 +1,41 @@
+{
+  "scope": "Exact finite checks of the specified effective-theory model: box observables, regular-amplitude matching and the genus-eight coefficient assembly. The higher interactions are matched inputs. These arithmetic identities do not derive the physical identification of the compactification with that effective theory.",
+  "O4_split_two_boxes": "4*nu**2 + 24",
+  "O4_row_two_boxes": "16*nu**2 - 24*nu + 24",
+  "O2_both_configurations": "4",
+  "split_configuration_source_per_q_gamma2": "2*nu**6 + 12*nu**4",
+  "regular_input_c21": "907241/3628800",
+  "undeformed_regular_coefficient_z22": "3/1024",
+  "matched_gamma2": "-16169/680400",
+  "matched_gammas": [
+    "-471323/529200",
+    "-87649/113400",
+    "-16169/680400",
+    "13561/3572100"
+  ],
+  "genus_eight": {
+    "nu_power_extracted": 14,
+    "inserted_kernel_coefficients_h0_to_h3": [
+      "-1503/524288",
+      "-159/131072",
+      "-33/65536",
+      "-3/16384"
+    ],
+    "bare_compact_coefficient": "-828467/100192997081088",
+    "compact_correction_per_coupling": [
+      "78710941/12944856947097600",
+      "4645397/2080423437926400",
+      "177859/6241270313779200",
+      "-13561/8191667286835200"
+    ],
+    "compact_total_correction": "1249287259/149790487530700800",
+    "compact_final_coefficient": "2742505729/38346364807859404800",
+    "agrees_with_cached_compact_value": true
+  },
+  "all_checks_passed": true,
+  "archival_provenance": {
+    "original_payload_sha256": "4722674190fc27829bd74d26a67e105ffab515e096c27fe98b522aab21557af4",
+    "metadata_refreshed": "2026-11-30",
+    "numerical_payload_unchanged": true
+  }
+}

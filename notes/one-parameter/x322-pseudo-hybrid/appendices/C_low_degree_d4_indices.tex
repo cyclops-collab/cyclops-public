@@ -1,0 +1,259 @@
+\subsection{MSW invariants from curves of degrees four and five}
+\label{syn:quintic-index}
+\label{syn:quartic-index}
+A curve of degree four or five and maximal arithmetic genus ($1$ or $2$,
+respectively) spans a $\mathbb P^3$, and its containing hyperplanes form
+a $\mathbb P^2$. We show that these pairs parametrize the full D4 sheaf
+sectors contributing to $\Omega_{1,4}(1/3)$ and $\Omega_{1,5}(11/24)$.
+The fiber's Euler characteristic three then multiplies the curves'
+stable-pair invariants. We first control their linear spans and exclude
+sheaves without sections.
+
+\subsubsection{The hyperplane twist and the linear span}
+\label{cyc:appendices-C-low-degree-d4-indices:subsubsection:670}
+\begin{lemma}[Vanishing at the first hyperplane twist]
+\label{syn:H-speciality}
+Every pure curve $C\subset X$ of degree $d\leq5$ satisfies
+$H^1(C,\mathcal O_C(H))=0$.
+\end{lemma}
+\begin{proof}
+If this cohomology group were nonzero, Serre duality and Kodaira
+vanishing would give a nonsplit extension
+\[
+0\longrightarrow\mathcal O_X\longrightarrow E
+\longrightarrow I_C(H)\longrightarrow0.
+\]
+As in Lemma~\ref{syn:speciality-threshold}, its reflexive hull $R$
+fits into
+\[
+0\longrightarrow\mathcal O_X\longrightarrow R
+\longrightarrow I_D(H)\longrightarrow0,
+\qquad D\subset C,\quad \deg D\leq d,
+\]
+and $\operatorname{Hom}(R,\mathcal O_X)=0$.
+The section has no divisorial zero, and the same codimension-two Ext
+argument makes the quotient torsion-free; the depth lemma makes $D$
+pure or empty.
+
+The sheaf $R$ is slope-stable. Otherwise a destabilizing saturated
+rank-one subsheaf is $\mathcal O_X(kH)$ with $k\geq1$.
+Its nonzero composition to $I_D(H)$ forces
+$H^0(I_D((1-k)H))\ne0$. Thus $k=1$, $D=\varnothing$, and
+$R=\mathcal O_X\oplus\mathcal O_X(H)$ by Kodaira vanishing.
+This contradicts $\operatorname{Hom}(R,\mathcal O_X)=0$.
+But the slope-stable sheaf $R$ has $c_1(R)=H$ and
+\[
+H\operatorname{ch}_2(R)=6-\deg D\geq1,
+\]
+contrary to Corollary~\ref{syn:ranktwo-positive-d-exclusion}.
+That corollary was proved above from Bogomolov's inequality and its
+equality case, Lemma~\ref{syn:spinor:normal-supports} and
+Corollary~\ref{syn:surface-euler-bounds} alone, so it uses
+neither the present subsection nor any wall formula.
+\end{proof}
+
+\subsubsection{Excluding the extra possibility in degree four}
+\label{cyc:appendices-C-low-degree-d4-indices:subsubsection:2270}
+To reconstruct a curve from a D4 sheaf in
+Proposition~\ref{syn:quintic-projective-bundle}, we must show it has a
+section. For surface degree five, Clifford index four bounds the
+sections of its degree-seven canonical dual by two, which suffices.
+At degree four it still permits three sections of the degree-eight
+dual. The following K3 argument excludes that case.
+
+\begin{lemma}[No three-section line bundle of degree eight]
+\label{syn:no-g28}
+Let $\Gamma\subset\mathbb P^4$ be a smooth complete intersection of
+degrees $(2,2,3)$, and suppose its defining quadric pencil contains a
+smooth member. There is no line bundle $A$ on $\Gamma$ with
+$\deg A=8$ and $h^0(A)=3$. A general smooth hyperplane curve in
+every hyperplane support of $X$ satisfies the quadric hypothesis.
+\end{lemma}
+\begin{proof}
+The curve has genus thirteen and Clifford index four, by
+Lemma~\ref{syn:cubic:clifford-four}. A putative $A$ therefore
+computes its Clifford index. It has no base point: removing one would
+give a series of degree seven with three sections and Clifford index at
+most three. The same argument applies to its canonical residual series, namely
+the linear series of $\omega_\Gamma\otimes A^{-1}$.
+
+Write $\Gamma=\{Q=Q'=G=0\}$, where $Q$ is a smooth quadric and
+$G$ is cubic. Inside $Q$, consider the cubic sections
+$G+LQ'$, with $L$ a linear form. Their base locus is $\Gamma$.
+They are smooth there because $dG$ and $dQ'$ are independent in
+the cotangent space of $Q$ along the smooth complete intersection.
+Bertini's theorem gives a smooth member
+\[
+ T=\{Q=G+LQ'=0\}\subset\mathbb P^4.
+\]
+This is a K3 surface, its hyperplane class $H_T$ is very ample,
+$H_T^2=6$, and $\Gamma\in|2H_T|$.
+
+Associate to $A$ its Lazarsfeld--Mukai bundle on $T$. By definition,
+it is the dual of the kernel of the evaluation map
+\[
+ H^0(\Gamma,A)\otimes\mathcal O_T\longrightarrow i_*A,
+ \qquad i:\Gamma\hookrightarrow T.
+\]
+Denote this bundle by $E$. It has rank three,
+$c_1(E)=2H_T$, and $c_2(E)=8$. The Brill--Noether number, the expected dimension of the space of
+degree-eight line bundles with at least three sections, is
+$\rho(13,2,8)=13-3(13-8+2)=-8$.
+
+We use the precise conclusion established in the proof of
+\cite[Theorem~4.2, Steps~IV--V and Lemma~4.1]{LelliChiesa2015}.
+For a rank-three Lazarsfeld--Mukai bundle associated with a
+three-section line bundle computing the Clifford index and having
+negative Brill--Noether number, that proof
+gives
+\[
+ 0\longrightarrow N\longrightarrow E
+ \longrightarrow E_{B,\omega_B}\longrightarrow0,
+\]
+where $N$ is a line bundle and $B$ is a smooth genus-two curve on
+$T$. The exceptional alternatives in that theorem have Clifford
+index two and hence do not occur here. In particular the theorem
+requires no assumption that $T$ has Picard rank one or contains no
+$(-2)$-curves. The quotient is the rank-two Lazarsfeld--Mukai bundle
+of the canonical series on $B$; its Chern classes are $[B]$ and
+$2$, and $B^2=2$.
+
+Taking second Chern classes gives
+\[
+ 8=(2H_T-B)\cdot B+2=2H_T\cdot B.
+\]
+Thus $H_T\cdot B=4$. This is impossible for a smooth genus-two
+curve embedded by a very ample class. Indeed a degree-four line
+bundle on such a curve has exactly three sections by
+Riemann--Roch. If it were very ample it would embed the curve as a
+smooth plane quartic, whose genus is three. This contradiction
+excludes $A$.
+
+For the application to an arbitrary hyperplane support
+$S\subset\mathbb P^5$, first fix a smooth quadric in the original
+pencil in $\mathbb P^6$; it exists because the discriminant in
+\eqref{syn:geom-pencil} has only seven zeros. Its restriction to $\mathbb P^5$ has
+at most an isolated singular point, and a general further
+$\mathbb P^4$ section is a smooth quadric. The same general
+section cuts $S$ in a smooth curve avoiding its finitely many
+singular points and the non-locally-free points of a specified
+reflexive sheaf. This provides exactly the curves needed above.
+\end{proof}
+
+\subsubsection{One projective-bundle construction for both sectors}
+\label{cyc:appendices-C-low-degree-d4-indices:subsubsection:6294}
+\begin{proposition}[The full MSW indices from degrees four and five]
+\label{syn:quintic-projective-bundle}
+\label{syn:quartic-projective-bundle}
+For $d=4,5$, let $\gamma_d=d-3$ and let $\mathcal B_d$ be the
+stable-pair moduli space of degree $d$ and Euler characteristic
+$1-\gamma_d=4-d$. The full D4 sheaf moduli space of surface degree
+$d$ and Euler characteristic three is a $\mathbb P^2$ bundle over
+$\mathcal B_d$, with the fiber recording the hyperplane containing
+the curve. Consequently
+\begin{align}
+ \boxed{\Omega_{1,4}(1/3)=3\operatorname{PT}(4,0)=3\GV_{4}^{(1)}=795339,}
+ \label{syn:quartic-index-value}\\
+ \boxed{\Omega_{1,5}(11/24)=3\operatorname{PT}(5,-1)=3\GV_{5}^{(2)}=30240.}
+ \label{syn:quintic-index-value}
+\end{align}
+The numerical equalities use the independent low-genus values
+$\GV_{4}^{(1)}=265113$ and $\GV_{5}^{(2)}=10080$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{syn:all-low-degree-curves} bounds the arithmetic genus
+in degree $d$ by $\gamma_d$. A stable pair of Euler characteristic
+$1-\gamma_d$ has image $\mathcal O_C$ for a pure curve $C$.
+Its zero-dimensional cokernel raises Euler characteristic, so equality
+forces $p_a(C)=\gamma_d$ and a zero cokernel. Thus $\mathcal B_d$
+is the Hilbert scheme of pure degree-$d$, genus-$\gamma_d$ curves.
+This identification also holds in families: a cokernel with zero
+fibers vanishes by Nakayama's lemma.
+
+Such a curve has $h^0(\mathcal O_C)=1$. Otherwise the decomposition
+into disconnected pieces or the nilpotent filtration in the proof of
+Theorem~\ref{syn:all-low-degree-curves} would give
+\[
+ p_a(C)\leq\max_{1\leq a<d}(B_a+B_{d-a}-1)=0,
+\]
+contrary to $\gamma_d\geq1$; the $B_a$ are the genus bounds in
+\eqref{syn:refined-bound-table}. Lemma~\ref{syn:H-speciality} and
+Riemann--Roch give
+$h^0(\mathcal O_C(H))=d+1-\gamma_d=4$.
+A pure planar curve of degree four or five cannot lie in $X$:
+both quadrics and the cubic would have to vanish on its plane.
+Thus $C$ spans a $\mathbb P^3$, restriction of ambient linear
+forms is surjective, and
+\[
+ h^0(I_C(H))=3,\qquad H^{j>0}(I_C(H))=0.
+\]
+By cohomology and base change, these section spaces form a rank-three
+vector bundle $\mathcal V_d$ over $\mathcal B_d$.
+Here $\mathbb P(\mathcal V_d)$ parametrizes lines of sections in each
+fiber $H^0(I_C(H))$. Each nonzero section is a hyperplane equation
+vanishing on $C$, and rescaling it leaves the hyperplane unchanged.
+The projectivization therefore parametrizes precisely the pairs $(C,S)$
+with $S$ a hyperplane surface containing $C$.
+
+We next prove that every sheaf in the stated D4 sector comes from
+such a pair. Write it as $i_*F$ on its integral normal hyperplane
+support $i:S\hookrightarrow X$. Let $R=F^{**}$ and
+$\ell=\operatorname{length}(R/F)$, so $\chi(R)=3+\ell$.
+The section bound \eqref{syn:eq:spinor-section-bounds} gives
+$h^0(R)\leq1$. If $h^0(R)=0$, its canonical dual
+restricts injectively to a line bundle of degree $12-d$ on a smooth
+genus-thirteen hyperplane curve. At degree seven, Clifford index
+four bounds its sections by two. At degree eight, the same bound
+allows at most three, and Lemma~\ref{syn:no-g28} excludes three.
+In either case $\chi(R)\leq h^2(R)\leq2$, a contradiction.
+
+Therefore $R$ has a unique section. Dualizing that section on $S$
+recovers the ideal of a pure degree-$d$ curve $D\subset S$, with
+\[
+ R=\mathcal Hom_S(I_{D/S},\mathcal O_S),\qquad
+ R^D=I_{D/S}(H).
+\]
+Here $R^D=\mathcal Hom_S(R,\omega_S)$ is the canonical dual.
+Since $D$ is not planar, at most two independent hyperplane sections
+of $S$ contain $D$, so $h^2(R)=h^0(R^D)\leq2$. Hence
+\[
+ 3+\ell=\chi(R)\leq h^0(R)+h^2(R)\leq1+2=3.
+\]
+Equality forces $F=R$ and
+$(h^0(F),h^1(F),h^2(F))=(1,0,2)$.
+Since $\chi(\mathcal O_S(H))=7$ and canonical duality preserves
+Euler characteristic, $\chi(\mathcal O_D(H))=7-3=4$.
+Thus $p_a(D)=d-3=\gamma_d$, as required. Conversely every pair
+$(D,S)$ gives the displayed rank-one reflexive sheaf with the
+required degree and Euler characteristic. Its pushforward is
+Gieseker-stable by Lemma~\ref{syn:primitive-surface-reduction}.
+
+The correspondence holds in families, including singular supports.
+The support is recovered as the relative Cartier divisor defined
+by the determinant of a local resolution. Fiberwise the sheaves and
+surface ideals are maximal Cohen--Macaulay: they have the full depth
+of their two-dimensional support. Relative canonical duality is
+therefore flat and commutes with base change. The conditions
+$h^0(F)=1$, $h^1(F)=0$ make the section space a line bundle on the
+parameter space. Evaluation, followed by duality, recovers the curve
+ideal; its quotient is flat because evaluation is injective on every
+fiber. These constructions are inverse. Universal stable sheaves can
+be chosen after passing to local parameter spaces related by \'etale
+maps, which are algebraic analogues of local coordinate coverings.
+Tensoring by a line bundle from the parameter space does not change
+the reconstructed pair. The construction therefore descends to the coarse moduli
+scheme and identifies the full moduli space with
+$\mathbb P(\mathcal V_d)$.
+
+The projection is smooth of relative complex dimension two, so its
+Behrend function is the pullback of that on $\mathcal B_d$, with
+positive sign \cite{Behrend:2005wzg}. Its weighted Euler
+characteristic is therefore $3\operatorname{PT}(d,4-d)$.
+The proved genus bounds in smaller degrees put every disconnected
+product at power $p^1$ or later in degrees four and five, where $p$
+records the stable-pair Euler characteristic. Proper
+covers also have strictly positive powers. Neither can contribute
+at $p^0$ or $p^{-1}$, respectively, so the single-cover GV expansion
+gives $\operatorname{PT}(4,0)=\GV_{4}^{(1)}$ and
+$\operatorname{PT}(5,-1)=\GV_{5}^{(2)}$. This proves both formulas.
+\end{proof}

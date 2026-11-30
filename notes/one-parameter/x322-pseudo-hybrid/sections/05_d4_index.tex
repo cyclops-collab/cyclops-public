@@ -1,0 +1,520 @@
+\section{The D4--D2--D0 index and further boundary conditions}
+\label{syn:d4}
+The reconstructed amplitudes also determine a D4-brane bound-state
+index. Modularity reduces this infinite generating series to twenty
+parameters. We determine fifteen by sheaf geometry, two from low-genus
+curve counts, and three by ordinary wall crossing. We then use the
+completed series to obtain further topological-string boundary data.
+
+\subsection{A finite modular problem behind an infinite series}
+\label{cyc:sections-05-d4-index:subsection:421}
+One unit of D4 charge means a brane supported on a hyperplane divisor
+$\mathcal D\in|H|$, carrying a rank-one sheaf on that surface. It has
+rank zero as a sheaf on $X$. Worldvolume flux and point defects induce
+D2 and D0 charges, denoted $q_1,q_0$ in the convention of \cite{Alexandrov:2023zjb}.
+Write $S$ for the supporting surface, $i:S\hookrightarrow X$ for its
+inclusion and $F$ for its rank-one sheaf; the brane on $X$ is $i_*F$.
+Its D-brane charge is the Chern character
+multiplied by \(\sqrt{\operatorname{Td}(X)}\), the curvature correction
+from the Todd class. Its degree-four and degree-six components give
+the following numerical charges:
+\begin{equation}
+\label{cyc:sections-05-d4-index:equation:1}
+q_1=\int_X H\operatorname{ch}_2(i_*F),\qquad
+q_0=\int_X\operatorname{ch}_3(i_*F)+\frac1{24}\int_Xc_2(X)H.
+\end{equation}
+A line bundle $F$ describes flux on the D4-brane; a torsion-free sheaf
+also permits point defects. Write $q=\deg_H F=c_1(F)\mathbin{\cdot}H|_S$
+for its surface degree. The pushforward formula
+gives $q_1=q-6$, where the shift comes from the surface's normal bundle.
+Changing the flux by an integral multiple of $H$ is called spectral flow.
+Concretely, tensoring by \(\mathcal O_X(kH)\), with \(k\in\Z\),
+multiplies the Chern character by \(e^{kH}\), so
+\begin{equation}
+q_1\longmapsto q_1+12k,\qquad
+q_0\longmapsto q_0+kq_1+6k^2.
+ \label{syn:D4-spectral-flow}
+\end{equation}
+The useful flux-independent labels are
+\begin{equation}
+ \mu=q_1-6\pmod{12},\qquad
+ \widehat q_0=q_0-\frac{q_1^2}{24}.
+ \label{syn:D4-charges}
+\end{equation}
+Let $\Omega_{1,\mu}(\widehat q_0)$ be the protected signed count in the
+large-volume chamber used in \cite{Alexandrov:2023zjb}. A chamber specifies the
+stability condition under which the bound states exist.
+The first subscript records one unit of D4 charge.
+The preceding transformation leaves both \(\mu\) and
+\(\widehat q_0\) unchanged, so they label flux-equivalence classes of
+charges. The sign is part of the supersymmetric index. For a smooth
+sheaf moduli space \(\mathcal M\), its contribution is
+\((-1)^{\dim_\C\mathcal M}\chi(\mathcal M)\); for a singular moduli
+space this is replaced by the Behrend-weighted Euler characteristic:
+the ordinary Euler count is weighted by a local integer-valued function
+that accounts for the singularities
+\cite{Behrend:2005wzg}. These protected sheaf counts are
+Donaldson--Thomas (DT) indices; in this rank-one D4 problem they are
+the MSW invariants introduced above. With
+$\tau$ in the upper half-plane and $q_{\mathrm{D}}=e^{2\pi i\tau}$, define
+\begin{equation}
+h_\mu(\tau)=\sum_{\widehat q_0\leq3}
+ \Omega_{1,\mu}(\widehat q_0)q_{\mathrm{D}}^{-\widehat q_0},\qquad
+h_{\mu+12}=h_\mu=h_{-\mu}.
+ \label{syn:D4-series}
+\end{equation}
+The upper bound is $\chi(\mathcal D)/24=3$:
+$\chi(\mathcal D)=H^3+c_2(X)H=72$. For a sheaf $F$ on a surface $S$,
+we write $\chi(F):=\sum_{i=0}^2(-1)^i\dim H^i(S,F)$ for its
+cohomological Euler characteristic. In particular,
+$\chi(\mathcal O_{\mathcal D})=7$.
+
+There are seven independent components, $\mu=0,\ldots,6$. Charge
+quantization requires
+\begin{equation}
+3-\frac{\mu^2}{24}-\frac\mu2-\widehat q_0\in\Z.
+ \label{syn:D4-quantization}
+\end{equation}
+Each component has three allowed negative Fourier powers, called its
+polar part. For instance, the component \(\mu=6\) has possible
+exponents \(-5/2,-3/2,-1/2\). The two indices computed geometrically
+below occupy the last two of these slots.
+The vector $(h_\mu)$ is expected to be a weakly holomorphic vector-valued
+modular form: it is holomorphic in the upper half-plane, with poles
+allowed at the cusp $q_{\mathrm D}=0$. Its weight is $-3/2$, and modular
+transformations mix the seven components by fixed matrices determined by
+the charge lattice.
+Their 21 polar coefficients obey one linear relation, leaving a
+20-dimensional space \cite[\S5.1]{Alexandrov:2023zjb}. These coefficients
+count states below the relevant excitation threshold. They determine
+the whole negative-weight modular form because no extra holomorphic
+form with vanishing polar part exists in this representation. The
+explicit construction below verifies that the map from the modular
+space to its 21 polar slots has rank twenty.
+
+Physically, the D4-brane lifts to an M5-brane on the divisor. Modular
+transformations change the torus cycles of its two-dimensional
+supersymmetric index; separating the flux theta functions leaves $h_\mu$.
+
+The modular ansatz takes the explicit form
+\begin{equation}
+ \boxed{\displaystyle
+h_\mu(\tau)=\frac{1}{\eta_{\mathrm{Ded}}(\tau)^{108}}
+ \sum_{\ell=0}^{6}P_\ell(E_4,E_6)\,\mathcal D^\ell\Theta_\mu(\tau).}
+ \label{syn:D4-modular-form}
+\end{equation}
+Here $\eta_{\mathrm{Ded}}=q_{\mathrm{D}}^{1/24}\prod_{n\geq1}(1-q_{\mathrm{D}}^n)$ is
+the Dedekind eta function.
+$E_4,E_6$ are the normalized Eisenstein series of weights four and six.
+The theta functions are
+\begin{equation}
+ \Theta_\mu=(-1)^\mu\sum_{n\in\Z}
+q_{\mathrm{D}}^{(12n+6-\mu)^2/24}.
+ \label{syn:D4-theta}
+\end{equation}
+$\mathcal D^\ell$ is the iterated Serre derivative, the
+modular-covariant version of $(2\pi\mathrm i)^{-1}d/d\tau$ obtained
+by adding a weight-dependent connection term. It raises
+modular weight by $2\ell$. Each polynomial \(P_\ell\) has weight
+$52-2\ell$: its monomials $E_4^aE_6^b$ satisfy $4a+6b=52-2\ell$.
+Appendix~\ref{syn:app-modular} defines the derivative and lists every
+polynomial explicitly. The allowed polar behavior reduces the
+coefficient freedom to twenty dimensions.
+
+\subsection{Geometric coefficients of the index}
+\label{cyc:sections-05-d4-index:subsection:6162}
+We first determine the coefficients that follow directly from sheaves
+on hyperplane surfaces. The results include all sheaves of each stated
+charge, including singular supports; this completeness is essential
+when using a geometric family to fix an index.
+
+The hyperplane sector gives
+$\Omega_{1,0}(3)=7$ and $\Omega_{1,0}(2)=-864$.
+Its moduli spaces are $\PP^6$ for $\mathcal O_S$ and a $\PP^5$
+bundle over $X$ for the one-point ideal $I_{p/S}$. Both have even
+complex dimension, so their indices are $7$ and $6\chi(X)=-864$
+(Proposition~\ref{syn:unit-D4-full-indices}).
+For sufficiently general $X$, each of its $22428$ conics gives a
+$\PP^3$ of containing hyperplanes and stable D4 sheaves. Its odd
+complex dimension gives the negative contribution $-4$. A section
+bound recovers a unique conic from every sheaf in the charge sector,
+so these families exhaust it, and
+\begin{equation}
+ \Omega_{1,2}(5/6)=-4\cdot22428=-89712.
+ \label{syn:conic-index}
+\end{equation}
+Theorem~\ref{syn:full-conic-index} supplies the full classification.
+Likewise the $64$ planes in the intersection of the two quadrics cut
+rigid plane cubics on $X$. Their $\PP^3$ families exhaust the cubic
+sector and give $\Omega_{1,3}(9/8)=-4\cdot64=-256$
+(Proposition~\ref{syn:cubic-index-theorem}).
+
+The polar bounds of Proposition~\ref{syn:cubic:all-polar-zeros}
+also make nine slots vanish:
+\[
+\begin{array}{c|l}
+\mu&\widehat q_0\text{ with }\Omega_{1,\mu}(\widehat q_0)=0\\\hline
+1&59/24\\
+2&17/6,\ 11/6\\
+3&17/8\\
+4&7/3,\ 4/3\\
+5&59/24,\ 35/24\\
+6&5/2.
+\end{array}
+\]
+The two spinor indices below complete the fifteen geometric conditions.
+
+\subsubsection{Spinor sheaves and their point defects}
+\label{cyc:sections-05-d4-index:subsubsection:7827}
+The fourteen spinor bundles $E_i^\pm$ constructed in
+Section~\ref{syn:geometry}, with $i=1,\ldots,7$, are associated with
+the seven singular quadrics. We use their positive normalization:
+$V=(E_i^\pm)^\vee$, equivalently
+$E_i^\pm(H)$ for these rank-two bundles. Thus its Chern character is
+$2+H-H^3/12$. Each $V$ is globally generated, with determinant
+$\mathcal O_X(H)$ and four sections.
+A two-dimensional section space $W\subset H^0(X,V)$ defines
+\begin{equation}
+0\longrightarrow W\otimes\mathcal O_X\longrightarrow V
+ \longrightarrow i_*F\longrightarrow0,
+ \label{syn:spinor-D4-presentation}
+\end{equation}
+where $i:S\hookrightarrow X$ is a hyperplane support and $F$ has rank
+one on it. The parameter space for $W$ is $\operatorname{Gr}(2,4)$,
+the space of two-planes in $\C^4$. It is a smooth fourfold of Euler
+characteristic six. These fourteen components contribute $84$. On a smooth support the
+surface sheaf has degree six and Euler characteristic four. Its
+reduced charge is $\widehat q_0=\chi(F)-5/2=3/2$, so the geometry
+identifies the precise Fourier slot as well as its multiplicity.
+
+Reducing $\widehat q_0$ by one introduces a point defect: replace $F$
+by the kernel of a quotient $F\twoheadrightarrow k_p$, where $k_p$
+is the length-one sheaf at $p$. The quotient choice matters where $F$
+is not locally free. For fixed $V$, choose $p\in X$ and a quotient
+$\ell:V_p\twoheadrightarrow\C$, a $\PP^1$ choice. Let $\mathrm{ev}_p$
+evaluate global sections at $p$. Global generation makes the map
+$H^0(X,V)\xrightarrow{\ell\circ\mathrm{ev}_p}\C$ surjective, with a
+three-dimensional kernel $\mathsf H_{p,\ell}$. Requiring
+$W\subset\mathsf H_{p,\ell}$ makes the quotient descend to $F$;
+the choice of $W$ is then $\operatorname{Gr}(2,3)=\PP^2$.
+It also puts $p$ on the surface support: the two sections evaluate in
+$\ker\ell\subset V_p$, a one-dimensional space, so their determinant
+vanishes at $p$.
+
+The parameter space is therefore a $\PP^2$ bundle over the $\PP^1$
+bundle $\PP(V^*)\to X$. Here $\PP(V^*)$ parametrizes lines in $V_p^*$,
+equivalently one-dimensional quotients of $V_p$. The full parameter space
+has Euler characteristic $3\cdot2\chi(X)=-864$. Its dimension is six, so its
+smooth-moduli Behrend sign is positive, as for the leading fourfold.
+Fourteen choices give $-12096$.
+Figure~\ref{syn:fig-spinor-tower} summarizes both sectors.
+\input{figures/spinor_moduli_tower}
+
+To turn these component calculations into full indices, one must exclude
+other sheaves of the same charges. Appendix~\ref{syn:app-global} does so,
+including singular supports. Every hyperplane surface is integral and
+normal. Restriction to a general hyperplane curve bounds the number of
+sections of a degree-six reflexive sheaf $A$ by two. Its canonical dual
+$\mathcal Hom_S(A,\omega_S)$, with $\omega_S=\mathcal O_S(H)$, obeys
+the same bound. These bounds reconstruct the universal rank-two
+extension \eqref{syn:spinor-D4-presentation}; at the next Euler
+characteristic the only possibility is its length-one point defect.
+Thus the full indices are
+\begin{equation}
+ \boxed{\Omega_{1,6}(3/2)=84,\qquad
+        \Omega_{1,6}(1/2)=-12096.}
+ \label{syn:spinor-indices}
+\end{equation}
+
+\begin{remark}[The same two terms as brane bound states]
+\label{syn:spinor-bound-states}
+The presentation \eqref{syn:spinor-D4-presentation} has a direct
+open-string reading \cite{Aspinwall:2001dz}. The bundle $V$ is a rank-two
+D6-brane and $\mathcal O_X[1]$ an anti-D6-brane. Two anti-branes with
+multiplicity space $U_-\simeq\C^2$ condense through the open-string
+modes $\operatorname{Ext}^1(\mathcal O_X[1],V)=H^0(X,V)=\C^4$, and the
+cone of the condensation map $U_-\otimes\mathcal O_X\to V$ is the D4-brane
+$i_*F$. Concretely, this cone is the two-term complex of that map;
+injectivity identifies it with its cokernel. With $\int_XH^3=12$ and $c_2(X)H=60$, the charges
+$\operatorname{ch}=H-H^3/12$ and $H-H^3/12-[p]$ of the two bound states
+give $q_1=0$ and $q_0=3/2$, $1/2$, so $\mu=6$ and $\widehat q_0=q_0$, as
+required; $[p]$ denotes the degree-six cohomology class of a point.
+
+Choosing a basis of $H^0(X,V)$ writes the two sections as columns of a
+$4\times2$ matrix $\mathsf T$. Independence in $H^0(X,V)$ means
+$\operatorname{rank}\mathsf T=2$; quotienting by changes of basis
+$GL(2,\C)$ in $U_-$ leaves the two-plane $W$. This is the
+$\operatorname{Gr}(2,4)$ quantum mechanics of
+\cite[\S\S3.2, 4.3]{Denef:2002ru}.
+For the second state take the kernel of $i_*F\twoheadrightarrow k_p$.
+Evaluating the columns at $p$ gives $\mathsf T(p)$; a quotient
+$\ell:V_p\to\C$ descends exactly when $\ell\circ\mathsf T(p)=0$.
+This is the condition $W\subset\mathsf H_{p,\ell}$ above, giving the
+$\operatorname{Gr}(2,3)=\PP^2$ fiber over $(p,[\ell])\in\PP(V^*)$.
+The indices are those already computed in \eqref{syn:spinor-indices};
+exhaustion of the two charge sectors still rests on
+Theorem~\ref{syn:spinor:global-reduction}. These D4 bound states are
+also physically distinct from the gauge-instanton configurations of
+Section~\ref{syn:boundary}.
+\end{remark}
+
+\subsection{MSW invariants from curves of degrees four and five}
+\label{cyc:sections-05-d4-index:subsection:12939}
+For the next two coefficients, it is useful to introduce the
+stable-pair invariant $\operatorname{PT}(d,m)$, counting pure
+one-dimensional sheaves of degree $d$ and Euler characteristic $m$
+with a section whose cokernel is supported at points. At the maximal
+genus in degrees four and five these pairs are simply the structure
+sheaves of the curves. Their D4 counterparts satisfy
+\begin{equation}
+ \begin{aligned}
+ \Omega_{1,4}(1/3)&=3\operatorname{PT}(4,0)=3\GV_{4}^{(1)}=795339,\\
+ \Omega_{1,5}(11/24)&=3\operatorname{PT}(5,-1)=3\GV_{5}^{(2)}=30240.
+ \end{aligned}
+ \label{syn:quintic-construction}
+\end{equation}
+A degree-four or degree-five curve of maximal genus one or two,
+respectively, spans a $\PP^3$ in the ambient $\PP^6$.
+Hyperplanes containing it form a $\PP^2$. On each resulting surface
+$S$, the dual of the curve ideal gives the rank-one D4 sheaf.
+The full D4 moduli space is a $\PP^2$ bundle over the corresponding
+stable-pair moduli space. Its fiber contributes $+3$ to the
+protected index, with positive sign because its complex dimension
+is two.
+
+To justify the full coefficient, rather than only a family contribution,
+one must show that every sheaf in the charge sector comes from a curve
+in this way. In degree five, surface section bounds force the unique
+section that recovers the curve. In degree four those bounds allow an
+extra possibility with no section. We exclude it by restricting to a
+smooth genus-thirteen curve in the hyperplane surface: the supposed
+sheaf would give a degree-eight line bundle with three sections.
+A theorem on linear series on K3 surfaces rules out that line bundle.
+Proposition~\ref{syn:quintic-projective-bundle} gives the complete argument,
+including singular supports and families. The numerical values in
+\eqref{syn:quintic-construction} use only the independent low-genus
+counts $\GV_{4}^{(1)}=265113$ and $\GV_{5}^{(2)}=10080$.
+
+\subsection{How wall crossing relates curve counts to MSW invariants}
+\label{cyc:sections-05-d4-index:subsection:14841}
+Wall crossing relates indices in different stability chambers by accounting
+for bound states that can form or decay. In the relation we need, a stable
+pair separates into a rank-zero D4 factor and a rank-minus-one derived
+object, representing an anti-D6 contribution, whose index is already
+described by lower-degree curve invariants. The labels $(d,m)$
+are the curve degree and Euler characteristic introduced above.
+The GW/PT correspondence of Pandharipande and Pixton applies to
+this complete intersection \cite[Theorem~1 and Corollary~2]{Pandharipande:2012re}.
+It identifies the stable-pair partition function with the disconnected
+Gromov--Witten partition function, with degree-zero components removed,
+after the change of variables $-p=\exp(\mathrm i g_s)$; $p$ records
+the stable-pair Euler characteristic. Substitution of the defining GV
+expansion then gives the GV-to-PT formulas used below. The
+B-model identification with that Gromov--Witten potential remains
+the mirror-symmetry and direct-integration input.
+
+For a target D4 coefficient, choose a degree $d\equiv\pm\mu\pmod{12}$
+and put
+\begin{equation}
+m=3-\widehat q_0-\frac{d^2}{24}-\frac d2,\qquad
+x=\frac d{12},\qquad\alpha=-\frac{3m}{2d}.
+ \label{syn:D4-representative}
+\end{equation}
+The dimensionless variables $(x,\alpha)$ depend only on the charge:
+$x$ measures degree in units of $H^3=12$, and $\alpha$ records its
+Euler-characteristic-to-degree ratio. The piecewise function $f$ in
+\eqref{syn:eq:d4-wall-bound} specifies the range of the wall theorem.
+We call walls in the strict range $\alpha>f(x)$
+\emph{ordinary}. In this range the wall formula of \cite{Alexandrov:2023zjb}
+expresses $\operatorname{PT}(d,m)$ as a signed integer times the target
+D4 coefficient, plus explicitly bounded lower-degree corrections.
+Its derivation uses Bogomolov--Gieseker-type inequalities of
+Bayer--Macr\`i--Toda (BMT) type \cite{Bayer:2011xb}. These bound Chern characters
+for complexes of sheaves stable in an auxiliary stability condition
+called tilt stability.
+Walls outside the strict range require additional, charge-specific
+arguments; they are not used to determine the modular form.
+
+\input{sections/05_stability_input}
+
+The complete wall relation is \eqref{syn:eq:d4-wall-sum}, with the
+correction window \eqref{syn:eq:d4-wall-pairs}. Each term in that window
+must be evaluated or shown to vanish. Appendix~\ref{syn:app-global}
+gives the charges, pairings and bounds explicitly.
+
+For the degree-zero unit contribution $\operatorname{PT}(0,0)=1$, the
+wall relation takes the form
+\begin{equation}
+ \operatorname{PT}(d,m)
+=(-1)^{\epsilon}\epsilon\,
+   \Omega_{1,d\bmod12}(\widehat q_0)
+   +\text{lower-degree corrections},\qquad
+ \epsilon=m+d-7.
+ \label{syn:wall-leading}
+\end{equation}
+The integer $\epsilon$ is the electromagnetic Euler pairing of the two
+wall factors. It determines the number and fermion grading of their
+relative bound-state degrees of freedom. The constant seven is the
+surface holomorphic Euler characteristic. For the degree-25 relations
+used below, substituting
+$(d,m)=(25,-38)$ gives $\epsilon=-20$; substituting $(25,-37)$ gives
+$\epsilon=-19$ and $(-1)^\epsilon\epsilon=19$.
+
+Near the highest genus at fixed degree, the GV-to-PT conversion simplifies.
+At negative powers $p^m$ for which disconnected products and proper
+multiple covers do not contribute, the conversion is
+\cite[eq.~(3.10)]{Alexandrov:2023zjb}
+\begin{equation}
+ \operatorname{PT}(d,m)=
+ \sum_{g\geq1}\binom{2g-2}{g-1-m}\GV_{d}^{(g)}.
+ \label{syn:PT-triangle}
+\end{equation}
+It follows by expanding the single-cover genus-$g$ polynomial
+$\GV_{d}^{(g)} p^{1-g}(1+p)^{2g-2}$ in the auxiliary variable $p$.
+Binomial coefficients
+with lower entry outside $0,\ldots,2g-2$ are understood to vanish.
+The lowest power, $p^{1-g}$, has coefficient $\GV_{d}^{(g)}$ itself. Descending
+from the highest genus therefore gives a triangular sequence of equations.
+For the seven wall charges used to determine and check the modular coefficients,
+Corollary~\ref{syn:primary-product-cover-exclusions} lists the earliest
+powers at which products and proper covers could contribute and proves
+that the chosen $m$ lie strictly below both thresholds. For example,
+at degree 25 these thresholds are $m=-35$ and $m=-15$, respectively,
+so neither contribution affects the powers $m=-38,-37,-36$ used below.
+At other powers,
+those contributions must be subtracted before using the triangular
+conversion.
+
+\subsubsection{Three ordinary wall inputs fix the remaining parameters}
+\label{syn:minimal-construction}
+Three higher-genus GV values suffice:
+\begin{equation}
+\begin{array}{c|r}
+(d,g)&\GV_{d}^{(g)}\\\hline
+(23,33)&-57600\\
+(24,35)&92412\\
+(25,37)&2208960.
+\end{array}
+\label{syn:five-construction-values}
+\end{equation}
+All are available through genus thirty-seven. The line count
+$\operatorname{PT}(1,1)=720$ is also used. Higher-genus terms
+in their PT conversion follow from geometric D4 coefficients by
+ordinary triangular wall relations; they are not additional inputs
+from later amplitudes.
+The degree-25 fitting wall at $(d,m)=(25,-36)$ includes the line
+correction $-18\cdot720\cdot7=-90720$. It is retained along with
+every term in the correction window.
+
+\paragraph{Physical inputs to the fit.}
+\label{syn:remaining-assumptions}
+The three higher-genus values use Assumptions~\ref{syn:ass-boundary-law}
+and~\ref{syn:ass-B-model} through genus thirty-seven. The independent
+low-genus counts provide the sheaf relations in degrees four and five.
+Assumption~\ref{syn:ass-modularity} supplies the modular ansatz; the
+proved geometric relations and ordinary walls supply its coefficient
+equations. Their rank establishes uniqueness within that ansatz.
+
+\begin{theorem}[Modular determination using only ordinary walls]
+\label{syn:modular-theorem}
+Suppose Assumption~\ref{syn:ass-modularity} holds, and take the
+independent low-genus values $\GV_{4}^{(1)}=265113$, $\GV_{5}^{(2)}=10080$,
+the line count $\operatorname{PT}(1,1)=720$, and the three GV values
+\eqref{syn:five-construction-values}.
+Together with the fifteen geometric conditions and the ordinary wall
+theorem of Corollary~\ref{syn:ordinary-wall-unconditional}, these data
+uniquely determine \eqref{syn:D4-modular-form}. The polynomials are
+those of Appendix~\ref{syn:app-modular}.
+\end{theorem}
+The three wall-derived coefficients are
+\begin{equation}
+\begin{aligned}
+ \Omega_{1,0}(1)&=50040,\qquad
+ \Omega_{1,1}(35/24)=3600,\\
+ \Omega_{1,1}(11/24)&=-408960.
+\end{aligned}
+ \label{syn:known-D4}
+\end{equation}
+Together with the two low-degree sheaf relations they give five
+independent equations on the remaining five parameters.
+Appendix~\ref{syn:app-modular} derives the triangular conversion,
+retains every lower-degree correction and proves full rank by an
+exact determinant. Its equations use only ordinary strict-range
+walls. The coefficients of the explicit polynomials satisfy every
+right-hand side, so they give the unique modular form.
+
+The data used to construct the form stop at genus thirty-seven.
+Later coefficients can therefore be tested against independent
+amplitudes, provided those coefficients were not themselves imposed
+as boundary data.
+
+\subsection{Further curve data from ordinary walls}
+\label{syn:future-integration}
+The same wall relations yield additional curve data. Some follow from
+the geometric D4 indices alone; others use the completed modular series.
+We distinguish their origins before using them in
+Section~\ref{syn:results} to continue the integration.
+A simple example also separates a prediction from a condition imposed
+during integration.
+For degree 25, write
+$A=\GV_{25}^{(39)}$ and $B=\GV_{25}^{(38)}$. The first two wall equations are
+\begin{equation}
+A=-20\Omega_{1,1}(59/24)=0,\qquad
+B+76A=19\Omega_{1,1}(35/24)=68400.
+ \label{syn:degree25}
+\end{equation}
+The zero uses the geometric polar vanishing; it also follows from
+$T_{25}=38$. The nonzero value uses the coefficient
+$\Omega_{1,1}(35/24)=3600$ already determined by the degree-23 wall,
+without requiring modularity. It is an unused genus-38 check; the zero
+supplies the additional condition at genus 39.
+The coefficient 76 has an elementary origin: the genus-39 contribution
+is $A p^{-38}(1+p)^{76}$, so its coefficient at $p^{-37}$ is $76A$.
+The genus-38 contribution first appears there with coefficient one.
+Knowing the highest-genus zero therefore allows the next equation to
+extract the lower-genus value. Simply omitting unknown higher genera
+would not be legitimate; the descending wall equations, together with
+the curve bound, are what remove them.
+
+The geometric conic coefficient similarly gives
+\begin{equation}
+ \GV_{26}^{(42)}=\GV_{26}^{(41)}=0,\qquad
+ \GV_{26}^{(40)}=-20\Omega_{1,2}(5/6)=1794240.
+ \label{syn:degree26}
+\end{equation}
+These identities supply the genus-40 and genus-41 data. Further
+coefficients of the completed series give
+\begin{equation}
+ \begin{aligned}
+\GV_{27}^{(42)}&=101632272,&\GV_{28}^{(44)}&=7406875080,\\
+\GV_{28}^{(45)}&=18292797,&\GV_{29}^{(48)}&=756000,&
+\GV_{30}^{(52)}&=-2352.
+ \end{aligned}
+ \label{syn:future-GV}
+\end{equation}
+The genus-42 entry requires subtracting a higher-genus contribution:
+\begin{equation}
+ \begin{aligned}
+ \GV_{27}^{(42)}
+ &=21\Omega_{1,3}(1/8)-84\GV_{27}^{(43)}\\
+ &=21\cdot4862160-84\cdot5632=101632272.
+ \end{aligned}
+ \label{syn:degree27-genus42}
+\end{equation}
+Here $\GV_{27}^{(43)}=5632$ is already fixed by the geometric cubic
+index and an ordinary wall, as proved in
+Corollary~\ref{syn:conic:further-GV}; no genus-43 amplitude is needed.
+The modular form supplies $\Omega_{1,3}(1/8)=4862160$.
+Corollary~\ref{syn:wall:degree27-genus42} verifies the full correction
+window and the coefficient $84$ in this conversion.
+All five follow from ordinary walls. The genus-42 value is imposed in
+the integration, so its appearance in the genus-42 amplitude is not an
+independent test; the others remain predictions.
+Section~\ref{syn:results} applies these data to the remaining ambiguity
+directions and gives the full genus-42 rank calculation.
+
+At later genera, wall relations must reach every remaining ambiguity
+direction with full rank. A modular coefficient can mix several GV
+genera, so the other terms must be subtracted before it supplies a
+single invariant. The wall conversion and boundary rank count are
+therefore separate steps.

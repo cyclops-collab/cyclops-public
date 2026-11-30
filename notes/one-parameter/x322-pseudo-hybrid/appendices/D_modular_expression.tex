@@ -1,0 +1,122 @@
+\section{The explicit D4 modular form}
+\label{syn:app-modular}
+This appendix specifies the weakly holomorphic vector-valued modular
+form in \eqref{syn:D4-modular-form} and the finite arithmetic proving
+uniqueness. Throughout this appendix
+we write $q=q_{\mathrm{D}}=e^{2\pi i\tau}$ for the D4 Fourier variable
+of \eqref{syn:D4-series}. The scalar Eisenstein series are defined by
+\begin{equation}
+\label{cyc:appendices-D-modular-expression:equation:1}
+ \begin{aligned}
+ E_2&=1-24\sum_{n\geq1}\sigma_1(n)q^n,&
+ E_4&=1+240\sum_{n\geq1}\sigma_3(n)q^n,\\
+ E_6&=1-504\sum_{n\geq1}\sigma_5(n)q^n,&
+ \sigma_j(n)&=\sum_{d\mid n}d^j.
+ \end{aligned}
+\end{equation}
+The divisor sum $\sigma_j(n)$ runs over the positive divisors of $n$.
+Although $E_2$ is quasimodular, the Serre derivative
+\begin{equation}
+\label{cyc:appendices-D-modular-expression:equation:2}
+ D_w=q\frac{d}{dq}-\frac{w}{12}E_2
+\end{equation}
+maps modular forms of weight $w$ to weight $w+2$ with the same
+representation. Its $E_2$ term cancels the extra term acquired by the
+ordinary derivative under a modular transformation. For the theta
+vector $\Theta=(\Theta_\mu)$ of
+\eqref{syn:D4-theta}, which has weight $1/2$, define
+\begin{equation}
+\label{cyc:appendices-D-modular-expression:equation:3}
+ \mathcal D^0\Theta=\Theta,\qquad
+ \mathcal D^{\ell+1}\Theta=D_{1/2+2\ell}\mathcal D^\ell\Theta.
+\end{equation}
+The sign convention $(-1)^\mu$ in \eqref{syn:D4-theta} matters; for
+example $\Theta_0=2q^{3/2}+\cdots$. Introduce the temporary polynomial
+variables $x=E_4^3$ and $y=E_6^2$.
+The exact
+polynomials in \eqref{syn:D4-modular-form} are
+\begin{align}
+ P_0={}&\frac{25E_4}{61917364224}(x-y)^3(611x+1117y),\label{cyc:appendices-D-modular-expression:align:5:row-1}
+\\
+ P_1={}&-\frac{E_4^2E_6}{1625330810880}
+ (684956149x^3+2791974993x^2y\nonumber\\[-2pt]
+ &\hspace{33mm}-429160065xy^2-539544517y^3),\label{cyc:appendices-D-modular-expression:align:5:row-3}
+\\
+ P_2={}&-\frac{1}{541776936960}
+ (416805161x^4+4093413050x^3y\nonumber\\[-2pt]
+ &\hspace{17mm}-4206644100x^2y^2-5154951626xy^3-165075605y^4),\label{cyc:appendices-D-modular-expression:align:5:row-5}
+\\
+ P_3={}&-\frac{E_4E_6}{2483144294400}
+ (36834131771x^3-55485630177x^2y\nonumber\\[-2pt]
+ &\hspace{32mm}-159151388655xy^2-17337139307y^3),\label{cyc:appendices-D-modular-expression:align:5:row-7}
+\\
+ P_4={}&-\frac{E_4^2}{103464345600}
+ (4407600521x^3+48703880469x^2y\nonumber\\[-2pt]
+ &\hspace{31mm}+27162148155xy^2-1515315161y^3),\label{cyc:appendices-D-modular-expression:align:5:row-9}
+\\
+ P_5={}&\frac{E_6}{391910400}
+ (60731897x^3+295377285x^2y\nonumber\\[-2pt]
+ &\hspace{29mm}+142253835xy^2+3282295y^3),\label{cyc:appendices-D-modular-expression:align:5:row-11}
+\\
+ P_6={}&\frac{E_4}{179625600}
+ (21104213x^3+258947697x^2y\nonumber\\[-2pt]
+ &\hspace{29mm}+208584735xy^2+13008667y^3).
+ \label{syn:modular-polynomials}
+\end{align}
+Each summand in the modular expression has total weight
+$-54+(52-2\ell)+(1/2+2\ell)=-3/2$, where $-54$ is the weight of
+$\eta_{\mathrm{Ded}}^{-108}$. Expanding the formula gives the
+following complete list of nonzero polar coefficients; every other
+allowed polar coefficient is zero.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\mu$&$\widehat q_0$&$\Omega_{1,\mu}(\widehat q_0)$\\\midrule
+0&$3$&7\\
+0&$2$&$-864$\\
+0&$1$&50040\\
+1&$35/24$&3600\\
+1&$11/24$&$-408960$\\
+2&$5/6$&$-89712$\\
+3&$9/8$&$-256$\\
+3&$1/8$&4862160\\
+4&$1/3$&795339\\
+5&$11/24$&30240\\
+6&$3/2$&84\\
+6&$1/2$&$-12096$\\\bottomrule
+\end{tabular}
+\end{center}
+For example,
+$h_0=7q^{-3}-864q^{-2}+50040q^{-1}-228736+O(q)$.
+
+\subsection{The twenty-dimensional coefficient space}
+\label{cyc:appendices-D-modular-expression:subsection:3071}
+Before the allowed polar behavior is imposed, the ansatz is spanned by
+the thirty vector-valued functions
+\begin{equation}
+ B_{\ell,a,b;\mu}=
+ \eta_{\mathrm{Ded}}^{-108}E_4^aE_6^b\mathcal D^\ell\Theta_\mu,
+ \quad 0\leq\ell\leq6,\quad a,b\geq0,\quad4a+6b=52-2\ell.
+ \label{syn:raw-modular-basis}
+\end{equation}
+Each allowed triple $(\ell,a,b)$ specifies one vector-valued function,
+and $\mu$ labels its components. Order the thirty functions by increasing
+$\ell$ and then increasing $b$. The lowest
+power of $q$ that can occur in component $\mu$ is $((6-\mu)^2-108)/24$.
+Requiring the coefficient of every power below $q^{-3}$ to vanish gives
+ten independent linear conditions. These are homogeneous conditions on
+the thirty expansion coefficients, imposed before any physical index is
+prescribed.
+Their kernel is twenty-dimensional. The polar map takes such a vector to
+the 21 negative Fourier coefficients of its modular expression.
+The certificate \eqref{syn:modular-determinant} below shows that this
+map has rank twenty. Thus the kernel maps injectively to modular
+functions, and the ansatz realizes the full twenty-dimensional space of
+Assumption~\ref{syn:ass-modularity}.
+
+\input{appendices/D_minimal_modular_inputs}
+
+Expansion through $q^8$ in every component gives integer coefficients,
+providing an arithmetic check of the formula. This finite calculation
+does not establish integrality at all Fourier orders. The rank-one D4
+index is determined under the theorem's physical hypotheses.

@@ -1,0 +1,191 @@
+\subsection{The hyperplane sector and its first point defect}
+\label{syn:unit-D4-indices}
+
+The coefficients $\Omega_{1,0}(3)$ and $\Omega_{1,0}(2)$ are obtained
+without any wall formula. In the representative with surface degree
+zero, meaning $H|_S\,c_1(F)=0$ for the surface sheaf $F$, the
+corresponding sheaves have Euler characteristics seven and six.
+
+\begin{lemma}[Large Euler characteristic at surface degree zero]
+\label{syn:unit-D4-classification}
+Let $S\in|H|$ be a hyperplane surface in the smooth threefold $X$.
+A rank-one torsion-free sheaf $F$ on $S$ of surface degree zero and
+Euler characteristic seven is $\mathcal O_S$. If its Euler
+characteristic is six, it is $I_{p/S}$ for a unique point $p\in S$.
+\end{lemma}
+\begin{proof}
+The surface is integral and normal by
+Lemma~\ref{syn:spinor:normal-supports}, and Gorenstein, with
+$\omega_S=\mathcal O_S(H)$ and $\chi(\mathcal O_S)=7$.
+Put $R=F^{**}$ and
+$\ell=\operatorname{length}(R/F)\geq0$, so
+$\chi(R)=\chi(F)+\ell\geq6$.
+
+If a rank-one reflexive sheaf of degree zero has a nonzero section,
+the section determines an effective Weil divisor, a codimension-one
+cycle that need not be Cartier at singular points. This divisor has
+degree zero. Ampleness of $H$ makes
+that divisor empty; reflexivity then extends the resulting
+isomorphism with $\mathcal O_S$ across the remaining finite set.
+Thus, if $R\not\simeq\mathcal O_S$, both
+$h^0(R)=0$ and $h^0(R^*)=0$.
+
+Choose a general smooth hyperplane curve $C\subset S$ avoiding its
+singular points and the non-locally-free points of $R$. The canonical
+dual $R^D=\mathcal Hom_S(R,\omega_S)$ has degree twelve, and the
+kernel of its restriction to $C$ is $R^D(-H)=R^*$, which has no
+sections. Hence
+\[
+ h^2(R)=h^0(R^D)\leq h^0(C,R^D|_C)\leq5.
+\]
+The last bound follows from Lemma~\ref{syn:cubic:clifford-four},
+which gives Clifford index four for this
+genus-thirteen $(2,2,3)$ curve: a degree-twelve line bundle has equal
+numbers of zeroth and first cohomology classes, so Clifford index
+four bounds its section space by five. The inequality is automatic
+if that space has dimension at most one.
+It follows that a nontrivial $R$ would have
+$\chi(R)=-h^1(R)+h^2(R)\leq5$, a contradiction.
+
+Therefore $R=\mathcal O_S$ and $\ell=7-\chi(F)$. Length zero gives
+$F=\mathcal O_S$; length one gives the kernel $I_{p/S}$ of
+$\mathcal O_S\twoheadrightarrow k_p$, whose quotient recovers $p$.
+\end{proof}
+
+\begin{proposition}[Two full geometric D4 indices]
+\label{syn:unit-D4-full-indices}
+The complete stable-sheaf moduli spaces in the preceding two charge
+sectors are, respectively,
+\[
+ |H|\simeq\mathbb P^6,
+ \qquad
+ \mathcal U=\{(p,S):p\in X,\ S\in|H|,\ p\in S\}.
+\]
+The second is a smooth $\mathbb P^5$ bundle over $X$, of dimension
+eight. This identification includes singular hyperplane surfaces and
+points in their singular loci. Their protected indices are
+\begin{equation}
+ \boxed{\Omega_{1,0}(3)=7,\qquad
+        \Omega_{1,0}(2)=6\chi(X)=-864.}
+ \label{syn:unit-D4-values}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{syn:primitive-surface-reduction} identifies all sheaves in
+these sectors with rank-one torsion-free surface sheaves and proves
+their stability. The preceding lemma therefore classifies all points
+of the two moduli spaces.
+
+For $\mathcal O_S$, let $s$ be the hyperplane equation defining $S$.
+The resolution
+\[
+ 0\longrightarrow\mathcal O_X(-H)
+ \xrightarrow{s}\mathcal O_X\longrightarrow\mathcal O_S
+ \longrightarrow0
+\]
+gives, after applying $\operatorname{Hom}(-,\mathcal O_S)$ and using
+$s|_S=0$ and $H^1(S,\mathcal O_S)=0$,
+\[
+ \operatorname{Ext}^1_X(\mathcal O_S,\mathcal O_S)
+       \simeq H^0(S,\mathcal O_S(H))\simeq\mathbb C^6.
+\]
+The map from deformations of the hyperplane equation modulo its
+scalar multiple to this Ext group is the displayed isomorphism.
+The six-dimensional projective parameter space is therefore the
+full smooth moduli space, including singular surfaces. It has
+positive Behrend sign and Euler characteristic seven.
+
+For the point-defect sector, let $i:S\hookrightarrow X$ be the
+inclusion and write
+\[
+ L=\mathcal O_X(-H),\qquad A=I_{p/X},\qquad G=i_*I_{p/S}.
+\]
+The condition $p\in S$ gives the exact sequence
+\begin{equation}
+ 0\longrightarrow L\xrightarrow{s}A\longrightarrow G
+       \longrightarrow0.
+ \label{syn:unit-D4-point-presentation}
+\end{equation}
+The ideal of a point satisfies
+$h^0(A)=h^1(A)=h^2(A)=0$, $h^3(A)=1$.
+After twisting by $H$, evaluation of a linear section at $p$ is
+surjective, so $h^0(A(H))=6$ and its higher cohomology vanishes.
+Consequently
+\[
+ \begin{aligned}
+ \operatorname{Hom}(L,A)&=\mathbb C^6,&
+ \operatorname{Ext}^{1,2}(L,A)&=0,\\
+ \operatorname{Hom}(A,L)&=0,&
+ \operatorname{Ext}^{1,2}(A,L)&=0.
+ \end{aligned}
+\]
+The second row uses Calabi--Yau duality.
+The sheaf $A$ is simple and
+$\operatorname{Ext}^1(A,A)\simeq T_pX\simeq\mathbb C^3$:
+deformations of a colength-one ideal are exactly deformations of
+its point. Also $\operatorname{Ext}^{1,2}(L,L)=0$.
+
+Applying $\operatorname{Hom}(L,-)$ and $\operatorname{Hom}(A,-)$
+to \eqref{syn:unit-D4-point-presentation} gives
+\[
+ \begin{aligned}
+ \operatorname{Hom}(L,G)&=\mathbb C^5,&
+ \operatorname{Ext}^1(L,G)&=0,\\
+ \operatorname{Hom}(A,G)&=\mathbb C,&
+ \operatorname{Ext}^1(A,G)&=\mathbb C^3.
+ \end{aligned}
+\]
+The generator of $\operatorname{Hom}(A,G)$ is the quotient map and
+kills $L$. Since $G$ is stable and hence simple, application of
+$\operatorname{Hom}(-,G)$ yields
+\begin{equation}
+ 0\longrightarrow\mathbb C^5\longrightarrow
+ \operatorname{Ext}^1(G,G)\longrightarrow\mathbb C^3
+ \longrightarrow0.
+ \label{syn:unit-D4-point-tangent}
+\end{equation}
+The five directions on the left vary the hyperplane through $p$;
+the three on the right move $p$ in $X$. The tangent dimension is
+eight, including at singular points of $S$.
+
+To identify the moduli scheme, consider the universal evaluation map
+\[
+ H^0(X,\mathcal O_X(H))\otimes\mathcal O_X
+          \twoheadrightarrow\mathcal O_X(H)
+\]
+whose kernel is a rank-six vector bundle. The bundle of lines in this
+kernel is
+$\mathcal U\to X$, so $\mathcal U$ is smooth, projective and of
+dimension $3+5=8$. The universal version of
+\eqref{syn:unit-D4-point-presentation} is fiberwise injective and
+has a flat cokernel, giving a morphism to the stable-sheaf moduli
+space.
+
+The presentation is recoverable in infinitesimal families. Its
+twisted cohomology gives
+\[
+ H^1(G(H))=0,\qquad H^2(G(H))=\mathbb C.
+\]
+Hence $\operatorname{Ext}^1(G,L)=\mathbb C$ and
+$\operatorname{Ext}^2(G,L)=0$. The unique nonzero extension
+recovers $A$; it cannot split, since a splitting would put the
+torsion sheaf $G$ inside the torsion-free sheaf $A$.
+The vanishing of $\operatorname{Ext}^2(G,L)$ permits the extension
+to lift through infinitesimal deformations. Its double dual is
+$\mathcal O_X$, and its colength-one quotient recovers $p$; the
+section line then recovers $S$. Thus the parameter map is injective
+and its differential is the isomorphism described in
+\eqref{syn:unit-D4-point-tangent}. Properness and the classification
+of all its points identify $\mathcal U$ with the full smooth
+stable-sheaf moduli space.
+
+Its complex dimension is even, so its Behrend weight is positive.
+The Euler characteristic is
+$\chi(\mathcal U)=\chi(\mathbb P^5)\chi(X)=6(-144)=-864$.
+Finally the two sheaf classes have numerical characters
+$(0,1,-6,2)$ and $(0,1,-6,1)$, respectively, in the convention
+$(\operatorname{rk},c_1/H,H\operatorname{ch}_2,\operatorname{ch}_3)$.
+Thus $q_1=-6$, so $\mu\equiv0\pmod{12}$ in \eqref{syn:D4-charges},
+and their reduced D0 charges $\widehat q_0$ are three and two, proving
+\eqref{syn:unit-D4-values}.
+\end{proof}
