@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/CyclopsBanner.png" alt="CYCLOPS banner" width="100%"></p>
+<p align="center"><img src="collaboration/assets/CyclopsBanner.png" alt="CYCLOPS banner" width="100%"></p>
 
 # CYCLOPS — Calabi–Yau Counts: Links Of Physics and Sheaves
 
@@ -22,10 +22,9 @@ every later step of checking, correction or explanation is credited to whoever c
 | [`notes/`](notes/) | Preliminary drafts on selected projects (LaTeX source and PDF), in `one-parameter/` and `two-parameter/` |
 | [`data/`](data/) | Tables of invariants in machine-readable form, in `one-parameter/` and `two-parameter/` |
 | [`code/`](code/) | Code used to produce the results, in `one-parameter/` and `two-parameter/` |
-| [`collaboration/`](collaboration/) | Documents of the collaboration (PDF): the announcement paper and the principles |
+| [`collaboration/`](collaboration/) | The announcement paper and the principles (PDF), the list of members, and the banner, logo and mark (`assets/`) |
 | [`RESULTS.md`](RESULTS.md) | Register of results, with the stage of each document |
 | [`_posts/`](_posts/) | Blog posts (rendered by GitHub Pages) |
-| [`assets/`](assets/) | Banner, logo and mark (PNG and SVG) |
 
 ## Stages of a document
 
