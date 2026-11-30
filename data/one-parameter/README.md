@@ -26,6 +26,29 @@ For $X_{3,2,2}$, `GVTables_X322.m` contains genera 0–42 and degrees 1–50. Th
 [JSON/CSV tables and finite certificates](x322-pseudo-hybrid/) state the boundary and modular inputs used in this extension;
 the existing PT, DT and MSW definitions are retained.
 
+## Highest genus of each table
+
+The highest genus $g$ in each file (`Length[GVTab] - 1`) and the range of degrees. Above the Castelnuovo bound of a degree the
+invariants vanish; the header of each file says up to which degree the table is complete, and which entries near the Castelnuovo bound
+come from rank-one modularity rather than direct integration.
+
+| File | Model | Highest genus | Degrees | Remark |
+|---|---|---|---|---|
+| `GVTables_X5.m` | quintic | 99 | 1–29 | genus ≤ 83 by exact direct integration, 84–99 near the Castelnuovo bound from rank-one modularity |
+| `GVTables_X6.m` | sextic | 100 | 1–23 |  |
+| `GVTables_X8.m` | octic | 112 | 1–60 |  |
+| `GVTables_X10.m` | decantic | 105 | 1–60 | genus 96–105 conditional on the general-rank wall-crossing theorem of `h3-x10` |
+| `GVTables_X33.m` | $X_{3,3}$ | 24 | 1–40 |  |
+| `GVTables_X42.m` | $X_{4,2}$ | 76 | 1–31 |  |
+| `GVTables_X43.m` | $X_{4,3}$ | 27 | 1–15 |  |
+| `GVTables_X44.m` | $X_{4,4}$ | 23 | 1–36 |  |
+| `GVTables_X62.m` | $X_{6,2}$ | 113 | 1–28 |  |
+| `GVTables_X64.m` | $X_{6,4}$ | 21 | 1–8 |  |
+| `GVTables_X66.m` | $X_{6,6}$ | 15 | 1–14 |  |
+| `GVTables_X2222.m` | $X_{2,2,2,2}$ | 31 | 1–24 |  |
+| `GVTables_X322.m` | $X_{3,2,2}$ | 42 | 1–50 | extension described in [`x322-pseudo-hybrid`](x322-pseudo-hybrid/) |
+| `GVTables_A51.m` | AESZ 51 | 60 | 1–30 |  |
+
 The GV invariants were computed by direct integration of the holomorphic anomaly equations (see the header of each
 file); the reduced recursion used for the high-genus runs is described in
 [`reduced-recursion`](../../notes/one-parameter/reduced-recursion/).
