@@ -22,10 +22,10 @@ every later step of checking, correction or explanation is credited to whoever c
 | [`notes/`](notes/) | Preliminary drafts on selected projects (LaTeX source and PDF), in `one-parameter/` and `two-parameter/` |
 | [`data/`](data/) | Tables of invariants in machine-readable form, in `one-parameter/` and `two-parameter/` |
 | [`code/`](code/) | Code used to produce the results, in `one-parameter/` and `two-parameter/` |
-| [`publications/`](publications/) | Papers of the collaboration (PDF), starting with the announcement paper |
+| [`collaboration/`](collaboration/) | Documents of the collaboration (PDF): the announcement paper and the principles |
 | [`RESULTS.md`](RESULTS.md) | Register of results, with the stage of each document |
 | [`_posts/`](_posts/) | Blog posts (rendered by GitHub Pages) |
-| [`assets/`](assets/) | Banner and images |
+| [`assets/`](assets/) | Banner, logo and mark (PNG and SVG) |
 
 ## Stages of a document
 

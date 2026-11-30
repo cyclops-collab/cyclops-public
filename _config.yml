@@ -10,7 +10,7 @@ exclude:
   - notes
   - data
   - code
-  - publications
+  - collaboration
   - RESULTS.md
   - README.md
   - LICENSE
