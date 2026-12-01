@@ -1,0 +1,606 @@
+% CYCLOPS note. Follows notes/GUIDELINES.md (template of 19 November 2026).
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+
+%---------------------------------------------------------------------
+% CYCLOPS header at the top of the first page, with the stage of the
+% document and the validation status of its results (\notestage and
+% \notestatus, defined below). The logo is taken from
+% collaboration/assets/ of the repository (or from the note's own folder);
+% if it is not found, the header is printed without it.
+%---------------------------------------------------------------------
+\newcommand{\cyclopslogo}{%
+  \IfFileExists{cyclops_mark.png}{\includegraphics[height=1.1cm]{cyclops_mark.png}}{%
+  \IfFileExists{../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../collaboration/assets/cyclops_mark.png}}{%
+  \IfFileExists{../../../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../../../collaboration/assets/cyclops_mark.png}}{}}}}
+\makeatletter
+\def\cyclops@capfirst#1#2\@nil{\MakeUppercase{#1}#2}
+\newcommand{\cyclopsheader}{%
+  \vspace*{-1.6cm}%
+  \noindent\makebox[0pt][l]{\large\sffamily The CYCLOPS collaboration}%
+  \hfill\raisebox{-0.4\height}{\cyclopslogo}\hfill
+  \makebox[0pt][r]{\large\sffamily\expandafter\cyclops@capfirst\notestage\@nil
+    \edef\cyclops@status{\notestatus}\ifx\cyclops@status\@empty\else\ $\cdot$\ \notestatus\fi}\par
+  \vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\par}
+\let\cyclops@maketitle\maketitle
+\renewcommand{\maketitle}{\cyclopsheader{\let\newpage\relax\cyclops@maketitle}}
+\makeatother
+
+%---------------------------------------------------------------------
+% Equations and theorems numbered by section: (2.3).
+%---------------------------------------------------------------------
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\bZ}{\bar Z}
+\newcommand{\bT}{\bar T}
+
+% Stage of the document and validation status of its results (internal notes only),
+% shown in the CYCLOPS header.
+\newcommand{\notestage}{preliminary draft}
+\newcommand{\notestatus}{}
+
+\title{Optimizing the direct integration for one-parameter\\
+Calabi--Yau models: a reduced recursion with two generators}
+\author{}
+% Time stamp: update at every version that is committed.
+\date{Version of 30 November 2026, 16:10 CET}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\sloppy
+Direct integration of the holomorphic anomaly equations computes the topological string amplitudes of a one-parameter
+Calabi--Yau threefold genus by genus, as polynomials in three propagator generators, but its cost grows quickly with
+the genus because the source of the genus-$g$ equation involves all lower genera. We show that, for an arbitrary
+one-parameter model, the anomaly equations become a \emph{linear} first-order system for the coefficients $Z_n$ of
+the topological string partition function in the polynomial ring of Yamaguchi and Yau, whose coefficients depend only
+on genus-one data. Its dependence on the third generator $v_3$ is fixed algebraically, and the two remaining equations
+close on the restriction $\bar Z_n=Z_n|_{v_3=0}$, a polynomial in two variables. Each genus then costs a fixed number
+of operations on such polynomials, and only the $\bar Z_n$ are stored; the boundary conditions are imposed on local
+expansions reconstructed from them, exactly as in the original method. We review the polynomial formulation, derive
+the reduced recursion, and benchmark it on the quintic, the R{\o}dland Grassmannian--Pfaffian pair and the double
+cover of the quintic del Pezzo threefold (AESZ \#51). The reduced and original recursions agree exactly wherever
+both were run; the reduced one is faster by one to two orders of magnitude at moderate genus and reaches the maximal
+genus allowed by the boundary conditions, or comes close to it. At high genus the time is dominated by the local
+expansions at the special points, and the memory by the storage of the $\bar Z_n$ and of their local expansions.
+\end{abstract}
+
+\paragraph{Provenance.}
+The derivation and its implementation were carried out with OpenAI Codex and Claude Code (Anthropic, Claude Opus
+models). The general one-parameter form and the implementation used here were checked by comparing the reduced and
+the original three-generator recursions, which agree exactly in all Gopakumar--Vafa invariants, ranks and fitted
+normalizations on six models to genus 5--7 and on AESZ \#51 and the R{\o}dland pair to genus 20, and by reproducing
+the stored tables of earlier runs; the benchmarks of Section~\ref{sec:bench} were rerun for this note. Data:
+\texttt{data/one-parameter/GVTables\_*.m}. Code: \texttt{code/one-parameter/reduced-recursion/} (\texttt{engine.py},
+\texttt{driver.py}, \texttt{reduced.py}, \texttt{run\_reduced.py}). These files are in the public repository of the
+CYCLOPS collaboration, \url{https://github.com/cyclops-collab/cyclops-public}.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+The higher-genus topological string amplitudes $F^{(g)}$ of a compact Calabi--Yau threefold are governed by the
+holomorphic anomaly equations of Bershadsky, Cecotti, Ooguri and Vafa (BCOV)~\cite{Bershadsky:1993ta,
+Bershadsky:1993cx}. They determine $F^{(g)}$ recursively from the lower genera, up to a holomorphic ambiguity, which
+can be fixed by boundary conditions at the special points of the moduli space. For one-parameter models this
+programme of \emph{direct integration} becomes very efficient once the amplitudes are written as polynomials in a
+finite set of non-holomorphic generators, as found by Yamaguchi and Yau for the quintic~\cite{Yamaguchi:2004bt} and
+extended to any one-parameter model by Hosono and Konishi~\cite{Hosono:2007vf}; see also~\cite{Alim:2007qj,
+Grimm:2007tm}. Combined with the gap condition at the conifold, regularity at orbifold points and the vanishing of
+Gopakumar--Vafa (GV) invariants beyond the Castelnuovo bound, it fixes the amplitudes of the quintic up to genus
+51~\cite{Huang:2006hq}, and similar ranges for the other hypergeometric models.
+
+The GV invariants at high genus are not only of intrinsic interest. Through wall-crossing, they determine
+Pandharipande--Thomas invariants and, via the theorems of~\cite{Alexandrov:2023zjb}, the polar coefficients of the
+generating series of rank-zero Donaldson--Thomas (D4-D2-D0, or MSW) invariants, whose modularity in turn provides
+new boundary conditions for direct integration. Exploiting this interplay requires GV invariants to genus 50 and
+beyond, where the original recursion becomes prohibitively expensive.
+
+The bottleneck is structural. In the polynomial formulation the genus-$g$ amplitude is a polynomial in three
+generators $v_1,v_2,v_3$, with rational coefficients in the complex structure modulus $x$. It is obtained by
+integrating an equation whose source involves the second covariant derivative of $F^{(g-1)}$ and the products
+$D F^{(r)}\,D F^{(g-r)}$ for all $1\le r\le g-1$: at genus $g$ this means $g-1$ products of polynomials in four
+variables, and the first derivatives of all lower genera must be kept in memory. For the double cover of the quintic
+del Pezzo threefold (AESZ \#51), for example, the stored derivatives occupy 2~GB at genus 20 and genus 25 takes more
+than two hours.
+
+In this note we explain how to remove this bottleneck. The anomaly equations are linear in the topological string
+partition function: this is the content of the master anomaly equation of BCOV~\cite{Bershadsky:1993cx} and of its
+interpretation as the statement that the partition function is a wave function~\cite{Witten:1993ed,
+Gunaydin:2006bz}. We show that, in the Yamaguchi--Yau polynomial ring of an arbitrary one-parameter model, the
+coefficients $Z_n$ of the partition function obey a linear first-order system~\eqref{eq:Zeqs}, whose coefficients
+involve only genus-one data. Its $v_3$-equation integrates algebraically, so that $Z_n$ is determined by its
+restriction $\bar Z_n$ to $v_3=0$, and the two remaining equations close on these restrictions~\eqref{eq:reduced}.
+The resulting \emph{reduced recursion} computes each genus by a fixed number of operations on polynomials in two
+variables. Only the $\bar Z_n$ are stored, and the amplitudes are reconstructed from them only as local series at the
+special points, where the boundary conditions are imposed exactly as in the original method.
+
+The reduced recursion has been key in obtaining several of the new results of the CYCLOPS collaboration. It has
+produced the GV tables of several non-hypergeometric one-parameter models~\cite{CYCLOPS:directint}, to the maximal
+genus allowed by their boundary conditions. In particular, for the double cover of the quintic del Pezzo threefold
+(AESZ \#51) it reached genus 60, the maximal genus predicted by the singularity structure. These invariants fix, through
+Theorem~1 of~\cite{Alexandrov:2023zjb}, all polar coefficients of the generating series of rank-one MSW invariants of
+this model, and thereby the series itself as a vector-valued modular form; they also predict many non-polar
+coefficients, all of which are confirmed~\cite{CYCLOPS:aesz51}.
+
+The note is organized as follows. Section~\ref{sec:YY} is a self-contained review of the polynomial formulation of
+direct integration for one-parameter models, in the conventions of the code used by the collaboration.
+Section~\ref{sec:red} derives the linear system for the partition function (Section~\ref{sec:linear}) and the
+reconstruction of its $v_3$-dependence, which leads to the reduced recursion (Section~\ref{sec:v3}).
+Section~\ref{sec:bench} benchmarks the method on the quintic, the R{\o}dland pair and AESZ \#51.
+
+%======================================================================
+\section{Direct integration in the Yamaguchi--Yau formalism}\label{sec:YY}
+%======================================================================
+
+\subsection{Special geometry of one-parameter models}\label{sec:sg}
+
+Let $X$ be a Calabi--Yau threefold with $h^{1,1}(X)=1$, and $\check X_x$ its mirror family over a one-dimensional
+complex structure moduli space with coordinate $x$, chosen such that $x=0$ is a point of maximal unipotent monodromy
+(MUM). The periods $\varpi(x)=\int_\gamma\Omega$ of the holomorphic three-form are annihilated by a fourth-order
+Picard--Fuchs operator, which we normalize as
+\begin{equation}\label{eq:PF}
+ \frac{\mathcal D_x}{c_4(x)}=\theta^4+r_1\theta^3+r_2\theta^2+r_3\theta+r_4,\qquad \theta=x\frac{d}{dx},
+\end{equation}
+with $c_4$ a polynomial and $r_i$ rational functions. Its singular points are the MUM point, conifold points (roots
+of the discriminant $\Delta(x)$, where an $S^3$ shrinks), and possibly further points: orbifold (Gepner-type) points,
+apparent singularities, K-points or a second MUM point. The Yukawa coupling $C_{xxx}=\int\Omega\wedge\partial_x^3
+\Omega$ is a rational function, fixed up to normalization by the operator. We set
+\begin{equation}\label{eq:defs}
+ Y=x^3C_{xxx},\qquad L=\theta\log(xC_{xxx}),\qquad L_3=\theta\log Y=L+2,\qquad r=L^2+L-\theta L-r_2+5 .
+\end{equation}
+Griffiths transversality, $\int\Omega\wedge\theta^k\Omega=0$
+for $k=0,1,2$, implies by differentiation that $\int\Omega\wedge\theta^4\Omega=2\,\theta Y$, where
+$Y=\int\Omega\wedge\theta^3\Omega$; the Picard--Fuchs equation then gives
+\begin{equation}\label{eq:r1}
+ r_1=-2L_3=-2L-4 .
+\end{equation}
+This only relates the normalization of the operator to the Yukawa coupling. The Calabi--Yau condition proper is that
+the monodromy preserves the non-degenerate antisymmetric pairing $\int\Omega\wedge\Omega'$ on the solution space,
+compatibly with transversality. Equivalently, $\mathcal D_x$ is self-adjoint up to conjugation by a function, since
+the pairing identifies the solutions of the adjoint operator with those of $\mathcal D_x$ itself~\cite{Almkvist:2005qoo}.
+For a fourth-order operator satisfying~\eqref{eq:r1} this is the single identity
+\begin{equation}\label{eq:r3}
+ r_3=3L^2+L\,r+5L+2r-2-3\,\theta L-\theta r .
+\end{equation}
+
+Near $x=0$ the periods are $\varpi_0=w_0(x)=1+O(x)$, $\varpi_1=w_0\,t$ with the mirror map $t=\frac{1}{2\pi i}\log x
++O(x)$, and two further periods, involving $\log^2x$ and $\log^3x$. The K\"ahler potential and the Weil--Petersson
+metric are
+\begin{equation}\label{eq:K}
+ e^{-K}=i\int_{\check X_x}\Omega\wedge\bar\Omega,\qquad G_{x\bar x}=\partial_x\partial_{\bar x}K .
+\end{equation}
+The genus-zero data enter the anomaly equations through $C_{xxx}$, $K$ and $G_{x\bar x}$. In particular the
+Christoffel symbol $\Gamma^x_{xx}=\partial_x\log G_{x\bar x}$ and the Kähler connection $\partial_xK$ define the
+covariant derivative $D_x$ on sections of $\mathcal L^{n}\otimes\mathrm{Sym}^mT^*$, with $\mathcal L$ the line bundle
+of which $\Omega$ is a section.
+
+\subsection{The holomorphic anomaly equations}\label{sec:bcov}
+
+The genus-$g$ amplitude $F^{(g)}$ is a section of $\mathcal L^{2-2g}$, non-holomorphic in $x$. For $g\ge2$ it obeys
+the holomorphic anomaly equation~\cite{Bershadsky:1993cx}
+\begin{equation}\label{eq:bcov}
+ \partial_{\bar x}F^{(g)}=\frac12\,\bar C_{\bar x}^{\;xx}\Big(D_xD_xF^{(g-1)}+\sum_{r=1}^{g-1}D_xF^{(r)}D_xF^{(g-r)}\Big),
+ \qquad \bar C_{\bar x}^{\;xx}=e^{2K}\,G^{x\bar x}G^{x\bar x}\,\bar C_{\bar x\bar x\bar x},
+\end{equation}
+while $F^{(1)}$ obeys~\cite{Bershadsky:1993ta}
+\begin{equation}\label{eq:bcov1}
+ \partial_x\partial_{\bar x}F^{(1)}=\frac12\,C_{xxx}\bar C_{\bar x}^{\;xx}-\Big(\frac{\chi}{24}-1\Big)G_{x\bar x},
+\end{equation}
+with $\chi$ the Euler characteristic of $X$. Equation~\eqref{eq:bcov1} integrates to
+\begin{equation}\label{eq:F1}
+ F^{(1)}=\frac12\log\Big[\big(e^{K}\big)^{4-\frac{\chi}{12}}\,G_{x\bar x}^{-1}\,|f_1(x)|^2\Big],\qquad
+ f_1=x^{-\frac{c_2\cdot H}{12}}\prod_i f_i(x)^{e_i},
+\end{equation}
+where the $f_i$ are the factors of the discriminant and the exponents $e_i$ are fixed by the behaviour at the
+conifold ($e=-\frac1{12}$ per massless hypermultiplet) and at the other special points. The anomaly
+equation~\eqref{eq:bcov} determines $F^{(g)}$ up to a holomorphic function, the \emph{holomorphic ambiguity}.
+
+\subsection{The polynomial ring of Yamaguchi and Yau}\label{sec:ring}
+
+Following~\cite{Yamaguchi:2004bt,Hosono:2007vf}, define for $p\ge1$
+\begin{equation}\label{eq:AB}
+ A_p=\frac{\theta^pG_{x\bar x}}{G_{x\bar x}},\qquad B_p=\frac{\theta^p e^{-K}}{e^{-K}},
+\end{equation}
+where $\theta$ acts on the holomorphic dependence at fixed $\bar x$. By definition $\theta A_p=A_{p+1}-A_1A_p$ and
+$\theta B_p=B_{p+1}-B_1B_p$. Since $e^{-K}$ is a bilinear combination of the periods and their complex conjugates,
+the Picard--Fuchs equation gives $B_4=-(r_1B_3+r_2B_2+r_3B_1+r_4)$. Special geometry, i.e.\ the relation between the
+curvature of $G_{x\bar x}$ and the Yukawa coupling, implies that $\theta A_1$ is a polynomial in $A_1,B_1,B_2,B_3$
+with coefficients in $\Q(x)$~\cite{Yamaguchi:2004bt,Hosono:2007vf}. Hence the ring $\Q(x)[A_1,B_1,B_2,B_3]$ is
+closed under $\theta$. A convenient basis is given by
+\begin{equation}\label{eq:gens}
+\begin{aligned}
+ u&=B_1,\qquad v_1=A_1+2B_1+1,\qquad v_2=B_2-B_1v_1,\\
+ v_3&=B_3-B_1\big(2v_1+L\,v_1-v_2+3L+r-1\big),
+\end{aligned}
+\end{equation}
+whose derivatives are
+\begin{equation}\label{eq:thetarules}
+\begin{aligned}
+ \theta u&=v_2+uv_1-u^2, &\qquad \theta v_1&=(3L+r-1)+(L+2)\,v_1-v_1^2-2v_2,\\
+ \theta v_2&=v_3-v_1v_2, & \theta v_3&=2L_3\,v_3-r_4+v_2^2-L_3\,v_1v_2+(1-3L-r-r_2)\,v_2 .
+\end{aligned}
+\end{equation}
+The second rule is the special-geometry relation, and the fourth the Picard--Fuchs equation. One checks
+directly from~\eqref{eq:gens} that the third rule holds identically. The point of the basis~\eqref{eq:gens} is that
+only $\theta u$ depends on $u$: the $u$-independence of $\theta v_3$ requires precisely the
+relations~\eqref{eq:r1} and~\eqref{eq:r3}, with $r(x)$ as in~\eqref{eq:defs}. Only $\theta v_2$ and $\theta v_3$ depend on $v_3$. We assign weight $k$
+to $v_k$ and $u$ weight $1$.
+
+\subsection{Polynomial form of the recursion}\label{sec:rec}
+
+For $g\ge2$ write
+\begin{equation}\label{eq:Fg}
+ F^{(g)}=\frac{\hat P_g}{Y^{g-1}},\qquad \hat P_g=P^{(g)}+Y^{g-1}f_g(x),\qquad P^{(g)}\in\Q(x)[v_1,v_2,v_3],
+\end{equation}
+where $f_g$ is the holomorphic ambiguity and $P^{(g)}$ has weight at most $3g-3$, with no constant term. That
+$F^{(g)}$ does not depend on $u$ is the main structural result of~\cite{Yamaguchi:2004bt}, extended
+in~\cite{Hosono:2007vf,Alim:2007qj}. The covariant derivatives are encoded in
+\begin{equation}\label{eq:P1P2}
+ P^{(h)}_1=\big(\theta-(h-1)L_3+(2h-2)u\big)\hat P_h,\qquad
+ P^{(h)}_2=\big(\theta-(h-1)L_3+2hu-v_1\big)P^{(h)}_1,
+\end{equation}
+which are $Y^{h-1}x\,D_xF^{(h)}$ and $Y^{h-1}x^2D_xD_xF^{(h)}$. At genus one, \eqref{eq:F1} gives
+$P^{(1)}_1=\theta F^{(1)}=a_1+b_1u$ with
+\begin{equation}\label{eq:genus1}
+ a_1=\frac12\Big(1-\frac{c_2\cdot H}{12}-v_1\Big)+\frac12\sum_ie_i\,\theta\log f_i,\qquad
+ b_1=\frac{\chi}{24}-1 .
+\end{equation}
+Since $u$ enters~\eqref{eq:thetarules} only through $\theta u$, $P^{(h)}_1=a_h+u\,b_h$ with
+\begin{equation}\label{eq:ab}
+ a_h=\big(\theta-(h-1)L_3\big)\hat P_h,\qquad b_h=(2h-2)\hat P_h\qquad(h\ge2),
+\end{equation}
+and $P^{(h)}_2$ is quadratic in $u$. The derivatives of the generators with respect to $\bar x$ are all proportional
+to $\bar C_{\bar x}^{\;xx}$ times polynomials in the generators~\cite{Yamaguchi:2004bt}. Collecting the powers of $u$,
+the anomaly equation~\eqref{eq:bcov} becomes, in the conventions of~\cite{Hosono:2007vf},
+\begin{equation}\label{eq:hae}
+\begin{gathered}
+ \partial_{v_1}P^{(g)}=-Q_0,\qquad \partial_{v_2}P^{(g)}=Q_1-L_3Q_2,\qquad \partial_{v_3}P^{(g)}=Q_2,\\
+ Q=\frac12\Big(P^{(g-1)}_2+\sum_{r=1}^{g-1}P_1^{(g-r)}P_1^{(r)}\Big)=Q_0+Q_1u+Q_2u^2 .
+\end{gathered}
+\end{equation}
+The three equations are compatible, and they determine $P^{(g)}$ by integration in $v_3$, $v_2$ and $v_1$; the pure
+$x$-dependent integration constant is the ambiguity $f_g$. This is the \emph{original recursion}. Its costly part is
+the sum over $r$, which requires all the $P^{(r)}_1$, polynomials in $u,v_1,v_2,v_3$.
+
+\subsection{Holomorphic limits and boundary conditions}\label{sec:bc}
+
+The topological string amplitudes in a given duality frame are the \emph{holomorphic limits} of the $F^{(g)}$. Near
+a point where $\varpi_0$ and $\varpi_1=\varpi_0\,t$ are the periods defining the frame, one replaces
+$e^{-K}\to\varpi_0$ and $G_{x\bar x}\to\partial_xt$, up to antiholomorphic factors which drop out of~\eqref{eq:AB}:
+\begin{equation}\label{eq:hollim}
+ B_p\to\frac{\theta^p\varpi_0}{\varpi_0},\qquad A_p\to\frac{\theta^p\partial_xt}{\partial_xt},\qquad
+ F_g(t)=\varpi_0^{\,2g-2}\,F^{(g)}(x) .
+\end{equation}
+At the MUM point, with $q=e^{2\pi it}$, the amplitudes have the Gopakumar--Vafa expansion
+\begin{equation}\label{eq:GV}
+ \sum_{g\ge0}\lambda^{2g-2}F_g(t)=\sum_{g\ge2}\lambda^{2g-2}\,\frac{(-1)^{g-1}\chi\,|B_{2g}B_{2g-2}|}{4g(2g-2)(2g-2)!}
+ +\sum_{g\ge0}\sum_{d\ge1}\sum_{k\ge1}n^{(g)}_d\,\frac1k\Big(2\sin\frac{k\lambda}2\Big)^{2g-2}q^{kd}
+\end{equation}
+up to the classical terms at genus 0 and 1, with integer GV invariants $n^{(g)}_d$. The ambiguity is a rational
+function with poles at the discriminant,
+\begin{equation}\label{eq:amb}
+ f_g(x)=\sum_{k}\frac{p_{g,k}(x)}{\Delta(x)^{k}},\qquad k\le 2g-2,
+\end{equation}
+with polynomials $p_{g,k}$ whose degrees are bounded by the behaviour at $x=\infty$ (and analogous terms at apparent
+singularities where required). Its coefficients are fixed by:
+\begin{itemize}
+\item the \emph{constant map} contribution, the first term in~\eqref{eq:GV};
+\item the \emph{gap} at each conifold point~\cite{Huang:2006hq}: in the local flat coordinate $t_c$, the vanishing
+period divided by $\varpi_0$,
+\begin{equation}\label{eq:gap}
+ F_g(t_c)=\frac{(-1)^{g-1}B_{2g}}{2g(2g-2)}\,\frac{N}{(m\,t_c)^{2g-2}}+O(t_c^0),
+\end{equation}
+with $N$ the number of massless hypermultiplets and $m$ a normalization; this gives $2g-2$ conditions per conifold
+point;
+\item \emph{regularity} at orbifold points, where the amplitudes in the orbifold frame have no poles, and the
+appropriate singular behaviour at K-points and other special points;
+\item the \emph{vanishing} of GV invariants above the Castelnuovo bound: $n^{(g)}_d=0$ for $g>g_C(d)$, the maximal
+arithmetic genus of a curve of degree $d$ on $X$. An explicit, but in general not optimal, bound is
+\begin{equation}\label{eq:castelnuovo}
+ g_C(d)\le1+\frac d2+\frac{d^2}{2\kappa},\qquad \kappa=H^3,
+\end{equation}
+which holds assuming the Bayer--Macr\`\i--Toda (BMT) conjecture~\cite{Bayer:2011xg}; for the quintic it was proven
+in~\cite{Alexandrov:2023zjb} under this assumption, and independently in~\cite{Liu:2022agh}.
+\end{itemize}
+The number of unknowns in~\eqref{eq:amb} grows linearly in $g$, as do the gap and regularity conditions, while the
+number of available vanishing conditions grows only like $\sqrt g$. Comparing the two gives a maximal genus $g_{\max}$
+up to which the ambiguity is fixed; it depends only on the singularity structure~\cite{CYCLOPS:directint}. Beyond it,
+further input is needed, for example from the modularity of MSW invariants.
+
+%======================================================================
+\section{The reduced recursion}\label{sec:red}
+%======================================================================
+
+\subsection{A linear problem for the partition function}\label{sec:linear}
+
+Let
+\begin{equation}\label{eq:Zdef}
+ F(s)=\sum_{g\ge2}s^{g-1}\hat P_g,\qquad Z(s)=e^{F(s)}=\sum_{n\ge0}s^nZ_n,\qquad Z_0=1 .
+\end{equation}
+Up to the genus-zero and genus-one terms and the factors of $Y$, $Z$ is the topological string partition function
+with $s$ the square of the string coupling. The coefficient $Z_n$ has weight $3n$ in the generators and contains
+$\hat P_{n+1}$ linearly, together with products of lower-genus amplitudes.
+
+\begin{proposition}\label{prop:linear}
+The anomaly equations~\eqref{eq:hae} for all $g\ge2$ are equivalent to the linear system
+\begin{equation}\label{eq:Zeqs}
+\begin{aligned}
+ \partial_{v_3}Z_n&=K(m)\,Z_m, \\
+ \partial_{v_2}Z_n&=(2m+b_1+1)\,T_m-L_3\,K(m)\,Z_m,\\
+ \partial_{v_1}Z_n&=-\frac12\big[\theta T_m-m\,L_3T_m+a_1T_m-v_1T_m+(2m+b_1)\,v_2Z_m\big],
+\end{aligned}
+\qquad m=n-1,
+\end{equation}
+where
+\begin{equation}\label{eq:KT}
+ K(m)=\frac12\,(2m+b_1)(2m+b_1+1),\qquad T_m=\theta Z_m-m\,L_3Z_m+a_1Z_m\quad(T_0=a_1),
+\end{equation}
+and $\theta$ acts on $\Q(x)[v_1,v_2,v_3]$ by the rules~\eqref{eq:thetarules}.
+\end{proposition}
+
+\begin{proof}
+Collect the genus-one data and the derivatives~\eqref{eq:ab} into generating functions,
+\begin{equation}\label{eq:abgen}
+ a(s)=\sum_{h\ge1}s^{h-1}a_h=a_1+\mathcal T F,\qquad b(s)=\sum_{h\ge1}s^{h-1}b_h=b_1+2s\partial_sF,\qquad
+ \mathcal T=\theta-L_3\,s\partial_s ,
+\end{equation}
+so that $\sum_hs^{h-1}P^{(h)}_1=a+ub$. Splitting $\theta=\theta_*+(\theta u)\partial_u$, with $\theta_*$ acting on
+$x$ and the $v_k$ only, \eqref{eq:P1P2} gives
+$\sum_hs^{h-1}P_2^{(h)}=\big(\mathcal T_*-v_1+2u(1+s\partial_s)\big)(a+ub)+(v_2+uv_1-u^2)\,b$, and
+$\sum_g s^{g-1}\sum_rP_1^{(g-r)}P_1^{(r)}=s\,(a+ub)^2$. The source $Q(s)=\sum_{g\ge2}s^{g-1}Q^{(g)}$
+of~\eqref{eq:hae} therefore has
+\begin{equation}\label{eq:Qgen}
+\begin{aligned}
+ Q_2&=\tfrac s2\big(b+2s\partial_sb+b^2\big),\qquad
+ Q_1=\tfrac s2\big(\mathcal Tb+2a+2s\partial_sa+2ab\big),\\
+ Q_0&=\tfrac s2\big(\mathcal Ta-v_1a+v_2b+a^2\big).
+\end{aligned}
+\end{equation}
+The quadratic terms are removed by the Cole--Hopf substitution $Z=e^F$. Since $(2s\partial_s+b_1)Z=bZ$ and
+$(\mathcal T+a_1)Z=aZ$, one finds
+\begin{equation}\label{eq:colehopf}
+\begin{aligned}
+ Q_2Z&=\tfrac s2\,(2s\partial_s+b_1+1)(2s\partial_s+b_1)\,Z,\\
+ Q_1Z&=s\,(2s\partial_s+b_1+1)(\mathcal T+a_1)\,Z,\\
+ Q_0Z&=\tfrac s2\big[(\mathcal T+a_1-v_1)(\mathcal T+a_1)\,Z+v_2\,(2s\partial_s+b_1)\,Z\big],
+\end{aligned}
+\end{equation}
+where for $Q_1$ we used $\mathcal Tb=2s\partial_s(a-a_1)=2s\partial_sa$. On the other hand,
+$\partial_{v_k}F\,Z=\partial_{v_k}Z$, and the ambiguities do not depend on the $v_k$. Taking the coefficient of
+$s^n$ of~\eqref{eq:hae} multiplied by $Z$ gives~\eqref{eq:Zeqs}, with $T_m$ the coefficient of $s^m$ of
+$(\mathcal T+a_1)Z$. Conversely, \eqref{eq:Zeqs} implies~\eqref{eq:hae} order by order in $s$, since $Z$ is
+invertible.
+\end{proof}
+
+Several features of~\eqref{eq:Zeqs} are worth emphasizing.
+\begin{itemize}
+\item The system is \emph{linear}, and $Z_n$ is determined by $Z_{n-1}$ alone, up to the integration constant
+$Y^nf_{n+1}(x)$. The sum over all lower genera in~\eqref{eq:hae} has disappeared: it is entirely accounted for by
+the exponentiation. This is the polynomial counterpart of the master anomaly equation of~\cite{Bershadsky:1993cx} and
+of the heat-equation form of the anomaly~\cite{Witten:1993ed,Gunaydin:2006bz}.
+\item The genus-one data enter only through the polynomial $a_1\in\Q(x)[v_1]$ and the constant $b_1=\frac{\chi}{24}
+-1$. All other model dependence is in the derivative rules~\eqref{eq:thetarules}.
+\item Compatibility of the three equations is guaranteed by that of~\eqref{eq:hae}; in practice it is checked at
+every step (Section~\ref{sec:v3}).
+\item For the quintic, $b_1=-\frac{28}3$ and $K(m)=2(m-\frac{14}3)(m-\frac{25}6)$, and~\eqref{eq:Zeqs} reproduces
+the system (4.5)--(4.7) of~\cite{Yamaguchi:2004bt}, obtained there by matching powers of $u$ in the master equation.
+With $s=\lambda^2$ the first equation is their (4.7),
+\begin{equation}\label{eq:YY47}
+ \frac2{\lambda^2}\,\partial_{v_3}Z=\Big[(\lambda\partial_\lambda)^2+\Big(\frac\chi{12}-1\Big)\lambda\partial_\lambda
+ +\frac\chi{24}\Big(\frac\chi{24}-1\Big)\Big]Z .
+\end{equation}
+\end{itemize}
+
+\subsection{Reconstructing the \texorpdfstring{$v_3$}{v3}-dependence}\label{sec:v3}
+
+Since $K(m)$ is a constant, the first equation of~\eqref{eq:Zeqs} integrates explicitly. Let
+$\bZ_n=Z_n|_{v_3=0}\in\Q(x)[v_1,v_2]$. Then
+\begin{equation}\label{eq:restore}
+ Z_n=\sum_{j=0}^n\frac{v_3^j}{j!}\,K(n-1)K(n-2)\cdots K(n-j)\,\bZ_{n-j},
+\end{equation}
+so the $\bZ_m$, $m\le n$, determine $Z_n$ completely, without any derivative with respect to $x$. This is
+eq.~(4.10) of~\cite{Yamaguchi:2004bt}, used there on the slice where all generators vanish. It is the analogue, for
+compact models, of the reconstruction of the $E_2$-dependence of the partition function from its value at $E_2=0$
+in modular settings~\cite{Aganagic:2006wq}.
+
+The key point is that the two remaining equations of~\eqref{eq:Zeqs} close on the $\bZ_m$. Since $\theta v_1$ does
+not involve $v_3$ and $\theta v_2=v_3-v_1v_2$, the restriction of $\theta$ to $v_3=0$ is
+\begin{equation}\label{eq:D0}
+ \theta\big|_{v_3=0}=D_0+W\,\partial_{v_3},\qquad
+ D_0=\theta_x+(\theta v_1)\,\partial_{v_1}-v_1v_2\,\partial_{v_2},\qquad W=(\theta v_3)\big|_{v_3=0},
+\end{equation}
+where $\theta_x$ acts on the explicit $x$-dependence. From~\eqref{eq:thetarules},
+$[\partial_{v_3},\theta]=\partial_{v_2}+2L_3\,\partial_{v_3}$, and the first equation of~\eqref{eq:Zeqs} then gives
+\begin{equation}\label{eq:Cm}
+ C_m:=\big(\partial_{v_3}T_m\big)\big|_{v_3=0}=\partial_{v_2}\bZ_m+K(m-1)\big(\bT_{m-1}+L_3\bZ_{m-1}\big),
+\end{equation}
+with $\bT_m=T_m|_{v_3=0}$. Restricting the second and third equations of~\eqref{eq:Zeqs} to $v_3=0$ and
+using~\eqref{eq:D0} and~\eqref{eq:Cm}, we obtain the \emph{reduced recursion}: with $m=n-1$,
+\begin{equation}\label{eq:reduced}
+\begin{aligned}
+ \bT_m&=D_0\bZ_m+(a_1-mL_3)\,\bZ_m+K(m-1)\,W\,\bZ_{m-1},\\
+ \partial_{v_2}\bZ_n&=(2m+b_1+1)\,\bT_m-L_3K(m)\,\bZ_m,\\
+ \partial_{v_1}\bZ_n&=-\frac12\big[D_0\bT_m+(a_1-mL_3-v_1)\,\bT_m+W\,C_m+(2m+b_1)\,v_2\,\bZ_m\big].
+\end{aligned}
+\end{equation}
+These equations involve only polynomials in $v_1,v_2$. They are integrated first in $v_2$ and then in $v_1$:
+\begin{equation}\label{eq:integrate}
+ \bZ_n=\int R_2\,dv_2+\int\Big(R_1-\partial_{v_1}\!\int R_2\,dv_2\Big)dv_1+Y^n f_{n+1}(x),
+\end{equation}
+with $R_2$, $R_1$ the right-hand sides of the second and third lines. The integrand of the second integral must be
+independent of $v_2$, and both derivative equations must be satisfied; both conditions are checked at every step.
+The pure-$x$ integration constant is the ambiguity $f_{n+1}$, since all other contributions to $Z_n$ are known.
+
+\paragraph{Boundary conditions.} The boundary conditions of Section~\ref{sec:bc} are imposed on $F^{(g)}$, which is
+needed only as a local series at each special point. From the local series of the $\bZ_m$ and of $v_3$ one forms the
+$Z_k$ by~\eqref{eq:restore}, and the amplitudes follow from $s\partial_sZ=Z\,s\partial_s\log Z$:
+\begin{equation}\label{eq:Phat}
+ \hat P_n=Z_n-\sum_{k=1}^{n-1}\frac kn\,\hat P_kZ_{n-k},\qquad F^{(n+1)}=\frac{\hat P_{n}}{Y^{n}} .
+\end{equation}
+The gap, regularity, constant-map and vanishing conditions are then imposed on these local series, and the
+coefficients of the ambiguity $f_{n+1}$ are obtained by solving the resulting linear system exactly, as in
+Section~\ref{sec:bc}. The local series of the stored $\bZ_k$ at each special point are cached, and recomputed only
+when the precision has to be raised.
+
+\paragraph{Cost.} The polynomial $\bZ_n$ has weight $3n$ in $(v_1,v_2)$, with weights $(1,2)$, hence about
+$\frac94n^2$ monomials, each with a numerator in $x$ of degree $O(n)$ over a power of the discriminant. Its size thus
+grows like $n^3$, against $n^4$ for $P^{(g)}$ and its derivatives in four variables, and the recursion step costs a
+fixed number of multiplications by the low-degree polynomials $\theta v_1$, $W$, $a_1$, $L_3$. The sum over lower
+genera has been traded for the reconstruction~\eqref{eq:restore}--\eqref{eq:Phat}, which involves only power series
+in one variable at each special point. The stored state is the list of the $\bZ_m$, of total size $O(n^4)$.
+
+%======================================================================
+\section{Benchmarks}\label{sec:bench}
+%======================================================================
+
+\paragraph{Setup.} The original and the reduced recursions are implemented in the same Python code, with exact rational
+arithmetic: multivariate polynomials over $\Q$ from \texttt{python-flint} (version 0.9) and truncated power series in one
+variable at each special point. The two recursions share the code that imposes the boundary conditions of
+Section~\ref{sec:bc}, so that the differences in cost come from the recursion step and from the construction of the
+local series. All runs are single-threaded, on an Apple M1 Pro with 32~GB of memory. The vanishing conditions are those
+of the bound~\eqref{eq:castelnuovo}, for degrees $d\le d_{\max}$ with $d_{\max}=32$ (quintic), $26$ (R{\o}dland pair) and
+$30$ (AESZ \#51). The original recursion was run only to moderate genus, where it already becomes expensive.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+& & \multicolumn{2}{c}{original} & \multicolumn{2}{c}{reduced}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+model & $g$ & $t_g$ & $\sum_{h\le g}t_h$ & $t_g$ & $\sum_{h\le g}t_h$\\
+\midrule
+Quintic & 10 & 2 & 5 & 1 & 3\\
+ & 15 & 32 & 84 & 16 & 28\\
+ & 20 & 171 & 602 & 10 & 68\\
+ & 25 &  &  & 38 & 332\\
+ & 30 &  &  & 60 & 585\\
+ & 35 &  &  & 1\,259 & 2\,220\\
+ & 40 &  &  & 282 & 3\,831\\
+ & 45 &  &  & 380 & 5\,556\\
+ & 48 &  &  & 481 & 6\,979\\
+\midrule
+R{\o}dland & 10 & 11 & 24 & 4 & 14\\
+ & 15 & 122 & 322 & 81 & 132\\
+ & 20 & 929 & 2\,625 & 65 & 371\\
+ & 24 & & & 179 & 1\,428\\
+\midrule
+AESZ \#51 & 10 & 4 & 9 & 1 & 4\\
+ & 15 & 51 & 137 & 12 & 34\\
+ & 20 & 311 & 1\,014 & 16 & 93\\
+ & 25 & 7\,878 & 14\,642 & 58 & 462\\
+ & 30 & & & 99 & 864\\
+ & 40 & & & 463 & 5\,887\\
+ & 50 & & & 1\,112 & 18\,357\\
+ & 60 & & & 2\,388 & 35\,886\\
+\bottomrule
+\end{tabular}
+\caption{Computing time in seconds of genus $g$, $t_g$, and cumulative computing time from genus 2, for the original and
+the reduced recursion. Times exclude the writing of checkpoints and tables. Blank entries were not run (original) or
+are beyond the reach of the boundary conditions used.}
+\label{tab:bench}
+\end{table}
+
+\paragraph{Results.} The timings are collected in Table~\ref{tab:bench}.
+\begin{itemize}
+\item \emph{Quintic.} The reduced recursion reproduces the stored GV invariants of the quintic exactly through genus
+48 (1\,421 invariants of degree $d\le29$, and 147 of degree $30\le d\le32$ from an independent run), and agrees with the original
+recursion on all 672 invariants of genus $\le20$. At genus 20 its step takes 10~s against 171~s, and the cumulative time is
+nine times smaller. With $d_{\max}=32$ the vanishing conditions fix the ambiguity up to genus 50; the run was stopped during
+genus 49, after 2~hours, when the memory used exceeded the 32~GB of the machine. A power-law fit of the steady genera, $t_g\approx
+2.7\times10^{-3}\,g^{3.1}$~s, extrapolates to about 4 hours of computing time to genus 60 and 16 hours to genus 83, so that memory rather than time is the limiting
+factor.
+\item \emph{R{\o}dland pair.} The operator has two MUM points, the Grassmannian $X$ and the Pfaffian $X'$, and the
+vanishing conditions are imposed at both. The reduced recursion reproduces the GV invariants of both sides stored in
+\texttt{data/one-parameter/} exactly, through genus 23 (624 invariants on each side). At genus 25 the conditions used here
+leave two coefficients of the ambiguity undetermined (rank 239 for 241 unknowns), so the run stops at genus 24. At
+genus 20 the reduced step is 14 times faster than the original one.
+\item \emph{AESZ \#51.} The original recursion needs four hours to reach genus 25, of which 7\,471~s are spent in the
+recursion step of genus 25 alone, against 2~s for the reduced one. The reduced recursion reaches genus 60 in ten hours of
+computing time, the maximal genus allowed by the boundary conditions, and its invariants agree with those of the
+original recursion through genus 25.
+\end{itemize}
+
+\paragraph{Where the time goes.} In the reduced recursion the recursion step~\eqref{eq:reduced}--\eqref{eq:integrate}
+is never the bottleneck: at genus 45 on the quintic it takes 19~s out of 380~s, and 138~s out of 2\,388~s at genus 60 on
+AESZ \#51. Most of the time is spent evaluating the stored $\bZ_k$ as local series at the special points, chiefly at the
+orbifold point at infinity and at the conifold, where the required precision grows with the genus. These series are
+cached between genera, so that each genus normally evaluates only the newest $\bZ_k$; when the precision has to be
+raised, a point is rebuilt and all $\bZ_k$ are evaluated again. This causes the isolated slow genera, e.g.\ genus 35 on
+the quintic (1\,259~s, of which 1\,214~s for the orbifold point). The memory use is dominated by the stored $\bZ_k$:
+on the quintic, $9.0\times10^6$ terms at genus 48 and a checkpoint of 1.9~GB at genus 40. Together with the cached local
+series at the three special points they exceed 32~GB at genus 49.
+For AESZ \#51 the writing of checkpoints of this size doubles the wall-clock time beyond genus 50 (20 hours in total).
+Natural improvements are therefore a cheaper evaluation of the local series (e.g.\ evaluating the $\bZ_k$ directly at
+fixed precision without rebuilding, or in parallel over $k$) and a more compact storage of the $\bZ_k$.
+
+%======================================================================
+\section*{Version history}
+%======================================================================
+\begin{itemize}
+\item 16 November 2026: first version, with a self-contained setup and a summary table, extracted from Appendix~A
+of the internal note~\cite{CYCLOPS:directint}.
+\item 19 November 2026: A.~Klemm added as author; CYCLOPS header with stage and validation status, as in the note
+template.
+\item 22 November 2026: rewritten. New introduction; self-contained review of the Yamaguchi--Yau formalism
+(Section~\ref{sec:YY}); derivation of the linear system (Proposition~\ref{prop:linear}); benchmarks on the quintic,
+the R{\o}dland pair and AESZ \#51 (Section~\ref{sec:bench}).
+\item 29 November 2026: new title; credited to the CYCLOPS collaboration (authors removed); stage changed to
+preliminary draft.
+\item 30 November 2026: paths of the public repository for the data and the code; citations of CYCLOPS notes
+in the style of the collaboration.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{Bershadsky:1993ta} M.~Bershadsky, S.~Cecotti, H.~Ooguri and C.~Vafa, ``Holomorphic anomalies in topological
+field theories,'' Nucl.\ Phys.\ B \textbf{405} (1993) 279, arXiv:hep-th/9302103.
+\bibitem{Bershadsky:1993cx} M.~Bershadsky, S.~Cecotti, H.~Ooguri and C.~Vafa, ``Kodaira--Spencer theory of gravity
+and exact results for quantum string amplitudes,'' Commun.\ Math.\ Phys.\ \textbf{165} (1994) 311,
+arXiv:hep-th/9309140.
+\bibitem{Yamaguchi:2004bt} S.~Yamaguchi and S.-T.~Yau, ``Topological string partition functions as polynomials,''
+JHEP \textbf{07} (2004) 047, arXiv:hep-th/0406078.
+\bibitem{Hosono:2007vf} S.~Hosono and Y.~Konishi, ``Higher genus Gromov--Witten invariants of the Grassmannian, and
+the Pfaffian Calabi--Yau threefolds,'' Adv.\ Theor.\ Math.\ Phys.\ \textbf{13} (2009) 463, arXiv:0704.2928.
+\bibitem{Alim:2007qj} M.~Alim and J.~D.~L\"ange, ``Polynomial structure of the (open) topological string partition
+function,'' JHEP \textbf{10} (2007) 045, arXiv:0708.2886.
+\bibitem{Grimm:2007tm} T.~W.~Grimm, A.~Klemm, M.~Mari\~no and M.~Weiss, ``Direct integration of the topological
+string,'' JHEP \textbf{08} (2007) 058, arXiv:hep-th/0702187.
+\bibitem{Huang:2006hq} M.-x.~Huang, A.~Klemm and S.~Quackenbush, ``Topological string theory on compact Calabi--Yau:
+modularity and boundary conditions,'' Lect.\ Notes Phys.\ \textbf{757} (2009) 45, arXiv:hep-th/0612125.
+\bibitem{Alexandrov:2023zjb} S.~Alexandrov, S.~Feyzbakhsh, A.~Klemm, B.~Pioline and T.~Schimannek, ``Quantum
+geometry, stability and modularity,'' Compos.\ Math.\ \textbf{160} (2024) 989, arXiv:2301.08066.
+\bibitem{Bayer:2011xg} A.~Bayer, E.~Macr\`\i\ and Y.~Toda, ``Bridgeland stability conditions on threefolds I:
+Bogomolov--Gieseker type inequalities,'' J.\ Algebraic Geom.\ \textbf{23} (2014) 117, arXiv:1103.5010.
+\bibitem{Liu:2022agh} Z.~Liu and Y.~Ruan, ``Castelnuovo bound and higher genus Gromov--Witten invariants of quintic
+3-folds,'' arXiv:2210.13411.
+\bibitem{Witten:1993ed} E.~Witten, ``Quantum background independence in string theory,'' arXiv:hep-th/9306122.
+\bibitem{Gunaydin:2006bz} M.~G\"unaydin, A.~Neitzke and B.~Pioline, ``Topological wave functions and heat
+equations,'' JHEP \textbf{12} (2006) 070, arXiv:hep-th/0607200.
+\bibitem{Aganagic:2006wq} M.~Aganagic, V.~Bouchard and A.~Klemm, ``Topological strings and (almost) modular forms,''
+Commun.\ Math.\ Phys.\ \textbf{277} (2008) 771, arXiv:hep-th/0607100.
+\bibitem{Candelas:1990rm} P.~Candelas, X.~C.~de la Ossa, P.~S.~Green and L.~Parkes, ``A pair of Calabi--Yau
+manifolds as an exactly soluble superconformal theory,'' Nucl.\ Phys.\ B \textbf{359} (1991) 21.
+\bibitem{Rodland:1998} E.~A.~R{\o}dland, ``The Pfaffian Calabi--Yau, its mirror, and their link to the Grassmannian
+$G(2,7)$,'' Compos.\ Math.\ \textbf{122} (2000) 135, arXiv:math/9801092.
+\bibitem{Almkvist:2005qoo} G.~Almkvist, C.~van~Enckevort, D.~van~Straten and W.~Zudilin, ``Tables of Calabi--Yau
+equations,'' arXiv:math/0507430.
+\bibitem{CYCLOPS:directint} B.~Pioline and
+\href{https://github.com/cyclops-collab/cyclops/blob/main/notes/one-parameter/direct-integration/one-param-integrate.pdf}{the
+CYCLOPS collaboration}, ``Direct integration for non-hypergeometric one-parameter models,'' internal note (2026).
+\bibitem{CYCLOPS:aesz51} B.~Pioline and
+\href{https://github.com/cyclops-collab/cyclops-public/tree/main/notes/one-parameter/aesz51-msw}{the CYCLOPS
+collaboration}, ``Abelian D4-D2-D0 indices on the double cover of $B_5$,'' preliminary draft (2026).
+\end{thebibliography}
+
+\end{document}

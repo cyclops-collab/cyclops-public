@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{pdflscape,adjustbox}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+\usepackage{xcolor,tikz}
+
+%---------------------------------------------------------------------
+% CYCLOPS header at the top of the first page, with the stage of the
+% document and the validation status of its results (\notestage and
+% \notestatus, defined below). The logo is taken from
+% collaboration/assets/ of the repository (or from the note's own folder);
+% if it is not found, the header is printed without it.
+%---------------------------------------------------------------------
+\newcommand{\cyclopslogo}{%
+  \IfFileExists{cyclops_mark.png}{\includegraphics[height=1.1cm]{cyclops_mark.png}}{%
+  \IfFileExists{../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../collaboration/assets/cyclops_mark.png}}{%
+  \IfFileExists{../../../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../../../collaboration/assets/cyclops_mark.png}}{}}}}
+\makeatletter
+\def\cyclops@capfirst#1#2\@nil{\MakeUppercase{#1}#2}
+\newcommand{\cyclopsheader}{%
+  \vspace*{-1.6cm}%
+  \noindent\makebox[0pt][l]{\large\sffamily The CYCLOPS collaboration}%
+  \hfill\raisebox{-0.4\height}{\cyclopslogo}\hfill
+  \makebox[0pt][r]{\large\sffamily\expandafter\cyclops@capfirst\notestage\@nil
+    \edef\cyclops@status{\notestatus}\ifx\cyclops@status\@empty\else\ $\cdot$\ \notestatus\fi}\par
+  \vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\par}
+\let\cyclops@maketitle\maketitle
+\renewcommand{\maketitle}{\cyclopsheader{\let\newpage\relax\cyclops@maketitle}}
+\makeatother
+
+%---------------------------------------------------------------------
+% Equations numbered by section: (2.3).
+%---------------------------------------------------------------------
+\numberwithin{equation}{section}
+
+% Theorem-like environments share one counter, also numbered by section.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Common notation: define every macro you use.
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\zb}{\bar z}
+% Gopakumar-Vafa and Gromov-Witten invariants of genus g and degree d (or class
+% (d_1,d_2,...)) are written GV_d^{(g)} and GW_d^{(g)}: \GV_d^{(g)}, \GW_d^{(g)}.
+\newcommand{\GV}{\mathrm{GV}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\DT}{\mathrm{DT}}
+
+%---------------------------------------------------------------------
+% Tailpieces, to separate parts of a note, e.g. \begin{center}\greekkey{5}\end{center}.
+% Each takes the number of units and an optional colour: \meander[minoanred]{6}.
+%---------------------------------------------------------------------
+\definecolor{minoanred}{RGB}{150,45,30}
+% Simple Greek key
+\newcommand{\greekkey}[2][black]{%
+\begin{tikzpicture}[x=0.1cm,y=0.1cm,line width=0.7pt,line cap=rect,line join=miter,color=#1]
+  \pgfmathtruncatemacro{\n}{#2-1}
+  \draw (-2,0) -- (0,0) \foreach \k in {0,...,\n}{
+    -- ++(0,3) -- ++(3,0) -- ++(0,-2) -- ++(-1,0) -- ++(0,1) -- ++(-1,0) -- ++(0,-2) -- ++(3,0)} -- ++(1,0);
+\end{tikzpicture}}
+% Full Greek meander (double turn) between two rules
+\newcommand{\meander}[2][black]{%
+\begin{tikzpicture}[x=0.075cm,y=0.075cm,line width=0.7pt,line cap=rect,line join=miter,color=#1]
+  \pgfmathtruncatemacro{\n}{#2-1}
+  \draw (-2,0) -- (0,0) \foreach \k in {0,...,\n}{
+    -- ++(0,4) -- ++(4,0) -- ++(0,-3) -- ++(-2,0) -- ++(0,1) -- ++(1,0) -- ++(0,1)
+    -- ++(-2,0) -- ++(0,-3) -- ++(4,0)} -- ++(1,0);
+  \draw (-2,-1) -- ({5*#2+1},-1);
+  \draw (-2,5) -- ({5*#2+1},5);
+\end{tikzpicture}}
+% Minoan running double spirals
+\newcommand{\runningspiral}[2][black]{%
+\begin{tikzpicture}[line width=0.7pt,line cap=round,color=#1]
+  \def\R{0.22}\def\D{0.62}
+  \pgfmathtruncatemacro{\n}{#2-1}
+  \foreach \k in {0,...,\n}{
+    \draw[domain=0:540,samples=120,smooth,variable=\s]
+      plot ({\k*\D+\R*(1-\s/600)*cos(270+\s)},{\R*(1-\s/600)*sin(270+\s)});
+    \draw[domain=0:540,samples=120,smooth,variable=\s]
+      plot ({\k*\D+\R*(1-\s/600)*cos(90+\s)},{\R*(1-\s/600)*sin(90+\s)});
+    \fill (\k*\D,0) circle (0.9pt);
+  }
+  \ifnum\n>0 \foreach \k in {1,...,\n}{
+    \draw ({(\k-1)*\D},\R) .. controls +(0.45*\D,0) and +(-0.45*\D,0) .. ({\k*\D},-\R);
+  }\fi
+  \draw (0,-\R) .. controls +(-0.3*\D,0) and +(0.15*\D,0) .. (-0.45*\D,-0.25*\R);
+  \draw ({\n*\D},\R) .. controls +(0.3*\D,0) and +(-0.15*\D,0) .. ({\n*\D+0.45*\D},0.25*\R);
+\end{tikzpicture}}
+
+% Stage of the document, shown in the header.
+\newcommand{\notestage}{preliminary draft}
+\newcommand{\notestatus}{}
+
+\title{Direct integration for a two-parameter model:\\ the elliptic fibration $X_{18}(1,1,1,6,9)$}
+\author{}
+% Time stamp: update at every version that is committed.
+\date{Version of 30 November 2026, 16:21 CET}
+
+\begin{document}\sloppy
+\maketitle
+
+\begin{abstract}
+As a first step towards topological string amplitudes on two-parameter Calabi--Yau threefolds, we integrate the BCOV
+holomorphic anomaly equations in exact arithmetic for the elliptic fibration $X_{18}(1,1,1,6,9)$ over $\PP^2$, using the
+special polynomial ring of Alim--L\"ange in the gauge of Alim--Scheidegger--Yau--Zhou~\cite{Alim:2012ss}. The holomorphic
+ambiguity is fixed by the conifold gap on both components of the discriminant, regularity at the interior toric and
+$\Z_6$ orbifold divisors, the constant-map term and, from genus 4 on, the involution symmetry of the moduli space, imposed at
+generic rational points by an exact local analysis; the conifold normalizations are identified exactly from a numerical
+analytic continuation of the integral periods. With these conditions alone, with no enumerative input, the Gopakumar--Vafa
+invariants are determined to genus 6. They reproduce all earlier tables to genus 3 (after correcting the genus-one
+convention and some misprints in the literature) and all available results at higher genus. A two-parameter version of the
+reduced recursion, with one generator fewer, speeds up the computation by more than an order of magnitude.
+\end{abstract}
+
+\paragraph{Provenance.}
+Computations and first draft by Claude Code (Anthropic, Claude Opus models), under the direction of B.~Pioline.
+Checked against the published tables (Candelas--Font--Katz--Morrison at genus 0 and 1, Alim--Scheidegger--Yau--Zhou to
+genus 3, Huang--Katz--Klemm and Haghighat--Klemm--Rauch to genus 6), by integrality, by the genus bounds, and by the
+agreement of the reduced and full recursions. Data: \texttt{data/two-parameter/GVTables\_X18.m}. Code:
+\texttt{code/two-parameter/x18-elliptic/} (direct integration, boundary conditions, reduced recursion and
+checks, with the intermediate results; \texttt{genus\_bound.py} for the genus bound of
+Section~\ref{sec:gbound}); the analytic continuation of the periods follows \texttt{code/one-parameter/reduced-recursion/}.
+These files are in the public repository of the CYCLOPS collaboration, \url{https://github.com/cyclops-collab/cyclops-public}.
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+
+\section{Introduction and summary}
+We implement the direct integration procedure for one of the simplest and most studied examples of Calabi--Yau
+threefolds with two parameters: $X=X_{18}(1,1,1,6,9)$, the smooth elliptic fibration over the complex projective plane.
+Its mirror was analysed at genus zero by Candelas, Font, Katz and Morrison (CFKM)~\cite{Candelas:1994hw} and at genus $\le 3$ by Alim, Scheidegger, Yau and Zhou
+(ASYZ)~\cite{Alim:2012ss}. The target is Appendix~C of ASYZ: four tables of
+Gopakumar--Vafa (GV) invariants $\GV^{(g)}_{(d_1,d_2)}$ for $g=0,1,2,3$ and $0\le d_1,d_2\le 7$.
+
+\paragraph{Results.}
+\begin{itemize}
+\item Genus 0 (Table~\ref{tab:g0}): all 63 entries of ASYZ Table~C.1 and all 35 entries of CFKM Table~7.1 are
+reproduced.
+\item Genus 1 (Table~\ref{tab:g1}): all 63 entries of ASYZ Table~C.2 are reproduced as the genus-one numbers in the
+convention of BCOV and CFKM, $d_\beta=\sum_{k|\beta}\mu(k)\,\GV^{(1)}_{\beta/k}$; the 35 entries of CFKM Table~7.2 also agree.
+As GV invariants, 21 printed entries differ (list in Section~\ref{sec:g1}), e.g.\ $\GV^{(1)}_{(d,0)}=3$ for all $d$.
+\item Genus 2 and 3 (Tables~\ref{tab:g2}, \ref{tab:g3}): all $2\times 63$ entries agree exactly.
+\item The ambiguities we obtain differ from ASYZ Appendix~B by constants only:
+$f^{(2)}-f^{(2)}_{\rm ASYZ}=\frac{511}{144}$, $f^{(3)}-f^{(3)}_{\rm ASYZ}=-\frac{2105053}{1959552}$.
+Equivalently, our polynomial parts agree with theirs up to constants.
+\item Conifold normalizations (Section~\ref{sec:norm}): continuing the integral periods from the MUM point, the vanishing
+period on $D_1$ is the D6 period and the one on $D_2$ is a D4 brane on the section $E$. The gap normalizations are
+$\nu_{D_1}=3$ and $\nu_{D_2}=-3$ to 34 digits, i.e.\ $t_c=\pm X_c/(\sqrt3\,X^0)$ and $\pm iX_c/(\sqrt3\,X^0)$.
+\item Boundary conditions (Table~\ref{tab:count}): with these normalizations the 39 coefficients of the genus-2 ambiguity
+and the 135 of genus 3 are fixed by the gap, regularity and the constant map alone; no GV input is used. If the
+normalizations are left free, as in ASYZ, one constant remains at genus 2, which $\GV^{(2)}_{0,1}=0$ fixes; both routes give
+the same solution. Enlarging the ansatz (62 and 176 monomials) does not change the solution.
+\item Genus 4, 5 and 6 (Section~\ref{sec:g45}, Tables~\ref{tab:g4}, \ref{tab:g5}, \ref{tab:g6}): gap, regularity and constant
+map have rank 289 of 290, 502 of 503 and 773 of 774. The involution symmetry $I$ (CFKM, HKK), $\cF^{(g)}\mapsto(-1)^{g-1}\cF^{(g)}$,
+imposed on holomorphic limits at pairs of points $p$, $I(p)$, completes all three systems; no enumerative input is used. All
+invariants are integers. The entries listed by HKK agree (35 at genus 4 and 5, 40 at genus 6), the base-degree-one rows agree with
+their Jacobi formula, the local $\PP^2$ column agrees with Haghighat--Klemm--Rauch, and the zeros predicted by the genus bounds
+hold (19 at genus 5, 20 at genus 6).
+\item Reduced recursion (Section~\ref{sec:reduced}): the partition function $Z=\exp\sum_gs^{g-1}\cF^{(g)}$ satisfies linear
+equations, and its $S$-dependence is fixed by $\partial_SZ_n=K(n-1)Z_{n-1}$, $K(m)=(2m-\frac{47}2)(2m-\frac{45}2)$. Only
+$\bar Z_n=Z_n|_{S=0}$, a polynomial in five generators, is integrated (2100 terms at genus 5, against 3044 for $P^{(5)}$), and
+$P^{(g)}$ is rebuilt exactly. With a faster exact evaluation of ring polynomials on local series, genus 2--5 take 4 minutes
+instead of 1 hour 41 minutes, with identical results, and genus 2--6 take 9.5 minutes.
+\item Corrections to ASYZ (Section~\ref{sec:errata}): a sign in $h^{22}_1$, the transposed header of the GV tables, the
+genus-one convention, and some misprints in the description of the moduli space.
+\end{itemize}
+
+The code is in \texttt{code/two-parameter/x18-elliptic/}. On a laptop, \texttt{python3 run.py} reproduces genus 0
+to 3 in about 35 seconds, and \texttt{python3 reduced\_run.py gmax=6} genus 2 to 6 in under 10 minutes.
+
+\section{Geometry and mirror (review of CFKM)}\label{sec:geom}
+\subsection{Toric data, K\"ahler cone and intersection ring}
+$X$ is the resolution of a degree-18 hypersurface in $\PP(1,1,1,6,9)$; blowing up the $\Z_3$ curve
+$x_1=x_2=x_3=0$ creates one exceptional divisor $E\simeq\PP^2$, a section of the elliptic fibration
+$X\to\PP^2$ given by $(x_1:x_2:x_3)$. The charge vectors of the toric ambient space are
+\begin{equation}
+l^{(1)}=(-6;3,2,1,0,0,0),\qquad l^{(2)}=(0;0,0,-3,1,1,1).
+\end{equation}
+Following CFKM, let $L$ be the pull-back of the hyperplane class of the base and $H=3L+E$ (degree-3 polynomials).
+The K\"ahler cone is generated by $J_1=H$, $J_2=L$, dual to $l^{(1)},l^{(2)}$. The dual Mori cone is generated by the
+elliptic fiber $h=L\cdot L$ ($H\cdot h=1$, $L\cdot h=0$) and the line $l=L\cdot E$ in the section ($H\cdot l=0$,
+$L\cdot l=1$). A curve class $\beta=d_1h+d_2l$ has fiber degree $d_1=\beta\cdot H$ and base degree $d_2=\beta\cdot L$.
+The classical data are (CFKM Section~2)
+\begin{equation}
+J_1^3=9,\quad J_1^2J_2=3,\quad J_1J_2^2=1,\quad J_2^3=0,\qquad c_2(X)\cdot J_1=102,\quad c_2(X)\cdot J_2=36,\qquad\chi(X)=-540 .
+\end{equation}
+($c_2(X)\cdot E=c_2(E)-E^3=3-9=-6$, $c_2(X)\cdot L=c_2(L)=36$, $L^3=0$.)
+
+\subsection{Picard--Fuchs system, discriminant and the symmetry $I$}
+With $z_a=(-1)^{l^{(a)}_0}\prod_i a_i^{l^{(a)}_i}$ and $\theta_a=z_a\partial_{z_a}$ the GKZ system gives
+\begin{equation}
+\mathcal{L}_1=\theta_1(\theta_1-3\theta_2)-12z_1(6\theta_1+1)(6\theta_1+5),\qquad
+\mathcal{L}_2=\theta_2^3-z_2(\theta_1-3\theta_2)(\theta_1-3\theta_2-1)(\theta_1-3\theta_2-2).
+\end{equation}
+The fundamental period is $\varpi_0=\sum_{n_1\ge 3n_2}\frac{(6n_1)!}{(3n_1)!(2n_1)!(n_1-3n_2)!(n_2!)^3}z_1^{n_1}z_2^{n_2}$.
+With $\zb_1=432z_1$, $\zb_2=-27z_2$ the discriminant has two components and there is an auxiliary factor:
+\begin{equation}
+\Delta_1=(1-\zb_1)^3+\zb_1^3\zb_2,\qquad\Delta_2=1-\zb_2=1+27z_2,\qquad\Delta_3=1-\zb_1 .
+\end{equation}
+In the variables of CFKM, $z_1=-1/X_1=-3\phi/(18\psi)^6$ and $z_2=-1/X_2=-1/(3\phi)^3$. Then
+$\Delta_1\propto(\rho^6+\phi)^3-1$, the component $C_{\rm con}$ of CFKM, and $\Delta_2\propto\phi^3-1$, i.e.\ $B_{\rm con}$.
+$D_2$ restricts at $z_1=0$ to the conifold of local $\PP^2$. The automorphism of the toric ambient space induces the
+involution
+\begin{equation}
+I:\ (\zb_1,\zb_2)\mapsto\Big(1-\zb_1,\ -\frac{\zb_1^3\zb_2}{(1-\zb_1)^3}\Big),\qquad I^*\Delta_1=\zb_1^3\Delta_2,\quad I^*\Delta_2=\Delta_1/\Delta_3^3,
+\end{equation}
+which exchanges the two conifold divisors $D_1=\{\Delta_1=0\}$ and $D_2=\{\Delta_2=0\}$ (CFKM, ASYZ).
+
+\subsection{Genus zero}
+The Frobenius method, $\varpi(\rho;z)=z^\rho\sum_n\frac{c(n+\rho)}{c(\rho)}z^n$, gives the mirror map
+$\tilde t_a=\log q_a=\log z_a+S_{e_a}/S_0$ and the double-log periods. The genus-zero instanton part
+$I_a=\tfrac12\kappa_{abc}\big[(1+\delta_{bc})S_{bc}/S_0-\sigma_b\sigma_c\big]=\sum_\beta \GV^{(0)}_\beta\beta_a\,\mathrm{Li}_2(q^\beta)$
+gives $\GV^{(0)}_\beta$ (\texttt{lcs.py}). Table~\ref{tab:g0} agrees with CFKM Table~7.1 (35 entries, $d_1+d_2\le7$,
+$j=d_1$, $k=d_2$ in their notation) and with ASYZ Table~C.1 (63 entries). It shows $\GV^{(0)}_{(d,0)}=-\chi=540$ and the
+local $\PP^2$ invariants in the column $d_1=0$.
+
+\section{D-module, Yukawa couplings and the symplectic form}\label{sec:dmod}
+We reduce derivatives modulo the left ideal generated by $\mathcal{L}_1,\mathcal{L}_2$ (\texttt{dmod.py}). A basis of the
+quotient is $B=(1,\theta_1,\theta_2,\theta_1\theta_2,\theta_2^2,\theta_1\theta_2^2)$, with weights $(0,1,1,2,2,3)$; for instance
+\begin{equation}
+\theta_1^2=\frac{3\theta_1\theta_2+432z_1\theta_1+60z_1}{\Delta_3}.
+\end{equation}
+In the coordinates $x_i=\log z_i$ the Yukawa couplings $\hat C_{ijk}=z_iz_jz_kC_{ijk}=\int\Omega\wedge\theta_i\theta_j\theta_k\Omega$ are
+\begin{equation}
+\hat C_{111}=\frac{9}{\Delta_1},\quad\hat C_{112}=\frac{3\Delta_3}{\Delta_1},\quad\hat C_{122}=\frac{\Delta_3^2}{\Delta_1},\quad
+\hat C_{222}=\frac{9z_2(\Delta_3^3+\zb_1^3)}{\Delta_1\Delta_2},
+\end{equation}
+in agreement with ASYZ Section~2.1. These were checked against the periods (all coefficients up to $z_1^7z_2^7$ of
+$\varpi_0^2\,J^a_iJ^b_jJ^c_k\,C_{abc}(\tilde t)$). Note that $\det(\hat C_{1jk})=0$, since $\kappa_{1jk}$ is degenerate,
+whereas $\det(\hat C_{2jk})=-\Delta_3/(\Delta_1\Delta_2)$. The pairing matrix $P_{mn}=\int B_m\Omega\wedge B_n\Omega$ follows from
+$\hat C_{122}$ by moving derivatives, and $Q=P^{-1}$ gives the constant symplectic pairing of two solutions,
+$\langle f,g\rangle=\sum_{mn}Q_{mn}(B_mf)(B_ng)$. Its non-zero entries ($m<n$) are
+\begin{equation}\begin{aligned}
+&Q_{01}=-\frac{\zb_1\zb_2(57\zb_1^2+20\zb_1-5)}{324\,\Delta_3^2},\quad Q_{02}=-\frac{5\zb_1\zb_2(\Delta_3^3+\zb_1^3)}{108\,\Delta_3^2},\quad
+Q_{03}=-\frac{\zb_1^3\zb_2}{\Delta_3^2},\quad Q_{05}=-\frac{\Delta_1}{\Delta_3^2},\\
+&Q_{13}=\frac{\zb_2(\Delta_3^3+\zb_1^3)}{3\,\Delta_3},\quad Q_{14}=\Delta_2\Delta_3,\quad Q_{23}=\Delta_2\Delta_3,\quad Q_{24}=-3\Delta_2 .
+\end{aligned}\end{equation}
+$Q$ is regular on $D_1\cup D_2$ (compare ASYZ Section~2.2, written in a basis with misprinted labels, Section~\ref{sec:errata}).
+
+\section{The special polynomial ring in logarithmic coordinates}\label{sec:ring}
+\subsection{Generators and relations}
+We work with tensors in $x_i=\log z_i$, so $\partial_i=\theta_i$. With this choice ASYZ's rule ``multiply lower indices by
+$z_i$, divide by upper ones'' turns their holomorphic functions into honest tensors. The one exception is the connection-like
+$s^k_{ij}$, which picks up the inhomogeneous term $\delta^k_i\delta^k_j$: $s^{(x)k}_{ij}=\hat s^k_{ij}+\delta^k_i\delta^k_j$. The
+generators are the propagators $S^{ij},S^i,S$ (tilded as in Alim--L\"ange~\cite{Alim:2007qj}) and $K_i$, subject to
+\begin{equation}\begin{aligned}
+\Gamma^l_{ij}&=\delta^l_iK_j+\delta^l_jK_i-C_{ijk}S^{kl}+s^l_{ij},\\
+\theta_iS^{jk}&=C_{imn}S^{mj}S^{nk}+\delta^j_iS^k+\delta^k_iS^j-s^j_{im}S^{mk}-s^k_{im}S^{mj}+h^{jk}_i,\\
+\theta_iS^j&=C_{imn}S^{mj}S^n+2\delta^j_iS-s^j_{im}S^m-h_{ik}S^{kj}+h^j_i,\\
+\theta_iS&=\tfrac12C_{imn}S^mS^n-h_{ij}S^j+h_i,\\
+\theta_iK_j&=K_iK_j-C_{ijn}S^{mn}K_m+s^m_{ij}K_m-C_{ijk}S^k+h_{ij}.
+\end{aligned}\end{equation}
+\subsection{The ASYZ gauge}
+ASYZ choose $\hat s^1_{11}=-2$, $\hat s^1_{12}=-\frac13$, $\hat s^2_{22}=-\frac43$ and the others zero. Since
+$\hat C_{1jk}$ is not invertible, $S^{ij}$ is defined from the $i=2$ component of the $\Gamma$ relation, and the $i=1$
+component is then a consistency condition, which holds identically. $S^1,S^2$ and $S$ are fixed by the choices of
+$h^{11}_1,h^{22}_2$ and $h^1_1$. In the holomorphic limit at the large complex structure point ($K_i=-\theta_i\log\varpi_0$,
+$\Gamma^k_{ij}=(J^{-1})^k_a\theta_i\theta_j\tilde t^a$) all other holomorphic functions follow; we recomputed them
+(\texttt{holo.py}, \texttt{checks.py}) and they are exact polynomials. They agree with ASYZ Section~4.1 except for
+\begin{equation}
+h^{22}_1=-60\,z_1(1+27z_2)\qquad(\text{ASYZ print }-60\,z_1(1-27z_2)).
+\end{equation}
+In particular $h_{11}=\frac5{36}$, $h_{12}=\frac5{108}$, $h_{22}=0$, $h_1=\frac{25}{23328}$, $h_2=-\frac{50}{3}z_1z_2$ (written
+$h^1$, $h^2$ in ASYZ). At $z=0$, $S^{11}=0$, $S^{12}=-\frac13$, $S^{22}=1$.
+
+\subsection{Genus one}
+Integrating $\bar\partial_{\bar\imath}\cF^{(1)}_j=\frac12C_{jkl}\bar C^{kl}_{\bar\imath}+(1-\frac\chi{24})G_{j\bar\imath}$ gives
+$\cF^{(1)}_k=\frac12C_{kmn}S^{mn}+\frac{47}{2}K_k+f^{(1)}_k$. In the holomorphic limit at large volume
+\begin{equation}
+\cF^{(1)}=-25\log\varpi_0-\tfrac12\log\det\frac{\partial\tilde t}{\partial x}-\frac{17}{4}x_1-\frac32x_2-\frac1{12}\log(\Delta_1\Delta_2),
+\end{equation}
+with $25=\frac12(3+h^{1,1}-\chi/12)$, $x_i$-coefficients $-c_2(X)\cdot J_i/24$, and $-\frac1{12}$ for each conifold component.
+Hence $f^{(1)}_k=-\frac{c_2(X)\cdot J_k}{24}-\frac12\sum_ms^m_{km}-\frac1{12}\sum_a\theta_k\log\Delta_a$. The values $s_1=-\frac{15}{4}$,
+$s_2=-\frac76$, $r_a=-\frac16$ quoted in ASYZ Section~4.3 are not consistent with their normalization of $\cF^{(1)}$
+(Section~3.4). With
+$\log\det G^{-1}$ in $z$-coordinates one needs $s_i=-\frac12-\frac{c_2(X)\cdot J_i}{24}=(-\frac{19}{4},-2)$ and $r_a=-\frac1{12}$
+(CFKM's $-\frac16$ refers to $2\cF^{(1)}$).
+
+\subsection{Higher genus}
+For $g\ge2$, $\cF^{(g)}=P^{(g)}(S^{ij},S^i,S)+f^{(g)}(z)$ is independent of $K_i$. Writing
+$\bar\partial_{\bar\imath}\tilde S^i=-\bar C^{ij}_{\bar\imath}K_j$ and $\bar\partial_{\bar\imath}\tilde S=\frac12\bar C^{ij}_{\bar\imath}K_iK_j$,
+the anomaly equation becomes a polynomial identity in $K$. Set
+\begin{equation}
+R_{jk}=\tfrac12\Big[D_j\cF^{(g-1)}_k+\sum_{h=1}^{g-1}\cF^{(h)}_j\cF^{(g-h)}_k\Big],\qquad \cF^{(h)}_k=\theta_k\cF^{(h)}+(2-2h)K_k\cF^{(h)},
+\end{equation}
+computed with the relations above. Then
+\begin{equation}\begin{gathered}
+\frac{\partial P}{\partial S^{11}}=R_{11}\big|_{K=0},\quad \frac{\partial P}{\partial S^{22}}=R_{22}\big|_{K=0},\quad
+\frac{\partial P}{\partial S^{12}}=2R_{12}\big|_{K=0},\\
+\frac{\partial P}{\partial S^{1}}=-[K_1]R_{11},\quad\frac{\partial P}{\partial S^{2}}=-[K_2]R_{22},\quad \frac{\partial P}{\partial S}=2[K_1^2]R_{11},
+\end{gathered}\end{equation}
+and the remaining $K$-components of $R_{jk}$ are consistency checks. The checks, and the integrability of the six
+derivatives, hold at every genus computed. $P^{(2)}$, $P^{(3)}$, $P^{(4)}$ have 28, 216 and 944 terms. Their coefficients are
+rational functions with denominators $\Delta_1^a\Delta_2^b$, represented exactly with FLINT multivariate polynomials, and the
+recursion takes under a second up to genus 4.
+
+\section{Boundary conditions}\label{sec:bc}
+\subsection{Ansatz}
+Following ASYZ, $f^{(g)}=p^{(g)}(\zb_1,\zb_2)/(\Delta_1\Delta_2)^{2g-2}$, with $p^{(g)}$ supported on the monomials
+$\zb_1^i\zb_2^j$ with $i\le7(g-1)$, $j\le 6(g-1)-1$, $3j-i\le 9(g-1)$: 39 unknowns at genus 2, 135 at genus 3, 290 at genus 4.
+ASYZ derive these bounds from regularity at $D_{(0,-1)}$ and $D_{(-1,0)}$. We take them as an ansatz and check
+a posteriori that enlarging the box by $(2,2,3)$ in the three bounds (62 and 176 monomials) gives the same unique solution.
+
+\subsection{The boundary of the moduli space}
+The secondary fan has rays $(1,0),(1,-1),(1,-2),(1,-3),(0,-1),(-1,0),(0,1)$ (ASYZ Section~4.2). We use:
+\begin{itemize}
+\item $D_{(1,0)}=\{z_1=0\}$ and $D_{(0,1)}=\{z_2=0\}$: large complex structure. Their intersection is the MUM point, where we
+read off the GV invariants and impose the constant-map term.
+\item $D_1$, $D_2$: conifold divisors, $(T-1)^2=0$.
+\item $D_{(-1,0)}=\{\zb_1=\infty\}$: $T^6=1$, a $\Z_6$ orbifold; the periods are $w^{1/6}h$ and $w^{5/6}h$, $w=1/\zb_1$, with three
+solutions of each type.
+\item $D_{(1,-3)}$: the toric divisor $u=1/(\zb_1^2\zb_2)\to0$ at fixed $v=\zb_1^3\zb_2$ (so $\zb_1=uv$, $\zb_2=u^{-3}v^{-2}$). It
+is not part of the boundary (CFKM, ASYZ): the local system has six holomorphic solutions there.
+\end{itemize}
+The pole orders of a monomial of $f^{(g)}$ along the rays explain the ASYZ bounds. Along $(1,-3)$ the order is
+$i-3j+3(2g-2)$; along $(-1,0)$ it is $-i+6(g-1)$. Monomials with $3j-i>3(2g-2)$ or $i>6(g-1)$ are singular there, and
+their coefficients must cancel the poles of $P^{(g)}$. ASYZ attribute the first condition to $D_{(1,-1)}$; the order of
+$\zb_1^i\zb_2^j$ along $(1,-1)$ is $i-j+(2g-2)$, so the bound $3j-i\le3(2g-2)$ is the one of the ray $(1,-3)$, where we impose it.
+
+\subsection{Conifold gap at generic points of $D_1$ and $D_2$}\label{sec:gap}
+\paragraph{Local coordinates.} Near $D_1$ we use $x=\zb_1=x_0+a$ and $b$, with $\zb_2=(b-1)(1-x)^3/x^3$, so that
+$\Delta_1=(1-x)^3\,b$ exactly. Then
+\begin{equation}
+\theta_1=x\partial_a+\frac{3(b-1)}{1-x}\partial_b,\qquad\theta_2=(b-1)\partial_b .
+\end{equation}
+Near $D_2$ we use $\zb_2=1-b$, so $\Delta_2=b$, $\theta_1=x\partial_a$, $\theta_2=(b-1)\partial_b$. We take $x_0=\frac12$, which is
+fixed by $I$, so the two charts are $I$-images of each other; for checks we also use $x_0=2$ and $x_0=-1$.
+\paragraph{Local solutions and frame.} Power-series solutions $\sum c_{mn}a^mb^n$ of $\mathcal{L}_1,\mathcal{L}_2$ are found by exact
+linear algebra on a box, keeping only the coefficients that are independent of the truncation. There are five, as expected
+for a conifold divisor ($\mathrm{rank}(T-1)=1$). The vanishing period $X_c$ is the unique combination with $X_c|_{b=0}=0$,
+normalized as $X_c=b(1+O(a,b))$. By Picard--Lefschetz it pairs trivially with all holomorphic solutions, which we verify
+with $Q$. We choose $X^0$ with $X^0(P)=1$ and $X^2$ holomorphic with $\langle X^0,X^2\rangle=0$ and $\partial_a(X^2/X^0)\ne0$. Then
+$(X^0,X_c,X^2)$ spans a Lagrangian subspace, and $\tau=X_c/X^0$, $t^2=X^2/X^0$ are flat coordinates. The holomorphic limit of
+the generators in this frame follows from the formulas of Section~\ref{sec:ring}, with all rational data expanded locally.
+\paragraph{Frame independence.} Two such frames differ by a symplectic transformation that fixes $X_c$, whose $B$-block has no
+component along $X_c$ or its dual. The induced change of propagators $E^{ab}=[(B\tau+A)^{-1}B]^{ab}$ has only massive components
+and is regular at $\tau=0$. The Feynman diagrams relating the two holomorphic limits then attach $E$ only to massive legs of
+vertices, i.e.\ to $\partial_{t^2}$-derivatives of $\cF^{(h)}$. These kill the constant-coefficient poles $c_h\tau^{2-2h}$
+and the $\tau^2\log\tau$ term of $\cF^{(0)}$, so the singular part of $\cF^{(g)}$ is the same in all such frames.
+\paragraph{Conditions.} With $c_g=(-1)^{g-1}B_{2g}/(2g(2g-2))$ we impose
+\begin{equation}
+(X^0)^{2g-2}\cF^{(g)}=c_g\,\nu^{g-1}\,\tau^{2-2g}+O(\tau^0),
+\end{equation}
+coefficient by coefficient in $a^l\tau^{-k}$, $1\le k\le2g-2$, $l<M$. The constant $\nu$ relates our local normalization of
+$X_c$ to the integral vanishing period; it is constant along the divisor. We take it from the integral periods
+(Section~\ref{sec:norm}): $\nu=3$ on $D_1$ and $\nu=-3$ on $D_2$. Alternatively it can be treated as an unknown at genus 2,
+one per divisor, with its $(g-1)$-th power imposed at higher genus; the gap then reproduces these values once one GV
+invariant is imposed (Section~\ref{sec:count}).
+
+\subsection{The conifold normalizations from the integral periods}\label{sec:norm}
+With $T_\alpha$ the Taylor coefficients of $\varpi(\rho;z)=e^{\rho\cdot L}\sum_n\frac{c(n+\rho)}{c(\rho)}z^n$ ($L_a=\log z_a$), the
+integral basis at the MUM point is
+\begin{equation}\begin{aligned}
+&\Pi_{D0}=T_{00},\qquad \Pi_{D2,a}=\frac{T_{e_a}}{2\pi i},\qquad
+\Pi_{D4,a}=-\tfrac12\kappa_{abc}(1+\delta_{bc})\frac{T_{e_b+e_c}}{(2\pi i)^2}-\sigma_{ab}\frac{T_{e_b}}{2\pi i}+\frac{c_2(X)\cdot J_a}{24}T_{00},\\
+&\Pi_{D6}=\frac{9T_{30}+3T_{21}+T_{12}}{(2\pi i)^3}+\sum_a\frac{c_2(X)\cdot J_a}{24}\frac{T_{e_a}}{2\pi i}+\frac{\zeta(3)\chi(X)}{(2\pi i)^3}T_{00},
+\end{aligned}\end{equation}
+with $\sigma_{ab}\in\frac12\Z$. The matrix $W_{mk}=B_m\Pi_k$ is evaluated from the exact Frobenius series at $s=\frac14$ on the
+ray $z=sP$ through the conifold point $P$ ($\zb=(\frac12,-1)$ on $D_1$, $(\frac12,1)$ on $D_2$). It is then transported to
+$s=0.999$ by power-series steps of the Gauss--Manin system $\partial_sW=s^{-1}(A_1+A_2)(sP)\,W$ (order 70, step $0.35$ of the
+distance to the nearest singularity, 40 digits; \texttt{normalization.py}). There it is matched with the exact local series
+of $X_c$: the integral vanishing period $\Pi_\gamma=\sum_kv_k\Pi_k=\lambda X_c$ gives $v=\lambda W^{-1}w_c$. On $D_1$ the vector
+$W^{-1}w_c$ is proportional to $(0,0,0,0,0,1)$ to $10^{-28}$, but only with the sign $+\zeta(3)\chi$ above: the vanishing cycle
+is the D6 brane, as for one-parameter conifolds. On $D_2$ it is proportional to $(0,1,-1,-1,3,0)$, a D4 brane of class $-E$
+on the section $E=J_1-3J_2$, the vanishing cycle of the local $\PP^2$ conifold. Since $t_c=2\pi i\,\Pi_\gamma/\Pi_{D0}$ in the
+normalization $q=e^{\tilde t}$ of the GV expansion,
+\begin{equation}
+\nu=(2\pi i\lambda)^{-2}:\qquad \lambda_{D_1}=-\frac{i}{2\sqrt3\,\pi},\ \nu_{D_1}=3;\qquad
+\lambda_{D_2}=-\frac{1}{2\sqrt3\,\pi},\ \nu_{D_2}=-3,
+\end{equation}
+both to 34 digits (\texttt{normalization\_X18.json}). The local series of $X_c$ is $b+O(b^2)$ with no $a$-dependence at
+order $b$, so these are closed forms along the whole divisors:
+\begin{equation}
+\Pi_{D6}=-\frac{i}{2\sqrt3\,\pi}\,\frac{\Delta_1}{(1-\zb_1)^3}+O(\Delta_1^2),\qquad
+\Pi_{\gamma,D_2}=-\frac{1}{2\sqrt3\,\pi}\,\Delta_2+O(\Delta_2^2).
+\end{equation}
+
+\subsection{Regularity at $D_{(1,-3)}$}
+Near $D_{(1,-3)}$ we use $b=u$, $a=v-v_0$ ($v_0=2$; check at $v_0=3$), with $\theta_1=-2\theta_u+3\theta_v$, $\theta_2=-\theta_u+\theta_v$.
+The local system has six holomorphic solutions. We pick $X^0$ with $X^0(P)\ne0$ and an isotropic triple $(X^0,X^1,X^2)$
+using $Q$. In $x$-coordinates the Jacobian $\partial t/\partial x$ vanishes at $u=0$, since $\theta_u=u\partial_u$. The generators
+therefore have poles $u^{-4}$, and $P^{(g)}$ has poles that cancel only at high relative order, so we use 44 orders in $u$. The
+condition is that $\cF^{(g)}=P^{(g)}+f^{(g)}$ is holomorphic at $u=0$: all coefficients of $u^{-n}a^l$, $n\ge1$, vanish.
+
+\subsection{Regularity at the $\Z_6$ orbifold divisor $D_{(-1,0)}$}
+Here $b=w=1/\zb_1$, $a=\zb_2-c_0$ ($c_0=3$; check at $c_0=-2$), $\theta_1=-\theta_w$, $\theta_2=(c_0+a)\partial_a$. The solutions
+are $w^{1/6}h$ (three) and $w^{5/6}h$ (three), and each family is isotropic, since $T$ preserves the pairing. We take $X^0$,
+$X^2$ in the $\frac16$-family and $X^1$ the element of the $\frac56$-family orthogonal to both. The orbifold flat coordinate is then
+$t_o=X^1/X^0\sim w^{2/3}$. All fractional powers cancel in the generators. Since $(X^0)^{2g-2}\cF^{(g)}=w^{(g-1)/3}\sum_nc_nw^n$,
+regularity in $t_o$ requires $c_n=0$ for $n<-\lfloor(g-1)/3\rfloor$, i.e.\ no poles in $w$ for $g\le3$.
+
+\subsection{Constant map and vanishing invariants}
+At the MUM point, $\varpi_0^{2g-2}\cF^{(g)}|_{q=0}=(-1)^g\frac{\chi}{2}\frac{|B_{2g}B_{2g-2}|}{2g(2g-2)(2g-2)!}$. ASYZ use
+$\GV^{(2)}_{(0,1)}=0$ to fix the conifold normalization; it holds because the curve of class $l$ is a line in $E\simeq\PP^2$.
+With $\nu$ from the integral periods we do not need it, and it becomes a check. More generally a curve of class
+$l+d_1h$ lies in the elliptic surface $\pi^{-1}(\ell)$ over a line, with $\chi(\mathcal O)=3$, $K=F$ and $\sigma^2=-3$, and has
+arithmetic genus $d_1$. Hence $\GV^{(g)}_{(d_1,1)}=0$ for $d_1<g$. Curves supported on fibers carry no genus $\ge2$ invariants:
+$\GV^{(g)}_{(d,0)}=0$ for $g\ge2$. In base degree 2 a curve is either a section over a conic plus fibers, in an elliptic surface
+with $\chi(\mathcal O)=6$, $K=4F$, $\sigma^2=-6$, of arithmetic genus $d_1$; or a bisection $2\sigma+d_1F$ of $\pi^{-1}(\ell)$, of
+arithmetic genus $2d_1-4$. Hence $\GV^{(g)}_{(d_1,2)}=0$ for $d_1<\min(g,(g+4)/2)$. Up to genus 3 none of these further vanishings
+is imposed; they serve as checks, also at genus 4 and 5 (Section~\ref{sec:g45}).
+
+\subsection{Counting unknowns and conditions}\label{sec:count}
+Table~\ref{tab:count} gives the ranks of the linear conditions (\texttt{counting.py}). The gap blocks are saturated at $M\ge40$;
+the regularity blocks are saturated at the orders used.
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccccc}\toprule
+ & gap $D_1$ & gap $D_2$ & const.\ map & reg.\ $D_{(1,-3)}$ & reg.\ $D_{(-1,0)}$ & $\GV^{(2)}_{(0,1)}=0$\\\midrule
+\multicolumn{7}{l}{$g=2$, $\nu_{D_1}=3$, $\nu_{D_2}=-3$ from the integral periods: $39$ monomials}\\
+\quad rank of each block & 31 & 16 & 1 & 8 & 6 & ---\\
+\quad cumulative rank & 31 & 35 & 36 & 38 & \textbf{39} & ---\\
+\multicolumn{7}{l}{$g=2$, $\nu_{D_1},\nu_{D_2}$ unknown (ASYZ): $39+2$ unknowns}\\
+\quad rank of each block & 31 & 16 & 1 & 8 & 6 & 1\\
+\quad cumulative rank & 31 & 35 & 36 & 38 & 40 & \textbf{41}\\
+\multicolumn{7}{l}{$g=3$: $135$ monomials}\\
+\quad rank of each block & 114 & 60 & 1 & 30 & 22 & ---\\
+\quad cumulative rank & 114 & 126 & 127 & 133 & \textbf{135} & ---\\\midrule
+\multicolumn{7}{l}{enlarged box $+(2,2,3)$: $g=2$, $62+2$ unknowns; $g=3$, 176 unknowns}\\
+\quad $g=2$, cumulative & 41 & 49 & 50 & 58 & 63 & \textbf{64}\\
+\quad $g=3$, cumulative & 134 & 154 & 155 & 170 & \textbf{176} & ---\\\bottomrule
+\end{tabular}
+\caption{Ranks of the boundary conditions, separately and cumulatively from left to right (\texttt{counting\_X18.json}).
+Without the regularity conditions the rank is 37 at genus 2 (including $\GV^{(2)}_{(0,1)}=0$) and 127 at genus 3; without the
+gap it is 15 and 49.}\label{tab:count}
+\end{table}
+With the normalizations from the integral periods, the 39 genus-2 coefficients are fixed by the gap, regularity and the
+constant map. If $\nu_{D_1},\nu_{D_2}$ are left as unknowns, one parameter remains, as in ASYZ, where it is the normalization
+$k_1$ of the conifold coordinate. Along this one-parameter family $\nu_{D_1}-\nu_{D_2}=6$, and the condition $\GV^{(2)}_{(0,1)}=0$
+selects $\nu_{D_1}=3$, $\nu_{D_2}=-3$, the values of Section~\ref{sec:norm}; both routes give the same $f^{(2)}$. At genus 3 the
+conditions are overdetermined (271 equations for 135 unknowns in the production run) and consistent.
+
+\section{Results}\label{sec:results}
+\subsection{Agreement table by table}
+With $f^{(2)},f^{(3)}$ fixed as above, the GV invariants $\GV^{(g)}_{(d_1,d_2)}$ follow from
+\begin{equation}
+\varpi_0^{2g-2}\cF^{(g)}=\sum_{\beta}\sum_{h=0}^{g}\sum_{m\ge1}\GV^{(h)}_\beta\,c(h,g)\,m^{2g-3}q^{m\beta},
+\end{equation}
+where $c(h,g)$ is the coefficient of $\lambda^{2g-2}$ in $(2\sin\frac\lambda2)^{2h-2}$. The results are in Tables~\ref{tab:g0}--\ref{tab:g3}, in the layout of
+ASYZ Appendix~C: rows $d_2$ (base), columns $d_1$ (fiber).
+\begin{center}\begin{tabular}{lccc}\toprule
+table & entries compared & agree & remark\\\midrule
+ASYZ C.1 ($g=0$) & 63 & 63 & also CFKM 7.1: 35/35\\
+ASYZ C.2 ($g=1$) & 63 & 63 as $d_\beta$; 42 as $\GV^{(1)}_\beta$ & also CFKM 7.2 ($d_{jk}$): 35/35\\
+ASYZ C.3 ($g=2$) & 63 & 63 & \\
+ASYZ C.4 ($g=3$) & 63 & 63 & \\\bottomrule
+\end{tabular}\end{center}
+The $(0,0)$ entries, printed as 0, are not GV invariants: that class carries the constant-map term.
+
+\subsection{The genus-one table}\label{sec:g1}
+CFKM wrote the genus-one free energy as $F_1=\dots-\sum_\beta\big[2d_\beta\log\eta(q^\beta)+\frac16\GV^{(0)}_\beta\log(1-q^\beta)\big]$,
+in the normalization $F_1=2\cF^{(1)}$. Each genus-one state then contributes the whole tower $-\sum_k\log(1-q^{k\beta})$, whereas the
+GV formula gives $-\GV^{(1)}_\beta\log(1-q^\beta)$. Hence $\GV^{(1)}_\beta=\sum_{k|\beta}d_{\beta/k}$. ASYZ Table~C.2 lists $d_\beta$; it coincides
+with CFKM Table~7.2 where both are given. The 21 entries where $d_\beta\ne \GV^{(1)}_\beta$ are:
+\input{g1diff_X18.tex}
+With the GV values, $\GV^{(1)}_{(d,0)}=3=\chi(\PP^2)$ for every $d$. Including the genus-zero contributions $\GV^{(0)}_{(d,0)}/12=45$,
+the instanton part of $\cF^{(1)}$ in base degree zero is then $-48\sum_d\log(1-q_1^d)=2\tilde t_1-2\log\eta(q_1)^{24}$, the
+logarithm of a modular form up to a linear term. With the printed values $\GV^{(1)}_{(d,0)}=0$ for $d\ge2$ it would not be. The column $d_1=0$ contains the
+local $\PP^2$ invariants, e.g.\ $\GV^{(1)}_6=80948$ (Klemm--Zaslow~\cite{Klemm:1999gm}).
+
+\subsection{The holomorphic ambiguity}
+Our $f^{(2)}$ is
+\input{f2_X18.tex}
+which equals $f^{(2)}$ of ASYZ Appendix~B plus $\frac{511}{144}$. Our $f^{(3)}$ (135 coefficients, in \texttt{results\_X18.json}) equals theirs plus
+$-\frac{2105053}{1959552}$. The constants are $f^{(g)}(0)=\mathrm{const.\ map}-P^{(g)}(0)$, with $P^{(2)}(0)=-\frac{1049}{288}$ and
+$P^{(3)}(0)=\frac{150413}{139968}$. Since the GV tables of ASYZ are correct, their $P^{(g)}$ must contain the opposite constants;
+the integration constant of $P^{(g)}$ is a convention, and Appendix~B drops it. With ASYZ's printed $f^{(g)}$ plus these constants,
+our $P^{(g)}$ reproduces their tables. This shows independently that the polynomial parts agree.
+
+\subsection{Independent checks}
+\begin{itemize}
+\item The gap holds at $\zb_1=2$ and $\zb_1=-1$ on both $D_1$ and $D_2$, points not used in the solution. The subleading poles
+vanish, the leading coefficient is constant along the divisor, and $\nu=3$ (resp.\ $-3$) with $\nu^{(g=3)}=\nu^{(g=2)\,2}$.
+Regularity holds at $v_0=3$ on $D_{(1,-3)}$ and at $c_0=-2$ on $D_{(-1,0)}$.
+\item The vanishing invariants $\GV^{(g)}_{(d,0)}=0$ ($d\le7$) and $\GV^{(g)}_{(d,1)}=0$ ($d<g$), for $g=2,3$, including
+$\GV^{(2)}_{(0,1)}=0$, are not imposed and hold.
+\item Huang--Katz--Klemm~\cite{Huang:2015sta} write the base-degree-one part of the
+partition function as $Z_1=\frac{E_4(31E_4^3+113E_6^2)}{48\,\eta^{36}\,\phi_{-2,1}(\tau,\lambda)}$. With $s=(2\sin\frac\lambda2)^2$,
+$1/\phi_{-2,1}=-s^{-1}\prod_n(1-q^n)^4/((1-q^n)^2+sq^n)^2$. This gives the rows $d_2=1$ of all tables (\texttt{hkk\_check.py}), and they
+agree with ours for $g\le3$. It also predicts $\GV^{(4)}_{(d,1)}=0,0,0,0,15,-5256,665745,1026975768$ for $d=0..7$.
+\end{itemize}
+
+\section{Beyond ASYZ: genus 4 to 6}\label{sec:g45}
+\subsection{The involution symmetry}
+The moduli space of $X_{18}$ has an involution (CFKM~\cite{Candelas:1994hw}; HKK~\cite{Huang:2015sta}, Section~3)
+\begin{equation}
+I:\ (\zb_1,\zb_2)\mapsto\Big(1-\zb_1,\,-\frac{\zb_1^3\zb_2}{(1-\zb_1)^3}\Big),\qquad I^*\Delta_1=\zb_1^3\Delta_2,\quad I^*\Delta_2=\frac{\Delta_1}{(1-\zb_1)^3}.
+\end{equation}
+It comes from a coordinate change on the mirror that maps the family to itself and $\Omega$ to $i\Omega$. Hence
+$\cF^{(g)}\mapsto(-1)^{g-1}\cF^{(g)}$, and the two conifold divisors are exchanged. This is consistent with $\nu_{D_1}=-\nu_{D_2}$.
+The PF system is invariant: the local solutions at a point $p$, written in coordinates $(a,b)$ with $\zb=p+(a,b)$, also solve
+the PF system written in the pulled-back chart $\zb=I(p+(a,b))$ (checked exactly). A frame $(X^0,X^1,X^2)$ of local solutions
+at $p$ is therefore also a frame at $I(p)$, with the same flat coordinates. The holomorphic limits of $\cF^{(g)}$ in the two
+charts, computed from the ring with the generators evaluated in this common frame and the rational data at $\zb$ and $I(\zb)$
+respectively, must satisfy
+\begin{equation}\label{eq:inv}
+\cF^{(g)}\big|_{I(p)\text{-chart}}(a,b)=(-1)^{g-1}\,\cF^{(g)}\big|_{p\text{-chart}}(a,b).
+\end{equation}
+This holds identically for our $\cF^{(2)}$ and $\cF^{(3)}$, with the sign $-1$ and $+1$. The sign fixes $\lambda^2=-1$ in $\Omega\mapsto\lambda\Omega$.
+Each Taylor coefficient of \eqref{eq:inv} is a linear condition on $f^{(g)}$. No transformation law for the propagators is
+needed (HKK derive one); the frame does the work. We use the pairs $p=(\frac13,\frac15)$ and $(\frac14,\frac27)$ (and
+$(-\frac13,\frac17)$ as a check), with series to order 24 in $a$ and $b$ (\texttt{involution.py}).
+
+On the ambiguity alone, $f\mapsto f\circ I-(-1)^{g-1}f$ preserves the power of $\zb_2$. Its kernel in the box is the space of
+$I$-symmetric ambiguities, of dimension 12, 40, 84, 144, 220 for $g=2,\dots,6$. For $g=2,3$ this is the count of HKK (12 and 40),
+whose ansatz differs from ours. The rank of the involution conditions is thus $27,95,206,359,554$, and the Taylor coefficients
+saturate it (at genus 6 with all three pairs; two pairs give 512).
+
+\subsection{Counting}
+\begin{center}\begin{tabular}{lccccc}\toprule
+$g$ & unknowns & gap+reg+const & involution & gap+const+inv & all\\\midrule
+2 & 39 & 39 & 27 & 39 & 39\\
+3 & 135 & 135 & 95 & 134 & 135\\
+4 & 290 & 289 & 206 & 288 & \textbf{290}\\
+5 & 503 & 502 & 359 & 500 & \textbf{503}\\
+6 & 774 & 773 & 554 & 770 & \textbf{774}\\\bottomrule
+\end{tabular}\end{center}
+(\texttt{genus4\_inv.py}, \texttt{genus4\_inv.json}; \texttt{genus5.py}, \texttt{genus5\_solve.py}, \texttt{genus5\_X18.json};
+\texttt{genus6.py}, \texttt{genus6\_X18.json}.)
+At genus 4, 5 and 6 the gap, regularity and constant-map conditions leave one parameter each. With the involution the system is
+complete and consistent, with no enumerative input. At genus 4 the result coincides, coefficient by coefficient, with the ambiguity
+fixed instead by the vanishing invariants $\GV^{(4)}_{(d,0)}=0$, $\GV^{(4)}_{(d,1)}=0$ ($d<4$), $\GV^{(4)}_{(d,2)}=0$ ($d\le2$).
+
+\subsection{Results and checks}
+The genus-4, 5 and 6 invariants are in Tables~\ref{tab:g4}, \ref{tab:g5} and \ref{tab:g6}. Checks not imposed:
+\begin{itemize}
+\item All $3\times 63$ invariants are integers.
+\item HKK list $\GV^{(g)}_{(d_1,d_2)}$ for $d_1\le6$ ($d_1\le7$ at genus 6), $1\le d_2\le5$ in their Appendix~A, obtained by direct
+integration with the involution symmetry and the conifold gap. All 40 entries agree at genus 6, all 35 at genus 5, and all 193
+at $g\le4$ (\texttt{hkk\_tables.py}, transcribed by script from the arXiv source).
+\item The base-degree-one rows agree with the HKK Jacobi formula, including $\GV^{(5)}_{(7,1)}=-785916$, outside the HKK table.
+\item The genus bounds of Section~\ref{sec:bc} predict 19 zeros at genus 5 and 20 at genus 6 (fiber classes, $d_1<g$ in base
+degree 1, $2d_1<\min(2g,g+4)$ in base degree 2, $\GV^{(g)}_{(0,d)}$ for $g>(d-1)(d-2)/2$); all hold. The column $d_1=0$
+reproduces the local $\PP^2$ invariants $\GV^{(5)}_5=-270$, $\GV^{(5)}_6=196857$, $\GV^{(5)}_7=-40492272$ and $\GV^{(6)}_5=21$,
+$\GV^{(6)}_6=-90390$, $\GV^{(6)}_7=42297741$ of Haghighat--Klemm--Rauch~\cite{Haghighat:2008gw}.
+\item The systems are heavily overdetermined: 1856 equations of rank 503 at genus 5 and 2131 of rank 774 at genus 6, including
+a third pair $(-\frac13,\frac17)$ of involution points; all are consistent (checked exactly, row by row, at genus 6).
+\end{itemize}
+The 14 entries of Table~\ref{tab:g6} with $d_2=6,7$ and $d_1\ge1$ lie outside the HKK tables and are checked here only by
+integrality.
+\paragraph{Cost.} The genus-5 recursion takes about 15\,s; $P^{(5)}$ has 3044 terms. The cost is in the local expansions. In
+\texttt{genus5.py} (90 minutes, single core) the gap rows take 90\,s per divisor ($M=56$, 22 orders in $b$), and the
+regularity rows at $D_{(1,-3)}$ (84 orders in $u$) take one hour. The involution rows take 5--6 minutes per pair, and the final
+solve 20\,s (\texttt{genus5\_solve.py}). The block ranks at genus 5 are: gap $D_1$ 414, gap $D_2$ 232, $D_{(1,-3)}$ 116,
+$D_{(-1,0)}$ 39, constant map 1, involution 359. With the reduced recursion and the fast evaluation of
+Section~\ref{sec:reduced} the same genus-5 system takes 94\,s, and genus 2 to 5 together about 4 minutes.
+
+\subsection{Genus 6}\label{sec:g6}
+Genus 6 is computed with the reduced recursion and the fast evaluation of Section~\ref{sec:reduced} (\texttt{genus6.py}, from
+the stored $f^{(2)},\dots,f^{(5)}$; \texttt{reduced\_run.py gmax=6} redoes genus 2 to 6 from scratch). $\bar Z_5$ has 5016 terms
+and takes 35\,s. The ansatz has 774 monomials. The block ranks are: gap $D_1$ 549 (550 rows, $M=55$), gap $D_2$ 360,
+$D_{(1,-3)}$ 180 (rows $b^{-15},\dots,b^{-1}$, $a^{<14}$, at $b$-order 46), $D_{(-1,0)}$ 52, constant map 1, involution 554 with three
+pairs (256 per pair). Gap, regularity and constant map give 773, and any one involution pair completes the system. The 20 vanishing
+invariants predicted by the genus bounds, added as a check, do not raise the rank and are consistent with the solution.
+
+\paragraph{Precision at the conifold points.} The gap rows need the polar part in $\tau$ of the ambiguity monomials,
+$(X^0)^{2g-2}\zb_1^i\zb_2^j/(\Delta_1\Delta_2)^{2g-2}$, hence their expansion in the transverse coordinate $b$ up to $b^{-1}$. Each factor
+$1/\Delta_1$ costs one order of $b$ in the series, so the required $b$-order grows with $g$. With the 22 orders used up to genus 5,
+these columns were known only to $b^{-3}$ at genus 6, and the routine extracting the polar part treated the missing coefficients of
+$b^{-2},b^{-1}$ as zero. This went unnoticed by the precision bookkeeping, but not by the linear algebra: each gap block was
+inconsistent on its own (rank 440 against 441 for the augmented matrix at $D_1$), only through the rows of $\tau^{-1},\tau^{-2}$, while
+the right-hand sides from $P^{(6)}$ were correct. The polar part (in \texttt{conifold.py}) now refuses a series not known to
+$b^{-1}$. At genus 6, 24 orders suffice, and the default of \texttt{reduced\_run.py} is now $\max(22,2g_{\max}+12)$ orders.
+Genus 2 to 5 are unaffected (same $f^{(g)}$ with the check in place).
+
+\paragraph{Cost.} With \texttt{reduced\_run.py gmax=6} ($b$-order 46 at $D_{(1,-3)}$, 24 at the conifold points, two involution
+pairs), genus 2 to 6 take 569\,s from scratch on one core: 147\,s for the boundary points and involution charts, then 1.5, 7.4,
+30.4 and 99.9\,s for genus 2 to 5, and 278\,s for genus 6. The genus-6 part splits into 37\,s for the recursion, 30 and 27\,s for the
+gap blocks, 63\,s at $D_{(1,-3)}$, 4.8\,s at $D_{(-1,0)}$, 51 and 61\,s for the two involution pairs, and 2.8\,s for the exact
+solve. The solution coincides coefficient by coefficient with that of \texttt{genus6.py}, which uses three pairs and evaluates the
+series of $\bar Z_1,\dots,\bar Z_4$ at each point only at genus 6, so that its blocks take longer (about 12 minutes in all).
+
+\section{A reduced recursion and fast local evaluation}\label{sec:reduced}
+At genus 5 the recursion of Section~\ref{sec:ring} takes about 15\,s, but evaluating $P^{(5)}$ at the boundary
+points takes about an hour (Section~\ref{sec:g45}). For one-parameter models the analogous cost was cut by
+a reduced recursion with two generators instead of three~\cite{CYCLOPS:reduced}: one integrates a linear equation for the
+partition function and keeps only its restriction to $v_3=0$, the $v_3$-dependence being restored analytically. We give the two-parameter version, in which the top generator $S$ is removed
+and the five generators $S^{ij},S^i$ remain (\texttt{reduced.py}), and combine it with a faster evaluation of ring
+polynomials on local series (\texttt{fasteval.py}).
+
+\subsection{The partition function}
+Let $Z(s)=\exp\big(\sum_{g\ge2}s^{g-1}\cF^{(g)}\big)=\sum_{n\ge0}s^nZ_n$, $Z_0=1$, with $\cF^{(g)}=P^{(g)}+f^{(g)}$.
+$Z_m$ has weight $-2m$; on it $D_k=\theta_k-2mK_k$, and $D_j$ acts on covectors with the Christoffel symbols of
+Section~\ref{sec:ring}. Multiplying the equations of Section~\ref{sec:ring} by $s^{g-1}$, summing over $g$ and using
+$D_jD_kZ=Z(D_jD_k\log Z+D_j\log Z\,D_k\log Z)$, the right-hand sides combine into
+\begin{equation}
+\sum_{g\ge2}s^{g-1}R^{(g)}_{jk}\,Z=\frac s2\,\mathcal{D}_{jk}Z,\qquad
+\mathcal{D}_{jk}=D_jD_k+\cF^{(1)}_jD_k+\cF^{(1)}_kD_j+\cF^{(1)}_j\cF^{(1)}_k+D_j\cF^{(1)}_k,
+\end{equation}
+and since $Z$ does not depend on $K_i$ the $K$-extractions $L_v$ of Section~\ref{sec:ring} commute with the multiplication
+by $Z$. The six equations become linear in $Z$:
+\begin{equation}\label{eq:Zlin}
+\frac{\partial Z_n}{\partial v}=\frac12\,L_v\big[\mathcal{D}_{jk}Z_{n-1}\big],\qquad v\in\{S^{11},S^{12},S^{22},S^1,S^2,S\},
+\end{equation}
+with $L_{S^{jk}}=[K^0]$ of the $(jk)$ component ($\times2$ for $S^{12}$), $L_{S^j}=-[K_j]$ of the $(jj)$ component and
+$L_S=2[K_1^2]$ of the $(11)$ component. The genus-one data enter only through
+$\cF^{(1)}_k=\beta K_k+\frac12C_{kmn}S^{mn}+f^{(1)}_k$, $\beta=1-\chi/24=\frac{47}2$.
+
+\paragraph{The $S$-equation.} The $K_1^2$ terms of $\mathcal{D}_{11}Z_m$ come from $D_1D_1$ ($w^2-w$ with $w=-2m$, using
+$\theta_1K_1=K_1^2+\dots$ and $\Gamma^1_{11}=2K_1+\dots$), from $2\cF^{(1)}_1D_1$ ($2\beta w$), from $(\cF^{(1)}_1)^2$ ($\beta^2$) and
+from $D_1\cF^{(1)}_1$ ($-\beta$). Hence
+\begin{equation}
+\frac{\partial Z_n}{\partial S}=K(n-1)\,Z_{n-1},\qquad K(m)=(2m-\beta)(2m-\beta+1)=\frac{(4m-47)(4m-45)}4,
+\end{equation}
+the two-parameter analogue of the constant $K(m)$ of the one-parameter reduced recursion~\cite{CYCLOPS:reduced} (there $\frac12(2m+b_1)(2m+b_1+1)$ with
+$b_1=-\beta$; the factor $\frac12$ is the normalization of $v_3$). Therefore
+\begin{equation}
+Z_n=\sum_{j=0}^n\frac{S^j}{j!}K(n-1)\cdots K(n-j)\,\bar Z_{n-j},\qquad \bar Z_n=Z_n\big|_{S=0},
+\end{equation}
+and the reduced coefficients $\bar Z_n\in\Q(z)[S^{11},S^{12},S^{22},S^1,S^2]$ determine everything.
+
+\paragraph{Reduction to $S=0$.} $\theta_iS$ does not contain $S$, and $\theta_iS^j$ is linear in $S$; so
+$(\theta_i\theta_jf)|_{S=0}$ only involves $f$ modulo $S^3$. The five equations \eqref{eq:Zlin} with $v\ne S$, restricted to
+$S=0$, therefore close on the reduced coefficients:
+\begin{equation}
+\frac{\partial\bar Z_n}{\partial v}=\frac12\,L_v\big[\mathcal{D}_{jk}\tilde Z_{n-1}\big]\Big|_{S=0},\qquad
+\tilde Z_m=\bar Z_m+S\,K(m-1)\bar Z_{m-1}+\frac{S^2}2K(m-1)K(m-2)\,\bar Z_{m-2}.
+\end{equation}
+They are integrated as in Section~\ref{sec:ring}. The $S$-equation at $S=0$ ($\partial_S$-source equal to $K(n-1)\bar Z_{n-1}$),
+the redundant $K$-components and integrability are checked at every genus. The integration constant is the pure-$z$ part
+of $Z_n$, $[s^n]\exp\sum_hs^{h-1}f^{(h)}$, since $P^{(h)}$ has no pure-$z$ term:
+$\bar Z_n=(\text{integral})+[s^n]\exp\big(\sum_{h=2}^ns^{h-1}f^{(h)}\big)+f^{(n+1)}$. The amplitude follows from
+$\hat P_n=Z_n-\sum_{k<n}\frac kn\hat P_kZ_{n-k}$, $\hat P_n=\cF^{(n+1)}$, so that $P^{(g)}=\hat P_{g-1}-f^{(g)}$ is exactly
+the particular solution of Section~\ref{sec:ring} and the ansatz for $f^{(g)}$ is unchanged.
+
+\paragraph{Size and checks.} $\bar Z_1,\dots,\bar Z_5$ have 28, 188, 728, 2100, 5016 terms, against 28, 216, 944, 3044 for
+$P^{(2)},\dots,P^{(5)}$. Reconstructing $P^{(g)}$ from $\bar Z_0,\dots,\bar Z_{g-1}$ reproduces the polynomial of the full
+recursion exactly for $g\le5$, and the series at the large complex structure point and all GV invariants agree (script
+\texttt{check\_reduced.py}). The recursion itself takes 7.2\,s at genus 5 (full recursion: 12\,s) and 35\,s at genus 6.
+
+\subsection{Local evaluation}
+The boundary conditions need $P^{(g)}$ only as a local series at each point. There we evaluate the $\bar Z_k$ (cached per point,
+so that each genus evaluates only $\bar Z_{g-1}$), form the $Z_k$ with the series of $S$, and $\hat P_{g-1}$ by the recursion
+above, at the cost of $O(g^2)$ series products. Three changes make the evaluation of a ring polynomial
+$\sum_kc_k(z)\,g^k$ itself faster:
+\begin{itemize}
+\item terms are grouped by the denominator $\Delta_1^{e_1}\Delta_2^{e_2}$ of $c_k$, so that its series multiplies each group once;
+\item within a group the generator dependence is evaluated by a nested Horner scheme, one series product per node of the exponent
+tree instead of one per generator factor of every term;
+\item bivariate truncated Laurent series are packed by Kronecker substitution, $\sum_{j,i<n_a}c_{ji}a^ib^{v+j}\mapsto
+\sum c_{ji}x^{i+j(2n_a-1)}$, stored as an integer polynomial and a common denominator, so that a product is one FLINT
+polynomial product, followed by discarding $a^i$, $i\ge n_a$ (previously about $L^2/2$ products of polynomials in $a$ for $L$
+orders in $b$);
+\item in all our charts $z_1=b^{p}A(a)$ and $z_2=b^{t}(B_0(a)+bB_1(a))$ exactly, so the numerators $N_k(z_1,z_2)$ are evaluated
+exactly in $b$ by products of polynomials in $a$ only.
+\end{itemize}
+Absolute precisions are tracked exactly, with the rules of the series class (coefficients beyond the precision cannot be read).
+At all points, including $D_{(1,-3)}$ at the genus-5 orders, the series agree coefficient by coefficient with the term-by-term
+evaluation, with the same precision. The reduced assembly also agrees there with the direct evaluation of $P^{(g)}$, $g\le5$.
+
+\subsection{Timings}
+At $D_{(1,-3)}$ with the expansion orders of Section~\ref{sec:g45} ($24\times84$, of which 14 orders in $a$ survive), the local
+series of $P^{(g)}$ takes (single core, seconds):
+\begin{center}\begin{tabular}{lrrrr}\toprule
+$g$ & 2 & 3 & 4 & 5\\\midrule
+term by term, $P^{(g)}$ (Sections~\ref{sec:bc}, \ref{sec:g45}) & 15 & 178 & 993 & 3680\\
+fast evaluation of $P^{(g)}$ & 1.0 & 8.1 & 38.7 & 137.5\\
+reduced: $\bar Z_{g-1}$, then assembly & 1.2 & 7.0 & 29.9 & 100.0\\\bottomrule
+\end{tabular}\end{center}
+The fast evaluation gains a factor 15--27, and the reduction a further factor 1.3--1.4 at genus 4 and 5, from the smaller
+number of terms. Each packed product now costs about 20\,ms of FLINT arithmetic on integers of about 5000 bits; the rational
+coefficients of the local Frobenius solutions, not the number of operations, set the cost.
+
+The $b$-order 84 at $D_{(1,-3)}$ was more than needed, with either evaluation: the final series of $P^{(g)}$ is known to
+$b^{69},b^{63},b^{57},b^{51}$ for $g=2,\dots,5$, while the regularity rows only use $b^{-3(g-1)},\dots,b^{-1}$. With order
+$10+6g_{\max}=40$ the solution is unchanged, and the point is built in 100\,s instead of 280\,s.
+
+The complete computation, genus 2 to 5 with gap, regularity, constant map and involution at every genus and no enumerative
+input (\texttt{reduced\_run.py}, \texttt{reduced\_X18.json}), compares as follows with the previous pipeline (\texttt{genus5.py},
+then the involution rows of \texttt{genus5\_solve.py}):
+\begin{center}\begin{tabular}{lrrr}\toprule
+& previous & reduced + fast & reduced + fast,\\
+& & (same orders) & $b$-order 40 at $D_{(1,-3)}$\\\midrule
+boundary points and involution charts & 274 & 287 & 111\\
+genus 2 & 17 & 2.3 & 1.3\\
+genus 3 & 191 & 12.4 & 6.6\\
+genus 4 & 1049$^a$ & 52.3 & 28.2\\
+genus 5 & 4540$^b$ & 170 & 94.1\\\midrule
+total & 6071 & 526 & 242\\\bottomrule
+\end{tabular}\end{center}
+{\small $^a$ without the involution rows (\texttt{genus5.py} fixed genus 4 with vanishing invariants); $^b$ 14\,s for the
+recursion, 3878\,s for the gap and regularity blocks, 627\,s for the involution rows at two pairs, 21\,s for the solve.}
+
+At genus 5 and $b$-order 40 the 94\,s split into 7.2\,s for the recursion, 10\,s per conifold divisor, 18.8\,s at $D_{(1,-3)}$,
+1.7\,s at $D_{(-1,0)}$, 20 and 24\,s for the involution rows at the two pairs of points, and 1.1\,s for the exact solve. In all
+runs $f^{(2)},\dots,f^{(5)}$ coincide with those of Sections~\ref{sec:results} and \ref{sec:g45} coefficient by coefficient, and so
+do all invariants. Building the boundary points is now the largest single cost: at $D_{(1,-3)}$ most of it is the exact row
+reduction that produces the local Frobenius solutions (150\,s at order $24\times84$).
+
+\section{A conjectural genus bound}\label{sec:gbound}
+For one-parameter models the vanishing $\GV^{(g)}_d=0$ for $g>1+\frac d2+\frac{d^2}{2H^3}$ follows from the Hodge index
+theorem on a hyperplane section containing the curve. For $X_{18}$ this naive transcription with $H=J_1$,
+$g\le1+\frac{d_1}2+\frac{d_1^2}{18}$, fails: it misses the local $\PP^2$ curves inside the section $E$, on which $J_1$ is
+trivial. The elliptic fibration gives the right analogue. It generalizes the remarks on base degrees one and two
+in Section~\ref{sec:bc}.
+
+The geometry of curves in $X_{18}$ was analysed by Huang, Katz and Klemm~\cite{Huang:2015sta}, in their section on
+Gopakumar--Vafa invariants from geometry. A curve of degree $(d_1,d_2)$ lies in $\pi^{-1}(D)$ for a plane curve $D$ of
+degree at most $d_2$. For irreducible curves with $d_1>0$ they prove
+$g\le d_1d_2-\frac12(3d_2^2-d_2-2)$, with equality if and only if $C\subset\pi^{-1}(\ell)$ for a line $\ell$, in which
+case the curves form a projective bundle over $\PP^2$. They also note that reducible and non-reduced curves matter for
+$d_2\ge2$. Empirically, from their tables, the top genus is $d_1$ at base degree one, and at base degree two it is
+$d_1$ for $d_1\le4$ and $6,8$ for $d_1=5,6$. The bound below should be read as a reformulation and extension of their
+analysis: their line case is our branch $a=d_2$, and the other branches, which include reducible configurations,
+dominate at small fiber degree. We only realized the overlap after formulating \eqref{eq:gmax}.
+
+Let $C$ be a curve of class $\beta=d_1h+d_2l$ with $d_2\ge1$. Its image under $\pi$ is a plane curve $B$ of degree $b$,
+covered $a$ times, so $d_2=ab$. The curve lies in the elliptic surface $S=\pi^{-1}(B)$, which has $\chi(\mathcal O_S)=3b$
+(there are $36b$ singular fibers) and $K_S=b^2F$. With $\sigma=E|_S$ one has $\sigma^2=-3b$, $\sigma\cdot F=1$ and
+$F^2=0$, and $C=a\sigma+d_1F+C_\perp$ with $C_\perp$ orthogonal to $\sigma$ and $F$. The Hodge index theorem on $S$
+gives $C_\perp^2\le0$, and adjunction gives $2g-2\le C^2+K_S\cdot C=-3a^2b+2ad_1+ab^2$. This motivates
+\begin{equation}\label{eq:gmax}
+g_{\max}(d_1,d_2)=\max_{a\mid d_2}\Bigl[1+a\,d_1+\frac{a\,b\,(b-3a)}2\Bigr],\quad b=\frac{d_2}a,\qquad
+g_{\max}(d_1,0)=1\,,
+\end{equation}
+\begin{conjecture}\label{conj:gmax}
+$\GV^{(g)}_\beta=0$ for $g>g_{\max}(\beta)$.
+\end{conjecture}
+
+Special cases:
+\begin{itemize}
+\item $d_1=0$ gives the plane-curve genus $\frac{(d_2-1)(d_2-2)}2$ of local $\PP^2$.
+\item $a=1$ (sections over a degree-$b$ curve) gives $1+d_1+\frac{d_2(d_2-3)}2$.
+\item For large $d_1$ the multisections over a line ($a=d_2$, $b=1$) dominate, with $g=1+d_2d_1-\frac{d_2(3d_2-1)}2$.
+This is the HKK bound for irreducible curves~\cite{Huang:2015sta}.
+\end{itemize}
+
+\paragraph{Evidence.} Table~\ref{tab:gmax} compares \eqref{eq:gmax} with the GV tables of Section~\ref{sec:results}:
+\begin{itemize}
+\item The maximal non-zero genus agrees with $g_{\max}$ for every class where the tables fix it (genus $\le5$), including
+the jump at $(5,2)$. There the bisections over a line ($a=2$) give $g_{\max}=6$, where the sections over a conic give 5.
+This reproduces the top genera $d_1$ and $\max(d_1,2d_1-4)$ at base degrees one and two observed by HKK.
+\item In the remaining classes $\GV^{(6)}_\beta\neq0$, consistent with $g_{\max}\ge6$.
+\item The tables also obey the vanishing assumption of HKQ: once $\GV^{(g)}_\beta=0$, $\GV^{(g')}_\beta=0$ for all $g'>g$.
+\end{itemize}
+
+\paragraph{Top-genus invariants (Katz--Klemm--Vafa).} When the curves of top genus form a smooth family $\mathcal M$,
+the top-genus invariant is $\GV^{(g_{\max})}_\beta=(-1)^{\dim\mathcal M}e(\mathcal M)$~\cite{Katz:1999xq}:
+\begin{itemize}
+\item \emph{Fiber classes:} $\mathcal M=\PP^2$ gives $\GV^{(1)}_{(d,0)}=3$.
+\item \emph{Local $\PP^2$:} $\GV^{(1)}_{(0,3)}=-10$, $\GV^{(3)}_{(0,4)}=15$.
+\item \emph{Base degree one:} $\mathcal M$ is a $\PP^{d_1}=|\sigma+d_1F|$ bundle over the dual plane of lines, which gives
+$\GV^{(d_1)}_{(d_1,1)}=(-1)^{d_1}\,3(d_1+1)$, verified for $d_1=1,\dots,6$. This is the projective-bundle description
+and top-genus formula of HKK~\cite{Huang:2015sta}.
+\item \emph{Bisections over a line:} $|2\sigma+5F|$ on $\pi^{-1}(\ell)$ has $\chi=3+\frac{(8-2)}2=6$, so it is a $\PP^5$
+bundle over $\PP^2$, and $\GV^{(6)}_{(5,2)}=(-1)^7\cdot18=-18$, as in the table.
+\item For $b\ge2$ the family of base curves contains singular curves, and the top-genus values (e.g.\ $15,-36,66,-132$ for
+$\beta=(d_1,2)$, $d_1=1,\dots,4$) are not given by this naive product.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|cccccccc}
+$d_1\backslash d_2$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\hline
+$0$ &  & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{3}$ & $6$ & $10$ & $15$ \\
+$1$ & $\mathbf{1}$ & $\mathbf{1}$ & $\mathbf{1}$ & $\mathbf{2}$ & $\mathbf{4}$ & $7$ & $11$ & $16$ \\
+$2$ & $\mathbf{1}$ & $\mathbf{2}$ & $\mathbf{2}$ & $\mathbf{3}$ & $\mathbf{5}$ & $8$ & $12$ & $17$ \\
+$3$ & $\mathbf{1}$ & $\mathbf{3}$ & $\mathbf{3}$ & $\mathbf{4}$ & $6$ & $9$ & $13$ & $18$ \\
+$4$ & $\mathbf{1}$ & $\mathbf{4}$ & $\mathbf{4}$ & $\mathbf{5}$ & $7$ & $10$ & $14$ & $19$ \\
+$5$ & $\mathbf{1}$ & $\mathbf{5}$ & $6$ & $6$ & $8$ & $11$ & $15$ & $20$ \\
+$6$ & $\mathbf{1}$ & $6$ & $8$ & $7$ & $9$ & $12$ & $16$ & $21$ \\
+$7$ & $\mathbf{1}$ & $7$ & $10$ & $10$ & $10$ & $13$ & $17$ & $22$ \\
+\end{tabular}
+\caption{The conjectured maximal genus \eqref{eq:gmax}. Bold: the tables (genus $\le6$) show $\GV^{(g_{\max})}_\beta\neq0$
+and $\GV^{(g)}_\beta=0$ for $g_{\max}<g\le6$. Roman: $g_{\max}\ge6$ and $\GV^{(6)}_\beta\neq0$, as predicted.
+Check script: \texttt{code/two-parameter/x18-elliptic/genus\_bound.py}.}
+\label{tab:gmax}
+\end{table}
+Beyond the present tables, \eqref{eq:gmax} predicts vanishing invariants that can serve as boundary conditions at
+genus $\ge7$. Examples are $\GV^{(g)}_{(d_1,1)}=0$ for $g>d_1$, and $\GV^{(g)}_{(d_1,2)}=0$ for $g>\max(d_1,2d_1-4)$.
+
+\section{Comparison with Huang--Katz--Klemm}\label{sec:hkk}
+\paragraph{Conifold behaviour.} HKK~\cite{Huang:2015sta} impose the gap at the point $(z_1,z_2)=(0,-\frac1{27})$ of
+$\Delta_2=1+27z_2$. With $t_c=X_1/X_0=z_2+\frac1{27}+\dots$ they find
+\begin{equation}
+X_0^{2g-2}\cF^{(g)}=\frac{B_{2g}}{4g(g-1)\,3^{5(g-1)}}\,\frac1{t_c^{2g-2}}+O(t_c^0)\,.
+\end{equation}
+Our charts on $D_2$ use $b=\Delta_2=27\,(z_2+\frac1{27})$ (Section~\ref{sec:gap}), so $t_c^{\rm here}=27\,t_c^{\rm HKK}$
+at leading order. Our gap coefficient $c_g\nu^{g-1}$, with $c_g=|B_{2g}|/(4g(g-1))$ and $\nu_{D_2}=-3$ from the
+integral periods (Section~\ref{sec:norm}), becomes $(-1)^{g-1}|B_{2g}|\,3^{-5(g-1)}/(4g(g-1))$. Since
+$B_{2g}=(-1)^{g+1}|B_{2g}|$, this coincides with the HKK coefficient for all $g$. Our value
+$\nu_{D_1}=+3=-\nu_{D_2}$ is what the involution requires: $I$ exchanges $D_1$ and $D_2$ and acts by
+$(-1)^{g-1}$ on $\cF^{(g)}$.
+
+HKK impose the gap at a single point only after fiber modularity has been used. The remaining ambiguity is then
+polynomial and regular on both conifold divisors, so further gap points give nothing new. In our purely B-model
+approach the gap at generic points of both divisors is a strong condition. Together with regularity at $D_{(1,-3)}$
+and $D_{(-1,0)}$ and the constant map, it leaves one parameter at genus 4, 5 and 6, which the involution fixes. HKK find
+$0,1,1,1,1,2$ free parameters for $g=2,\dots,7$ after fiber modularity and gap, which the constant map and the
+vanishing of $\GV^{(g)}_{(d,0)}$ for $g\ge2$ then remove. The two counts are compatible.
+
+\paragraph{Top genus.} The HKK bound for irreducible curves and their top-genus invariants at base degree one are
+the branch $a=d_B$ of \eqref{eq:gmax} (Section~\ref{sec:gbound}).
+
+\paragraph{How far one can go.} Combining the B-model conditions with the Jacobi forms
+$Z_{d_B}=\varphi_{d_B}/(\eta^{36d_B}\prod_{s=1}^{d_B}\varphi_{-2,1}(\tau,s\lambda))$, HKK argue as follows:
+\begin{itemize}
+\item after the gap and the involution, the ambiguity at genus $g$ involves base degrees up to about $(g-1)/9$, so
+Jacobi forms up to base degree $d_B$ fix the B-model ambiguity up to genus $9(d_B+1)$;
+\item conversely, fixing $\varphi_{d_B}$ requires data at genus $\ge\frac12d_B(d_B-3)+1$;
+\item the bootstrap therefore continues while $9(d_B+1)\ge\frac12(d_B+1)(d_B-2)+1$, that is up to $d_B=20$ and genus
+$9\cdot21=189$, assuming the conditions remain independent (checked by HKK for $d_B\le5$, $g\le8$). The B-model
+conditions alone reach genus 9.
+\end{itemize}
+Our checks support the ingredients of this estimate:
+\begin{itemize}
+\item the base-degree-one form $\varphi_1=-E_4(31E_4^3+113E_6^2)/48$ (weight 16) reproduces all our base-degree-one
+invariants up to genus 6;
+\item at base degree two, the HKK denominator $\varphi_{-2,1}(\tau,\lambda)\varphi_{-2,1}(\tau,2\lambda)$ with a
+numerator of weight 32 and index 4 (17 coefficients) fits all 112 base-degree-two invariants of our tables. Genus 0
+to 4 fix it; genus 5 and 6 are checks;
+\item the Castelnuovo vanishing that HKK need to bound the size of $\varphi_{d_B}$ is supplied by \eqref{eq:gmax}.
+\end{itemize}
+The weak points are the independence of the conditions at large base degree, and the vanishing assumptions. A
+vanishing rule of the CKS type for a genus-one fibration with a 2-section fails at genus 8, so every vanishing used
+should be justified by a geometric bound such as \eqref{eq:gmax}. With the present code a realistic next target is
+genus 10 to 15 for all classes, using the Jacobi forms at $d_B\le2$ (available) and $d_B=3$.
+
+\section{Comparison of formalisms and outlook}\label{sec:outlook}
+\paragraph{Polynomial rings.} The one-parameter reduced recursion~\cite{CYCLOPS:reduced} uses the generators $(u,v_1,v_2,v_3)$ of
+Yamaguchi--Yau and Hosono--Konishi, built from the periods and their derivatives, with the PF operator fixing all holomorphic
+functions. In two moduli the natural analogue is the Alim--L\"ange ring with tilded generators, which removes the $K_i$,
+together with a gauge for $s,h$. ASYZ's gauge makes all $h$'s polynomial; we followed it so that $P^{(g)}$ and $f^{(g)}$
+could be compared term by term. Any other gauge differs by holomorphic shifts of the propagators, which only move terms
+between $P^{(g)}$ and $f^{(g)}$. Two practical points: $\hat C_{1jk}$ is degenerate here, so $S^{ij}$ must be built from
+$\hat C_{2jk}$; and $P^{(g)}$ has 216 terms at genus 3 and 944 at genus 4. The recursion itself remains cheap; the cost is in
+the local expansions at the boundary.
+\paragraph{Modular structure (HKK).} For elliptic fibrations the expansion in the base degree has coefficients that are
+quasi-modular in the fiber (ASYZ Section~4.4; HKK). The Jacobi-form ansatz of HKK fixes each base degree from vanishing GV
+invariants, independently of the B-model boundary conditions used here. At base degree one it is already a closed formula,
+which we used as a check. The two approaches are complementary: direct integration is global in the base degree but limited in
+genus by the boundary data; the modular approach is unlimited in genus but needs one ansatz per base degree.
+\paragraph{Beyond genus 3.} ASYZ expected the boundary conditions to fail beyond genus 3. They do, but only by one
+parameter at genus 4, 5 and 6, which the involution symmetry fixes (Section~\ref{sec:g45}). HKK reached genus 9 with the involution and the gap,
+so with the regularity conditions added this route should go further. The local expansion at $D_{(1,-3)}$, which took an
+hour at genus 5, now takes 20\,s (Section~\ref{sec:reduced}), so higher genus is a matter of the counting, not of the cost.
+At genus 7 the ansatz has 1104 monomials, of which 313 are $I$-symmetric; the expansion orders must grow with $g$
+(Section~\ref{sec:g6}).
+\paragraph{Next steps.} The machinery (exact D-module, local Frobenius analysis at generic points of any divisor, Lagrangian
+frames from $Q$, orbifold frames with fractional exponents) does not use special features of $X_{18}$ beyond the PF system, the
+Yukawa normalization and a gauge for the ring. It applies to other two-parameter hypersurfaces such as $X_8(1,1,2,2,2)$ and
+$X_{12}(1,1,2,2,6)$, and to genus-one fibrations.
+
+\section{Corrections to the literature}\label{sec:errata}
+For ASYZ~\cite{Alim:2012ss} (version 3 of the arXiv source):
+\begin{enumerate}
+\item The GV tables of Appendix~C are labelled $d_1\backslash d_2$, but the rows are the base degree $d_2$ and the columns
+the fiber degree $d_1$ (row $d_2=0$ contains the fiber multiples 540, column $d_1=0$ the local $\PP^2$ numbers).
+\item The genus-one table lists the BCOV/CFKM numbers $d_\beta$, not GV invariants (Section~\ref{sec:g1}).
+\item $h^{22}_1=-60z_1(1+27z_2)$, not $-60z_1(1-27z_2)$.
+\item Appendix~B omits the constant terms of $f^{(2)},f^{(3)}$ (relative to the $P^{(g)}$ without constant term); one
+monomial of $f^{(3)}$ is printed as $z_2^9\zb_1^{12}$ for $\zb_2^9\zb_1^{12}$.
+\item Section~4.2: $\Delta_1=(1-\zb_1)^3+\zb_1^3\zb_2$ (printed $(1-\zb_1)^3-\zb_1^2\zb_2$), and $I(\Delta_2)=\Delta_1/\Delta_3^3$ (printed
+$\Delta_3^2$). The basis $w(z)$ of Section~2.2 and Appendix~A should read $(1,\theta_1,\theta_2,\theta_2^2,\theta_1\theta_2,\theta_1\theta_2^2)$, since
+$\theta_1^2$ and $\theta_1^2\theta_2$ are reducible.
+\item The genus-one coefficients $s_i,r_a$ of Section~4.3 (see above).
+\item Section~4.3 attributes the bound $3d_2-d_1\le3(2g-2)$ to regularity at $D_{(1,-1)}$. By power counting it is the
+pole order along the ray $(1,-3)$; along $D_{(1,-1)}$ the order is $d_1-d_2+2g-2$. This is a remark rather than an error, since
+the conditions at the two loci could be related through the resolution.
+\end{enumerate}
+We found no discrepancy with CFKM. Their Tables~7.1 and 7.2 are reproduced exactly, with Table~7.2 in their stated convention.
+Nor did we find any with the HKK tables (genus 0 to 6, $d_E\le6$, $d_B\le5$; $d_E\le7$ at genus 6). In the local $\PP^2$ table of Klemm--Zaslow~\cite{Klemm:1999gm}
+the genus-3, degree-7 entry is printed $-1536990$; the value is
+$-15363990$ (ASYZ Table~C.4 and ours).
+
+\appendix
+\section{GV tables}
+In all tables $\GV^{(g)}_{(d_1,d_2)}$ is in row $d_2$ (base degree, $J_2=L$) and column $d_1$ (fiber degree, $J_1=H$).
+\input{tables_X18.tex}
+\input{table_g4_X18.tex}
+\input{table_g5_X18.tex}
+\input{table_g6_X18.tex}
+
+\section*{Version history}
+\begin{itemize}
+\item 8--10 November 2026: first versions (as \texttt{elliptic\_fibration\_X18}).
+\item 29 November 2026: renamed \texttt{elliptic-fibration-x18}; reformatted as a CYCLOPS preliminary draft credited to the
+collaboration (header, abstract, provenance, common bibliography, notation $\GV^{(g)}_\beta$); new opening sentence of
+the introduction; Section~\ref{sec:reduced} and the comparison of formalisms refer to the one-parameter reduced recursion note; repository paths
+in the provenance.
+\item 30 November 2026: paths of the public repository for the data and the code.
+\end{itemize}
+
+\bibliographystyle{utphys}
+\bibliography{cyclops}
+\end{document}

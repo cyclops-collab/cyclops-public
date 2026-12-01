@@ -1,0 +1,1090 @@
+\documentclass[11pt]{article}
+\usepackage{dsfont}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+
+%---------------------------------------------------------------------
+% CYCLOPS header at the top of the first page, with the stage of the
+% document and the validation status of its results (\notestage and
+% \notestatus, defined below). The logo is taken from
+% collaboration/assets/ of the repository (or from the note's own folder);
+% if it is not found, the header is printed without it.
+%---------------------------------------------------------------------
+\newcommand{\cyclopslogo}{%
+  \IfFileExists{cyclops_mark.png}{\includegraphics[height=1.1cm]{cyclops_mark.png}}{%
+  \IfFileExists{../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../collaboration/assets/cyclops_mark.png}}{%
+  \IfFileExists{../../../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../../../collaboration/assets/cyclops_mark.png}}{}}}}
+\makeatletter
+\def\cyclops@capfirst#1#2\@nil{\MakeUppercase{#1}#2}
+\newcommand{\cyclopsheader}{%
+  \vspace*{-1.6cm}%
+  \noindent\makebox[0pt][l]{\large\sffamily The CYCLOPS collaboration}%
+  \hfill\raisebox{-0.4\height}{\cyclopslogo}\hfill
+  \makebox[0pt][r]{\large\sffamily\expandafter\cyclops@capfirst\notestage\@nil
+    \edef\cyclops@status{\notestatus}\ifx\cyclops@status\@empty\else\ $\cdot$\ \notestatus\fi}\par
+  \vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\par}
+\let\cyclops@maketitle\maketitle
+\renewcommand{\maketitle}{\cyclopsheader{\let\newpage\relax\cyclops@maketitle}}
+\makeatother
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\IZ}{\mathds{Z}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\GV}{\mathrm{GV}}
+\newcommand{\Om}{\Omega}
+\newcommand{\bOm}{\bar\Omega}
+\newcommand{\hq}{\hat q}
+\newcommand{\q}{{\rm q}}   % q-expansion variable, q = e^{2 pi i tau}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Z}{\mathbb Z}
+
+% Stage of the document and validation status of its results (internal notes only),
+% shown in the CYCLOPS header.
+\newcommand{\notestage}{preliminary draft}
+\newcommand{\notestatus}{}
+
+\title{Rank-three D4-D2-D0 invariants on the decantic threefold}
+\author{Sergei Alexandrov$^{1}$, Albrecht Klemm$^{2}$ and Boris Pioline$^{3}$\\[6pt]
+\small $^1$ Laboratoire Charles Coulomb (L2C), Universit\'e de Montpellier, CNRS, F-34095 Montpellier, France\\[2pt]
+\small $^2$ School of Mathematical and Physical Sciences, University of Sheffield,\\
+\small Sheffield S3 7RH, United Kingdom\\[2pt]
+\small $^3$ Laboratoire de Physique Th\'eorique et Hautes \'Energies (LPTHE),\\
+\small CNRS \& Sorbonne Universit\'e, 4 place Jussieu, 75005 Paris, France}
+\date{Version of 30 November 2026, 07:23 CET}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the generating function $h_3$ of D4-D2-D0 indices (rank 0 Donaldson--Thomas (DT) invariants) 
+with D4-brane charge $r=3$ on the decantic threefold $X_{10}$. 
+As predicted by S-duality, we find that it is a mock modular form of depth two,
+which is the first test of depth-two mock modularity on a compact Calabi--Yau threefold. 
+This result is achieved by deriving a wall-crossing identity for rank $-1$ DT invariants
+involving arbitrary D4-brane charge. Its extended range of validity allows us to compute
+all polar terms of the generating series. 
+Combined with a solution of the modular anomaly, which can be constructed in terms of 
+the generating functions with $r=1$ and 2, 
+Hurwitz class numbers and $SU(3)$ Vafa--Witten invariants of $\mathbb P^2$,
+this uniquely fixes $h_3$. 
+Non-polar coefficients obtained independently by wall-crossing agree with its expansion
+and provide a stringent test of the result. 
+\end{abstract}
+
+\paragraph{Provenance.}
+Claude Code and Codex were used under the direction of the authors to generalize the 
+wall-crossing formulae of~\cite{Alexandrov:2023zjb,Alexandrov:2023ltz} to arbitrary D4-brane charge, implement the Alexandrov--Bendriss ansatz~\cite{Alexandrov:2024wla} and determine the unique solution. GV invariants up to genus 105 were computed using the improved direct integration method described in~\cite{CYCLOPS:reduced}.
+ 
+\paragraph{Data availability.}
+The GV invariants of $X_{10}$ to genus 105 and the generating functions $h_1$, $h_2$ and $h_3$ are in
+\texttt{data/one-parameter/GVTables\_X10.m}; for $h_3$, this file gives the explicit formula of Section~\ref{sec:results} and the
+first 50 coefficients of each component. The code for the wall-crossing theorem, the polar terms and the mock modular $h_3$
+(\texttt{genrank.py}, \texttt{h3mock.py}, \texttt{h3mock\_B.py}, \texttt{h3table.py}), and for the relations of
+Section~\ref{sec:t} (\texttt{genrank\_38.py}, \texttt{genrank\_extend.py}, \texttt{h3\_outside.py}), with their results, is in
+\texttt{code/one-parameter/h3-x10/}. These files are in the public repository of the CYCLOPS collaboration~\cite{CYCLOPS:repo}.
+
+\newpage
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+In type IIA string theory on a Calabi--Yau (CY) threefold $X$, bound states of D4, D2 and D0-branes 
+are counted by BPS indices which coincide with the rank-zero generalized Donaldson--Thomas (DT) invariants of $X$. 
+When $X$ is lifted to M-theory, these states arise from an M5-brane wrapped on a divisor $\cD_p\in H_4(X,\IZ)$, 
+and the indices with fixed D4-brane charge $p$ are encoded in the elliptic genus of the resulting
+two-dimensional (MSW) superconformal field theory~\cite{Maldacena:1997de}. 
+Naively, S-duality of type IIB string theory then predicts that their
+generating functions $h_{p,\mu}(\tau)$ are vector-valued modular forms of weight $-\tfrac32$. 
+However, the real story is much more interesting!
+
+It turns out that the conclusion about modularity of the generating functions is true only 
+for \emph{irreducible} divisors.
+This is the case considered, for example, in the works~\cite{Gaiotto:2006wm,deBoer:2006vg,Gaiotto:2007cd,Alexandrov:2012au}.
+In more general cases, $h_{p,\mu}(\tau)$ was shown to be instead a \emph{mock} modular form, of \emph{depth}
+determined by the degree of reducibility $r$ of the divisor \cite{Alexandrov:2016tnf,Alexandrov:2018lgp}.\footnote{The adjective
+	\emph{mock} means that the function acquires an anomaly under modular transformations but of a special type
+	determined by a (set of) modular form(s), 
+	while the \emph{depth} measures ``how deep" the modular forms are hidden in the anomaly. 
+	Equivalently, it is equal to the number of iterated integrals to be applied to the modular forms
+	in order to construct a non-holomorphic \emph{modular completion} of the mock modular form.
+	In particular, the usual modular forms can be viewed as mock modular forms of depth zero,
+	while the ordinary mock modular forms \cite{Zwegers-thesis,MR2605321} have depth 1. 
+	See \cite{Alexandrov:2025sig} for a review and applications to the BPS state counting.}
+In the one parameter case $H^{1,1}(X)=1$, the case we deal with in this work, this simply means that
+for $\cD_r=rH$, where $H$ is the basis element of the Picard group, the depth is equal to $r-1$.
+
+A remarkable fact is that mock modularity is as restrictive as the usual modularity.
+Namely, once the modular anomaly is specified, both modular and mock modular forms turn out to be uniquely  
+determined by their \emph{polar terms}, those which appear in the Fourier expansion with a negative power of 
+the expansion parameter $\q=e^{2\pi i\tau}$. This fact has been used in 
+\cite{Gaiotto:2006wm,Gaiotto:2007cd,Collinucci:2008ht,VanHerck:2009ww,Alexandrov:2022pgd,Alexandrov:2023zjb,McGovern:2024kno} 
+to find generating functions $h_{1,\mu}$
+of unit D4-brane charge for several one-parameter CY threefolds.
+Later, in \cite{Alexandrov:2023ltz} first examples of mock modular generating series $h_{2,\mu}$ 
+have been constructed for compact threefolds: the octic $X_8$ and the decantic $X_{10}$. 
+However, to go to higher D4-brane charges required addressing two problems.
+
+First, one has to solve the modular anomaly equation, i.e. to find an \emph{arbitrary}
+mock modular form with the specified modular anomaly. Once this step is accomplished, 
+the actual function can differ from the solution by at most a pure modular form.
+In the one-parameter case, for $r=2$ a solution of the modular anomaly equation has been constructed in 
+\cite{Alexandrov:2022pgd} (and then used in \cite{Alexandrov:2023ltz} to find $h_{2,\mu}$ for $X_8$ and $X_{10}$), 
+and for generic $r$ it was found in \cite{Alexandrov:2024wla}.
+Its specification for $r=3$ will be described in Section \ref{sec:mock}.
+
+
+The second, and most complicated, problem is to compute the polar terms of the generating functions.
+A rigorous and systematic way to do this was developed in \cite{Alexandrov:2023zjb}. It is based 
+on wall-crossing for stable pair classes. 
+The idea is that for charges close to the Castelnuovo bound 
+there is a chamber in the space of Bridgeland stability conditions where the corresponding invariants vanish. 
+Then their value at large volume, given by the Pandharipande--Thomas (PT) invariants, can be obtained by summing over all wall-crossing contributions 
+appearing on the way from the empty chamber to the large volume \cite{Feyzbakhsh:2022ydn}.
+By imposing appropriate conditions on charges, one can ensure that the decay products contain only
+PT invariants of lower charges and rank 0 DT invariants of D4-brane charge $r'\le r$.
+Solving for rank 0 DT invariant of interest, one can express it through other invariants, 
+which in turn can be computed by other means such as MNOP formula \cite{Maulik:2003rzb,Maulik:2004txy,Pandharipande:2012re}
+and direct integration \cite{Yamaguchi:2004bt,Huang:2006hq}.
+(Direct integration computes Gopakumar--Vafa (GV) invariants and MNOP formula converts them into PT invariants.)
+In \cite{Alexandrov:2023zjb} this idea was realized and an explicit theorem was proven in the case
+where only rank 0 DT invariants of unit D4-brane charge are allowed to appear.
+Then it was extended to $r=2$ in \cite{Alexandrov:2023ltz}).
+But finding generating functions $h_{r,\mu}$ with $r\ge 3$ requires a further extension of this theorem.
+
+
+In fact, even if such an extension is found, this is not the end of the story
+because the actual computation of the polar terms may require the knowledge of GV invariants 
+of a very high genus. On the other hand, direct integration is known to stop at certain genus $g_{\rm max}$
+due to the lack of sufficient number of boundary conditions needed to fix the holomorphic ambiguity
+in the solution of the holomorphic anomaly equations for topological string free energies.
+The knowledge of each $h_{r,\mu}$ provides new boundary conditions \cite{Alexandrov:2023zjb}
+and pushed $g_{\rm max}$ to higher values, but does not remove it completely.
+In most cases, this is the main bottleneck restricting our ability to compute polar terms and 
+hence to find the generating functions $h_{r,\mu}$.
+
+In this paper we address all the above problems and find the first example of 
+generating series of MSW invariants with 3 units of D4-brane charge. Our result confirms
+the prediction of S-duality that it is a depth two mock modular form.
+This result is achieved for the decantic threefold $X_{10}$.
+This CY is the natural first candidate. First of all, it is one of the two threefolds for which $h_{2,\mu}$
+has been found, which is a necessary ingredient for all higher generating functions as it appears in the expression
+for their modular anomaly.
+Second, since for decantic $\kappa=H^3=1$, the vector-valued generating function $h_{r,\mu}$ has only $r$ components,
+the smallest possible number, and the space of vector-valued modular forms in which it lives
+has one of the smallest dimensions among the hypergeometric models~\cite{Alexandrov:2022pgd}, 
+see Table~\ref{tab:dims}.\footnote{Only $X_{6,6}$, which also has $\kappa=1$, has fewer
+polar terms, but there direct integration does not reach high enough genus to fix even $h_{2,\mu}$.}
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccc}
+\toprule
+$X$ & $\kappa$ & $r=1$ & $r=2$ & $r=3$\\\midrule
+$X_8$ & 2 & 4 & 13 & 31\\
+$X_{10}$ & 1 & 2 & 7 & 11\\
+$X_{6,6}$ & 1 & 1 & 5 & 8\\
+\bottomrule
+\end{tabular}
+\caption{Dimension of the space of vector-valued modular forms that fixes $h_r$ (number of polar terms minus number of
+constraints), from Tables~1 and~2 of~\cite{Alexandrov:2022pgd}. $X_8$ and $X_{6,6}$ are given for reference.}
+\label{tab:dims}
+\end{table}
+
+To get the generating function $h_{3,\mu}$, we combine three ingredients:
+\begin{itemize}
+\item 
+a solution of the modular anomaly equation found in \cite{Alexandrov:2024wla}, which expresses
+$h_3$ in terms of $h_1$, $h_2$, Hurwitz class numbers and $SU(3)$ Vafa--Witten invariants of $\mathbb P^2$, 
+up to a modular form fixed by the polar terms (Section~\ref{sec:mock});
+
+\item 
+an extended version of the wall-crossing theorem for PT invariants~\cite[Theorem~1]{Alexandrov:2023ltz}, 
+which allows contributions from rank-zero factors of arbitrary D4 charge 
+(Theorem~\ref{thm:genrank}, proven in Appendix~\ref{app:proof}). 
+With the GV invariants of $X_{10}$ obtained by direct integration~\cite{Huang:2006hq} to genus 95, 
+it gives ten of the eleven polar terms of $h_3$;
+
+\item 
+a further refinement of the extended wall-crossing theorem mentioned in the previous item (Lemma~\ref{lem:refined}), 
+which covers seven further relations at lower genus
+(Proposition~\ref{prop:extended}). They give the last polar term 
+and several non-polar coefficients, which test the found generating function.
+\end{itemize}
+
+
+The paper is organized as follows. In the next section we recall the definition and properties of the generating functions,
+the geometric data of $X_{10}$ and its generating functions $h_1$ and $h_2$, and describe a solution of the modular anomaly
+equation for $h_3$. In Section~\ref{sec:thm} we state the wall-crossing theorem involving MSW invariants of any given D4-brane charge
+and explain how it is used to compute these invariants. In Section~\ref{sec:fix} we compute the polar terms and determine
+$h_{3,\mu}$; the inputs and checks are collected in Section~\ref{sec:checks}. In Appendix~\ref{app:proof} we prove
+Theorem~\ref{thm:genrank} and its extensions, and in Appendix~\ref{app:second} we provide an alternative representation of
+$h_{3,\mu}$ based on a different solution of the anomaly equation from~\cite{Alexandrov:2024wla}, which is necessary to go to
+higher $r$.
+
+
+%======================================================================
+\section{Mock modularity of D4-D2-D0 invariants on the decantic}\label{sec:setting}
+%======================================================================
+The decantic threefold $X_{10}$ is a smooth degree-10 hypersurface in the weighted projective space $\mathbb P_{11125}$. It has $\mathrm{Pic}=\Z H$, $\kappa=H^3=1$, $c_2\cdot H=34$, $\chi(X)=-288$.
+A D4-D2-D0 class with D4 charge $r$ is a rank-zero class $\gamma=(0,rH,\ch_2,\ch_3)$. Its D2 charge
+$\ch_2\cdot H+\tfrac{\kappa r^2}2$ is an integer, shifted by $\kappa r$ under $\gamma\mapsto\gamma\otimes\cO(H)$, and we denote by
+$\mu\in\Z/\kappa r\Z$ its residue class. The invariant D0 charge
+\begin{equation}
+\hq_0=\ch_3-\frac{(\ch_2\cdot H)^2}{2\kappa r}+\frac{c_2\cdot H\,r}{24},\qquad \hq_0\le\hq_0^{\max}=\frac{\kappa r^3+c_2\cdot H\,r}{24}=\frac{\chi(D_r)}{24},
+\end{equation}
+is unchanged under this twist. Since $\ch_3+\tfrac{c_2\cdot H\,r}{12}=\chi(\gamma)\in\Z$ by Hirzebruch--Riemann--Roch, it takes values in
+the shifted lattice
+\begin{equation}\label{eq:q0lattice}
+\hq_0\in\hq_0^{\max}-\frac{\mu^2}{2\kappa r}+\frac{r\mu}2+\Z .
+\end{equation}
+For a (weak) stability condition $\sigma$, let $\bOm_\sigma(\gamma)\in\mathbb Q$ be the generalized DT invariant of Joyce and
+Song~\cite{Joyce:2008pc}, which counts $\sigma$-semistable objects of class $\gamma$. For $\sigma$ generic with respect to $\gamma$, it is
+related to an integer invariant $\Om_\sigma(\gamma)$ by the multicover formula
+\begin{equation}\label{eq:multicover}
+\bOm_\sigma(\gamma)=\sum_{d|\gamma}\frac{\Om_\sigma(\gamma/d)}{d^2}.
+\end{equation}
+The D4-D2-D0 (or MSW) invariants are the large volume limit $\bOm_\infty(\gamma)=\lim_{w\to\infty}\bOm_{b,w}(\gamma)$ of the invariants for
+tilt stability (Appendix~\ref{app:proof}), which count $H$-Gieseker semistable sheaves of class $\gamma$; for Picard rank one this is
+the large volume attractor point. They are invariant under $\gamma\mapsto\gamma\otimes\cO(H)$, hence depend only on $(r,\mu,\hq_0)$, and we
+set $\bOm_{r,\mu}(\hq_0)=\bOm_\infty(\gamma)$, $\Om_{r,\mu}(\hq_0)=\Om_\infty(\gamma)$. We use the generating functions of rational invariants
+\begin{equation}
+h_{r,\mu}(\tau)=\sum_{\hq_0\le\hq_0^{\max}}\bOm_{r,\mu}(\hq_0)\,\q^{-\hq_0},\qquad \q=e^{2\pi i\tau},
+\end{equation}
+which satisfy $h_{r,-\mu}=h_{r,\mu}$ (derived duality). For $X_{10}$ and $r=3$: $\hq_0^{\max}=\tfrac{27+102}{24}=\tfrac{43}8$, the
+residue classes are $\mu\in\{0,\pm1\}$, and the polar terms ($\hq_0>0$) are
+\begin{equation}\label{eq:polarlist}
+\mu=0:\ \hq_0\in\{\tfrac{43}8,\tfrac{35}8,\tfrac{27}8,\tfrac{19}8,\tfrac{11}8,\tfrac38\},\qquad
+\mu=\pm1:\ \hq_0\in\{\tfrac{113}{24},\tfrac{89}{24},\tfrac{65}{24},\tfrac{41}{24},\tfrac{17}{24}\},
+\end{equation}
+eleven in all. For $\mu=0$ and $\hq_0\in\tfrac{35}8+3\Z$ the class is a multiple of a primitive
+D4-D2-D0 class, and the integer DT invariant $\Om_3(\hq_0)$ is related to the rational
+DT invariant $\bOm_3(\hq_0)$ by the multicover formula
+$\Om_3=\bOm_3-\tfrac19\Om_1(\tfrac{\hq_0}3)$.
+
+\subsection{Abelian MSW invariants}\label{sec:h1}
+For one unit of D4-brane charge, the generating function is a weakly holomorphic modular form of weight $-\tfrac32$. It was determined
+in~\cite{Alexandrov:2023zjb} from its two polar terms, $\Om_1(\tfrac{35}{24})=3$ and $\Om_1(\tfrac{11}{24})=-575$, computed by wall-crossing:
+\begin{equation}\label{eq:h1}
+h_1=\frac{203E_4^4+445E_4E_6^2}{216\,\eta^{35}}=\q^{-\frac{35}{24}}\big(3-575\q+271955\q^2+206406410\q^3+\dots\big).
+\end{equation}
+\subsection{Rank-two MSW invariants}\label{sec:h2}
+For two units of D4-brane charge, $h_{2,\mu}$ ($\mu=0,1$) is a mock modular form of depth one~\cite{Manschot:2010sxc,Alexandrov:2012au},
+determined in~\cite{Alexandrov:2023ltz} from its seven polar terms, computed by wall-crossing:
+\begin{equation}\label{eq:h1h2}
+h_{2,\mu}=\hat h_{2,\mu}+(-1)^{\mu+1}H_{\mu+1}\,h_1^2,
+\end{equation}
+where $H_\mu=\sum_{N\equiv-\mu^2\,(4)}H(N)\q^{N/4}$ ($\mu$ mod 2) is the generating function of Hurwitz class numbers ($H(0)=-\tfrac1{12}$)~\cite{Zagier:1975}, and
+$\hat h_{2,\mu}$ is the weakly holomorphic modular form found in~\cite{Alexandrov:2023ltz},
+\begin{equation}\label{eq:h2hat}
+\begin{split}
+\hat h_{2,\mu}=\frac1{\eta^{100}}\Big[&\tfrac1{46438023168}\big(5397523E_4^{12}+70149738E_4^9E_6^2-12112656E_4^6E_6^4\\
+&\qquad-61127530E_4^3E_6^6-2307075E_6^8\big)\,\vartheta^{(2)}_\mu\\
+&+\tfrac1{1934917632}\big(-10826123E_4^{10}E_6-14574207E_4^7E_6^3+20196255E_4^4E_6^5\\
+&\qquad+5204075E_4E_6^7\big)\,D\vartheta^{(2)}_\mu\Big],
+\end{split}
+\end{equation}
+with $\vartheta^{(2)}_\mu=\sum_{k\in\mathbb Z+\mu/2}\q^{k^2}$ and $D=\q\partial_\q-\tfrac1{24}E_2$ the Serre derivative on forms of weight $\tfrac12$. Its first
+coefficients are
+\begin{equation}
+\begin{split}
+h_{2,0}&=\q^{-\frac{19}6}\big(7-1728\q+203778\q^2-13717632\q^3+\dots\big),\\
+h_{2,1}&=\q^{-\frac{35}{12}}\big(-\tfrac{21}4+1430\q-\tfrac{4344943}4\q^2+208065204\q^3+\dots\big).
+\end{split}
+\end{equation}
+
+\subsection{Modular ansatz for rank-three invariants}\label{sec:mock}
+Alexandrov and Bendriss~\cite{Alexandrov:2024wla} solved the modular anomaly equation of $h_r$~\cite{Alexandrov:2018lgp} for arbitrary
+D4 charge. After the redefinition $\tilde h_{r,\mu}=(-1)^{(r-1)\mu}h_{r,\mu-\kappa r(r-1)/2}$, their Theorem~3.1 writes $\tilde h_r$ as a
+sum of products of the modular parts $\tilde h^{(0)}_{r_i}$, $\sum_ir_i=r$, with ``anomalous coefficients'' $g^{(r_1,\dots,r_n)}$ that
+depend only on $\kappa$. For $\kappa=1$, $r=3$ one has $\tilde h_1=h_1$, $\tilde h_{2,0}=h_{2,1}$,
+$\tilde h_{2,1}=-h_{2,0}$, $\tilde h_{3,\mu}=h_{3,\mu}$ and
+\begin{equation}\label{eq:h3AB}
+h_{3,\mu}=h^{(0)}_{3,\mu}+2\,h_1\sum_{\nu=0,1}G^{(3)}_{2\mu-3\nu}\,\tilde h^{(0)}_{2,\nu}+\tfrac19\,\mathfrak g_{3,\mu}\,h_1^3 ,
+\end{equation}
+where $\tilde h^{(0)}_{2,\nu}:=\tilde h_{2,\nu}-H_\nu\,h_1^2$ is the modular part of $\tilde h_2$. The three terms correspond to the splittings $3=3$, $1+2$ (and $2+1$, hence the factor 2) and $1+1+1$:
+\begin{itemize}
+\item $g^{(1,1)}=H$ is the anomalous coefficient already responsible for the mock part of $h_2$ in \eqref{eq:h1h2};
+\item $g^{(1,2)}_{\mu,0,\nu}=G^{(3)}_{2\mu-3\nu}$, with effective index $\kappa_{12}=\tfrac12\kappa r\hat r_1\hat r_2=3$, where
+$G^{(3)}=\tfrac12\mathcal T_3[H]$ is the mock modular form of optimal growth~\cite{Dabholkar:2012nd} with shadow proportional to
+$\theta^{(3)}_x=\sum_{k\in\Z+x/6}\q^{3k^2}$~\cite[(4.2), (4.10), (D.24)]{Alexandrov:2024wla}:
+\begin{equation}
+G^{(3)}_x=\tfrac12\!\!\sum_{N\equiv-x^2\,(12)}\!\!H(N)\,\q^{N/12}+\tfrac32\,\delta_{3|x}\!\!\sum_{N\equiv-(x/3)^2\,(4)}\!\!H(N)\,\q^{3N/4};
+\end{equation}
+\item $g^{(1,1,1)}_\mu=\tfrac19\mathfrak g_{3,\mu}$, with $\mathfrak g_{3,\mu}=\eta^9h^{\rm VW}_{3,\mu}$ the generating function of
+$SU(3)$ Vafa--Witten invariants of $\mathbb P^2$, which satisfies the same anomaly equation up to factors $3^{n-1}$~\cite[(4.23)]{Alexandrov:2024wla}.
+We use the explicit expressions (A.2)--(A.4) of Manschot~\cite{Manschot:2017xcr}, reproduced in~\cite[(H.6), (H.7)]{Alexandrov:2024wla}.\footnote{Eq.~(H.6)
+of~\cite{Alexandrov:2024wla} (arXiv v3) misprints the third term of $S_2(A,B;\q)$ as $4/\big((1-\q^A)(1-\q^B)^2\big)$; the correct term, as in
+eq.~(A.2) of~\cite{Manschot:2017xcr}, is $4/\big((1-\q^A)^2(1-\q^B)^2\big)$. With the misprint, $\mathfrak g_{3,1}=\q^{-1/3}(3\q^2+11\q^3+48\q^4-59\q^5+\dots)$
+instead of $\q^{-1/3}(3\q^2+15\q^3+36\q^4+69\q^5+\dots)$, and the resulting $h_3$ has non-integral $\Om_3$ already at $\hq_0=-\tfrac58$. } With it, $\mathfrak g_{3,\mu}$
+reproduces the 15 coefficients of Table~1 of~\cite{Manschot:2017xcr}, and
+\begin{equation}\begin{split}
+\eta^{-9}\mathfrak g_{3,0}=\q^{-\frac38}\big(\tfrac19+\tfrac{55}3\q^3+216\q^4+1512\q^5+\dots\big),\\
+\eta^{-9}\mathfrak g_{3,1}=\q^{-\frac{17}{24}}\big(3\q^2+42\q^3+333\q^4+1968\q^5+\dots\big).
+\end{split}\end{equation}
+\end{itemize}
+
+Figure~\ref{fig:trees} summarizes the structure of \eqref{eq:h3AB}. Each term corresponds to a splitting of the D4 charge
+$r=3$ into charges $r_i$. The term is the product of the modular parts $\tilde h^{(0)}_{r_i}$ of the constituents, namely $h_1$ for $r_i=1$
+and $\tilde h^{(0)}_{2,\nu}$ (which equals $\pm\hat h_2$) for $r_i=2$, times an anomalous coefficient that depends only on the splitting.
+The anomalous coefficients are mock modular forms whose shadows cancel the modular anomaly of $h_3$, so that the only freedom left is the
+weakly holomorphic modular form $h^{(0)}_3$. Alexandrov and Bendriss also give a second solution, based on indefinite theta
+series~\cite[Section~5]{Alexandrov:2024wla}; it changes the anomalous coefficients and the modular part, but not $h_3$
+(Appendix~\ref{app:second}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  root/.style={draw, rounded corners, thick, minimum width=9mm, minimum height=6mm, fill=blue!8},
+  leaf/.style={draw, rounded corners, minimum height=6mm, fill=orange!12},
+  lab/.style={font=\small, midway, fill=white, inner sep=1.5pt},
+  every node/.style={font=\small}]
+% splitting 3 = 3
+\node[root] (a) at (0,0) {$3$};
+\node[leaf] (a1) at (0,-2) {$h^{(0)}_{3,\mu}$};
+\draw[thick] (a) -- (a1);
+\node[align=center, text width=4.2cm] at (0,-3.2) {modular,\\ fixed by 11 polar terms};
+% splitting 3 = 1+2
+\node[root] (b) at (5,0) {$3$};
+\node[leaf] (b1) at (3.9,-2) {$h_1$};
+\node[leaf] (b2) at (6.1,-2) {$\tilde h^{(0)}_{2,\nu}$};
+\draw[thick] (b) -- (b1); \draw[thick] (b) -- (b2);
+\node[fill=white, inner sep=1pt] at (5,-0.95) {$2\,G^{(3)}_{2\mu-3\nu}$};
+\node[align=center, text width=4.2cm] at (5,-3.2) {$G^{(3)}$: mock modular,\\ depth one};
+% splitting 3 = 1+1+1
+\node[root] (c) at (10.5,0) {$3$};
+\node[leaf] (c1) at (9.4,-2) {$h_1$};
+\node[leaf] (c2) at (10.5,-2) {$h_1$};
+\node[leaf] (c3) at (11.6,-2) {$h_1$};
+\draw[thick] (c) -- (c1); \draw[thick] (c) -- (c2); \draw[thick] (c) -- (c3);
+\node[fill=white, inner sep=1pt] at (10.5,-0.95) {$\tfrac19\,\mathfrak g_{3,\mu}$};
+\node[align=center, text width=4.2cm] at (10.5,-3.2) {$\mathfrak g_3$: mock modular,\\ depth two};
+% plus signs
+\node at (2.4,-1) {\large $+$};
+\node at (8.1,-1) {\large $+$};
+\node at (-1.6,-1) {\large $h_{3,\mu}\;=$};
+\end{tikzpicture}
+\caption{Structure of the solution~\eqref{eq:h3AB} of the modular anomaly equation~\cite{Alexandrov:2024wla}. Each tree is a splitting of
+the D4 charge $r=3$. The leaves are the modular parts of the constituents with D4 charge $r_i$, and the label on the vertex is the
+anomalous coefficient $g^{(r_1,\dots,r_n)}$ attached to the splitting. The coefficient $G^{(3)}$, for the splittings $1+2$ and $2+1$,
+is a mock modular form of depth one and index 3; the coefficient $\mathfrak g_3$, the generating function of $SU(3)$ Vafa--Witten
+invariants of $\mathbb P^2$, is mock modular of depth two. Only the first term, with a single leaf, is a genuine modular form; it is
+fixed by its polar terms.}
+\label{fig:trees}
+\end{figure}
+
+\paragraph{The modular part.} $h^{(0)}_{3,\mu}$ is a weakly holomorphic vector-valued modular form of weight $-\tfrac32$ with the multiplier
+system of $h_3$~\cite[(2.6)]{Alexandrov:2024wla}, symmetric under $\mu\to-\mu$. Let us introduce the weight $\tfrac32$ theta series
+\begin{equation}
+\vartheta_\mu=-i\!\!\sum_{n\in\Z+\frac32+\frac\mu3}\!\!e^{9\pi in}\,n\,\q^{3n^2/2},\qquad \vartheta_0=\eta(3\tau)^3,\quad
+\vartheta_{\pm1}=-\tfrac16\big(\q^{\frac1{24}}+5\q^{\frac{25}{24}}-7\q^{\frac{49}{24}}-11\q^{\frac{121}{24}}+\dots\big).
+\end{equation}
+Then $\eta^{-138}\vartheta_\mu$ has the multiplier system of $h_3$ (we checked the $S$-transformation numerically), and the
+Wronskian $\vartheta_0D\vartheta_1-\vartheta_1D\vartheta_0=\tfrac1{18}\eta^{10}$ does not vanish on the upper half-plane. Hence every such
+form is
+\begin{equation}\label{eq:h0}
+h^{(0)}_{3,\mu}=\eta^{-138}\big(A(E_4,E_6)\,\vartheta_\mu+B(E_4,E_6)\,D\vartheta_\mu\big),
+\end{equation}
+with $D$ the Serre derivative and $A$, $B$ of weights 66 and 64, i.e.\ $6+6$ parameters. The absence of a term $\q^{-137/24}$ beyond the
+Bogomolov bound removes one; the remaining 11 are in bijection with the polar terms \eqref{eq:polarlist}. Modularity therefore imposes no
+relation among the polar terms, and $h_3$ is uniquely determined by its eleven polar terms.
+
+%======================================================================
+\section{A higher rank version of the wall-crossing theorem}\label{sec:thm}
+%======================================================================
+In this section, we extend Theorem~1 of~\cite[App.~A]{Alexandrov:2023ltz} to allow contributions from rank-zero factors of arbitrary D4
+charge $r$, with an enlarged range of validity. Its proof, which follows the structure of the proof in~\cite[App.~A]{Alexandrov:2023ltz}, is given in
+Appendix~\ref{app:proof}. It relies on the inputs (I1)--(I6) listed there (the BMT inequality, the constraints of Lemma~1 of~\cite{Alexandrov:2023ltz}
+along a wall, Bogomolov--Gieseker, the Chern-number bound for rank-zero sheaves, the Castelnuovo bound and the
+Joyce--Song/Kontsevich--Soibelman wall-crossing formula~\cite{Joyce:2008pc,Kontsevich:2008fj}).
+
+Let $v=(-1,0,\beta,-m)$ be the class of (the derived dual of) a stable pair, $Q=\beta\cdot H$, and
+\begin{equation}
+x=\frac Q\kappa,\qquad \alpha=-\frac{3m}{2Q},\qquad R=r+1 .
+\end{equation}
+The line $\ell_f:w=\alpha b-x$ in the $(b,w)$ plane of tilt stability meets the parabola $\partial U$ at $b_{1,2}=\alpha\mp\sqrt{\alpha^2-2x}$;
+by BMT no semistable object of class $v$ exists below it. Walls for $v$ are lines through $\Pi(v)=(0,-x)$. For $c\in\{1,\dots,R\}$ and
+$y\in\tfrac1\kappa\Z_{\ge0}$, the wall $\ell_{c,y}$ through $(0,-x)$ and $(c,\tfrac{c^2}2-y)$ has slope $s_{c,y}=\tfrac c2+\tfrac{x-y}c$, and
+\begin{equation}
+Y_c=x+\frac{c^2}2-c\alpha,\qquad L_c=(R-c)\Big(\frac xR-\frac c2\Big),\qquad w_{c,y}=(R-c)\Big(\frac{x-y}c-\frac c2\Big)-y ;
+\end{equation}
+$\ell_{c,y}$ lies on or above $\ell_f$ iff $y\le Y_c$, and meets the line $b=R$ inside $\overline U$ iff $y\le L_c$.
+
+\paragraph{Weights.} For a PT-type class $F_0=(-1,0,\beta_0,-m_0)$ and data $(c,Q_1,m_1)$, $y=Q_1/\kappa$, the leaves are rank-zero
+classes $\alpha_i=(0,c_i'H,\beta_i',d_i)$ with $\beta'_i\cdot H=c'_i\kappa\big(\tfrac c2+\tfrac{x_0-y}c\big)$. With
+$\chi_i=c_i'Q_0-d_i-\tfrac{c_i'c_2}{12}$, set
+\begin{equation}\label{eq:W}
+\cW^{F_0}_c(Q_1,m_1)=\sum_{k\ge1}\frac{(-1)^{k+1}}{k!}\!\!\!\sum_{\substack{(\alpha_1,\dots,\alpha_k)\\ \sum c_i'=c,\ \sum d_i=-m_0+m_1-cQ_1+\kappa c^3/6}}\ \prod_{i=1}^k(-1)^{\chi_i}\chi_i\,\bOm_\infty(\alpha_i),
+\end{equation}
+where $\bOm_\infty(\alpha_i)=\bOm_{c_i',\mu_i}(\hq_{0,i})$ is a coefficient of $h_{c'_i}$.
+
+\paragraph{Lower-level invariants.} For an integer $B\ge1$ and $w\ge B^2/2$, $P^{(B,w)}_{m',\beta'}$ denotes the tilt invariant of the
+PT-type class $(-1,0,\beta',-m')$ just above the point $(B,w)$. It follows from the PT invariants by the recursion
+\begin{equation}\label{eq:rec}
+P^{(B,w)}_{m',\beta'}=\PT(Q',m')-\sum_{c'=1}^{B-1}\sum_{Q'',m''}\cW^{F}_{c'}(Q'',m'')\,P^{(B-c',w'')}_{m'',\beta''},
+\end{equation}
+summed over the walls of $F$ crossed strictly above $(B,w)$, valid when the chord of the line through $(0,-x')$ and $(B,w)$ satisfies
+$b'_+-b'_->b'_-$; $P^{(1,w)}=\PT$.
+
+\begin{theorem}\label{thm:genrank}
+Assume the inputs (I1)--(I6) of Appendix~\ref{app:proof} and $x>r^2$, and
+\begin{itemize}
+\item[(A)] $\alpha>\tfrac32\sqrt x$;
+\item[(B)] for every $c\in\{1,\dots,r\}$ there is no $y\in\frac1\kappa\Z_{\ge0}$ with $L_c<y\le Y_c$;
+\item[(C)] if $Y_R\ge0$ then $\alpha>A_0=\tfrac{3(x+R^2)}{4R}$; if $Y_R\ge\tfrac1\kappa$, then in addition hypothesis (I7) of Appendix~\ref{app:proof}
+holds and $\alpha>A_y$ for $0<y\le Y_R$;
+\item[(D)] $b_1<R+1$.
+\end{itemize}
+Then
+\begin{equation}\label{eq:genrank}
+\PT(Q,m)=\sum_{c=1}^{r}\ \sum_{Q_1,\,m_1}\ \cW_c(Q_1,m_1)\ P^{(R-c,\;w_{c,y})}_{m_1,\beta_1},\qquad y=\tfrac{Q_1}\kappa,
+\end{equation}
+summed over $0\le Q_1\le\kappa Y_c$, lattice-compatible leaves obeying the Chern-number bound, and $m_1$ above the Castelnuovo
+($c=r$) or BMT ($c<r$) bound.
+\end{theorem}
+
+The proof (Appendix~\ref{app:proof}) sums the jumps of $\bOm(v)$ across all walls above $\ell_f$. (A) forces the rank-zero factor to have $\ch_0=0$ on every wall
+(Lemma~1 of~\cite{Alexandrov:2023ltz}), so that each wall is some $\ell_{c,y}$ whose factors are rank-zero leaves and a twisted PT-type object; (D) bounds
+$c\le R$; (C) excludes $c=R$ by the Chern-number bound for the leaf together with the Castelnuovo bound for $E_1(-RH)$ (Lemma~\ref{lem:noR}); (B) ensures
+that every remaining wall meets $b=R$, where its jump is evaluated through \eqref{eq:rec}.
+
+\begin{corollary}\label{cor:iso}
+If in addition $\alpha\le\tfrac xr+\tfrac r2$, the term $c=r$, $Q_1=m_1=0$, $k=1$ of \eqref{eq:genrank} isolates one leaf of D4 charge
+$r$, $\alpha_*=(0,rH,\beta+\tfrac{r^2}2H^2,-m+\tfrac{\kappa r^3}6)$, with coefficient $(-1)^{\chi_*}\chi_*$,
+$\chi_*=m+rQ-\tfrac{\kappa r^3}6-\tfrac{r\,c_2}{12}$; all other terms involve leaves of lower $\hq_0$ or lower $Q$.
+\end{corollary}
+
+For $r=3$, $\kappa=1$ the leaf singled out by $\PT(Q,m)$ has
+\begin{equation}\label{eq:isolabel}
+\hq_0=-m+\tfrac{35}4-\tfrac{(2Q+9)^2}{24},\qquad \mu=0\ (Q\equiv0),\quad \mu=1\ (Q\equiv2),\quad \mu=-1\ (Q\equiv1)\pmod 3 .
+\end{equation}
+For fixed $(\hq_0,\mu)$, the relations with $Q\to Q+3$ differ by one unit of spectral flow; the theorem applies only for $Q$
+large enough.
+
+\begin{remark}[Spectral flow and the D4 charge of the leaves]\label{rem:sflow}
+The reach of Theorem~\ref{thm:genrank} depends crucially on $r$. For a fixed index $\Om_{r,\mu}(\hq_0)$,
+spectral flow moves along $Q\in Q_0+\kappa r\Z$, and the relation of Corollary~\ref{cor:iso} that singles it out has
+\begin{equation}\label{eq:alphaflow}
+\alpha=\frac{3x}{4r}+\frac{3r}4-\frac{3\Delta}{2\kappa x},\qquad \Delta=\hq_0^{\max}-\hq_0\ge0 .
+\end{equation}
+For large $x$, hypotheses (B) and (C) essentially require $\alpha>\tfrac xR+\tfrac R2$ (the first entry of $\tilde f_r$ in Proposition~\ref{prop:range}), and
+\begin{equation}
+\alpha-\Big(\frac xR+\frac R2\Big)=\frac{(3-r)\,x}{4r(r+1)}+\frac{r-2}4-\frac{3\Delta}{2\kappa x}.
+\end{equation}
+\begin{itemize}
+\item For $r\le3$ this is positive for $x$ large enough. Every index $\Om_{r,\mu}(\hq_0)$, polar or not, is singled out by relations within
+the range for all sufficiently large $Q$ in its spectral-flow orbit. For $r=3$ the terms linear in $x$ cancel, and the margin
+$\tfrac14-\tfrac{3\Delta}{2\kappa x}$ requires $x>6\Delta/\kappa$ with this threshold; the improved range of Proposition~\ref{prop:range} lowers it, but
+deeper coefficients still need higher degree and genus.
+\item For $r\ge4$ it is negative for large $x$. A relation within the range then exists only in a finite window of $x$, which is non-empty only if
+$\Delta<\kappa\,\tfrac{r(r+1)(r-2)^2}{24(r-3)}$ ($=\tfrac{10}3\kappa$ for $r=4$). Spectral flow therefore no longer maps every charge to one
+satisfying the hypotheses: only finitely many coefficients of $h_r$, close to the top, can be reached.
+\end{itemize}
+With the exact conditions (A)--(D) on $X_{10}$ (improved range, without (I7)), all coefficients of $h_3$ with $\Delta\le12$ in both sectors are
+reached for every $Q$ beyond a threshold ($Q\ge39$ for $\Delta=12$). For $r=4$, $\Om_{4,\mu}(\hq_0)$ is reached only for $\Delta\le5$ ($\mu=0$),
+$\Delta\le\tfrac{49}8$ ($\mu=\pm1$) and $\Delta\le\tfrac{11}2$ ($\mu=2$), and always within a finite window $Q\le55$. In particular, seven polar terms
+of $h_4$ are out of reach: $\hq_0=\tfrac73,\tfrac43,\tfrac13$ ($\mu=0$), $\tfrac{29}{24},\tfrac5{24}$ ($\mu=\pm1$) and $\tfrac{11}6,\tfrac56$ ($\mu=2$). The
+refinement of Lemma~\ref{lem:refined} below enlarges the windows slightly but does not change this conclusion. Thus $h_3$ is the highest D4 charge
+for which Theorem~\ref{thm:genrank}, with enough GV invariants, determines all polar terms.
+\end{remark}
+
+\paragraph{Weakened hypotheses.} The hypotheses (A)--(C) can be weakened so as to cover some relations with fewer units
+of spectral flow (Section~\ref{sec:t}). For a wall $\ell_{c,y}$ and a partition $c=\sum_ic'_i$, call the partition \emph{admissible} if every leaf is a lattice class,
+$\beta'_i\cdot H=c'_i\kappa s_{c,y}\in\Z+\tfrac{\kappa c_i'^2}2$. Its leaves obey the Chern-number bound
+$d_i\le\tfrac{(\beta'_i\cdot H)^2}{2\kappa c'_i}+\tfrac{\kappa c_i'^3}{24}$, and $\sum_id_i=-m+m_1-cQ_1+\tfrac{\kappa c^3}6$, so
+$m_1\le m_1^{\max}$ for an explicit $m_1^{\max}$. The rank $-1$ factor is $E_1=F'\otimes\cO(cH)$ with $F'=(-1,0,\beta_1,-m_1)$, $\beta_1\cdot H=\kappa y$.
+
+\begin{lemma}\label{lem:refined}
+Assume the inputs (I1)--(I6) of Appendix~\ref{app:proof}, $x>r^2$, (D), and the hypotheses of the recursion \eqref{eq:rec} for the lower-level
+invariants. Replace (A)--(C) by:
+\begin{itemize}
+\item[(A$'$)] $b_2>R$, and for every integer $r'\ge1$ there is no integer in $[r'b_2,(1+r')b_1]$;
+\item[(B$'$)] for every $c\le r$ and $y\in\tfrac1\kappa\Z$ with $L_c<y\le Y_c$, and every admissible partition: $y>0$ and
+$-\tfrac{3m_1^{\max}}{2y}>s_{c,y}-c$;
+\item[(C$'$)] for every $y\in\tfrac1\kappa\Z$ with $0\le y\le Y_R$ and every admissible partition of $R$: if $y>0$, then
+$-\tfrac{3m_1^{\max}}{2y}>s_{R,y}-R$; if $y=0$, then $m_1^{\max}<0$, or the partition is a single leaf of D4 charge $R$ whose
+index $\Om_{R,\mu}(\hq_0)$ vanishes.
+\end{itemize}
+Then \eqref{eq:genrank} holds, and Corollary~\ref{cor:iso} applies if $\alpha\le\tfrac xr+\tfrac r2$.
+\end{lemma}
+The proof is given in Appendix~\ref{app:refined}.
+
+%======================================================================
+\section{Fixing the depth-two mock modular form}\label{sec:fix}
+%======================================================================
+\subsection{Ten polar terms from GV invariants}\label{sec:polar}
+We evaluate the relations of Theorem~\ref{thm:genrank} with the PT invariants obtained from the GV invariants alone,
+$h_1$ and $h_2$ of \eqref{eq:h1}, \eqref{eq:h1h2}, and the D4-charge-three indices as unknowns. Missing GV invariants of degree $\ge16$ above the table are generated in
+order of decreasing genus from the theorem itself (smallest admissible $r$), each required to be an integer. Processing the degrees in
+increasing order, each relation of Corollary~\ref{cor:iso} with $r=3$ has at most one unknown, and ten polar terms follow (see Table~\ref{tab:polar}).
+\begin{table}[h]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llllllp{3.6cm}}
+\toprule
+$\mu$ & $\hq_0$ & $\bOm_{3,\mu}$ & $\Om_{3,\mu}$ & from & $\alpha$ & further relations (checks)\\\midrule
+0 & $\tfrac{43}8$ & $13$ & $13$ & $\PT(12,-42)$ & $5.25$ & $\PT(15,-60)$, $\PT(18,-81)$\\
+0 & $\tfrac{35}8$ & $-\tfrac{10313}3$ & $-3438$ & $\PT(15,-59)$ & $5.90$ & $\PT(18,-80)$\\
+0 & $\tfrac{27}8$ & $441436$ & $441436$ & $\PT(18,-79)$ & $6.58$ & ---\\
+0 & $\tfrac{19}8$ & $-31770938$ & $-31770938$ & $\PT(18,-78)^*$ & $6.50$ & ---\\
+0 & $\tfrac{11}8$ & $\tfrac{5638620565}9$ & $626513460$ & $\PT(18,-77)^*$ & $6.42$ & ---\\\midrule
+1 & $\tfrac{113}{24}$ & $33$ & $33$ & $\PT(13,-47)$ & $5.42$ & $\PT(14,-53)$, $\PT(16,-66)$, $\PT(17,-73)$, $\PT(19,-88)$\\
+1 & $\tfrac{89}{24}$ & $-11500$ & $-11500$ & $\PT(16,-65)$ & $6.09$ & $\PT(17,-72)$, $\PT(19,-87)$\\
+1 & $\tfrac{65}{24}$ & $3922539$ & $3922539$ & $\PT(17,-71)$ & $6.26$ & $\PT(19,-86)$, $\PT(20,-94)$\\
+1 & $\tfrac{41}{24}$ & $-706393619$ & $-706393619$ & $\PT(19,-85)^*$ & $6.71$ & $\PT(20,-93)^*$\\
+1 & $\tfrac{17}{24}$ & $2725058408$ & $2725058408$ & $\PT(19,-84)^*$ & $6.63$ & $\PT(20,-92)^*$\\
+\bottomrule
+\end{tabular}
+\caption{Polar terms of $h_3$ on $X_{10}$ from Theorem~\ref{thm:genrank} and Corollary~\ref{cor:iso} with $r=3$; none of these relations
+needs (I7). The stars indicate entries which lie outside the range $\alpha>f_3(x)$ of \cite[Remark 3]{Alexandrov:2023ltz} but inside the range $\alpha>\tilde f_3(x)$ for 
+the improved theorem~\ref{prop:range} (see Remark \ref{rem:range}). The
+multi-cover contributions to $\Om_{3,0}(\tfrac{35}{8})$ and $\Om_{3,0}(\tfrac{11}{8})$
+are $\tfrac19\Om_1(\tfrac{35}{24})=\tfrac13$ and $\tfrac19\Om_1(\tfrac{11}{24})=-\tfrac{575}9$, respectively. }\label{tab:polar}
+\end{table}
+
+The top term is $\Om_3(\tfrac{43}8)=\chi(\cO(3))=13$, as expected for a D4-brane wrapped on a divisor of $|3H|$. By
+\eqref{eq:isolabel}, the relations with $Q\equiv2$ and $Q\equiv1\pmod 3$ single out $\mu=+1$ and $\mu=-1$ respectively; every polar
+term of the sector $\mu=\pm1$ is obtained from relations of both kinds, with identical values, which tests the invariance under
+$\mu\to-\mu$. Only $\Om_3(\tfrac38)$ is not reached: its first relation is $\PT(24,-127)$, which needs $\GV_{24}^{(128)}$.
+
+\subsection{The mock modular form up to one parameter}\label{sec:oneparam}
+The ten polar terms of Table~\ref{tab:polar} fix the modular part \eqref{eq:h0}, and hence $h_3$, up to one parameter, the last polar term
+$t=\Om_3(\tfrac38)$. Explicitly, the polynomials in \eqref{eq:h0} are
+\begin{equation}\label{eq:ABt}
+\begin{aligned}
+A={}&\tfrac{149485099346969}{184884258895036416}\,E_6^{11}+\tfrac{18617866489013635}{184884258895036416}\,E_4^3E_6^9
++\tfrac{8983389114974677}{10271347716390912}\,E_4^6E_6^7\\
+&+\tfrac{144462899853984131}{92442129447518208}\,E_4^9E_6^5+\tfrac{122326823644161149}{184884258895036416}\,E_4^{12}E_6^3+\tfrac{3050954132944717}{61628086298345472}\,E_4^{15}E_6
++\tfrac t4\,E_6\,\Delta^5,\\
+B={}&\tfrac{957954417204569}{15407021574586368}\,E_4E_6^{10}+\tfrac{44902642226051395}{15407021574586368}\,E_4^4E_6^8
++\tfrac{12998596860895765}{855945643032576}\,E_4^7E_6^6\\
+&+\tfrac{129375469446064451}{7703510787293184}\,E_4^{10}E_6^4+\tfrac{60816913321931453}{15407021574586368}\,E_4^{13}E_6^2+\tfrac{490216351809421}{5135673858195456}\,E_4^{16}
++3t\,E_4\,\Delta^5,
+\end{aligned}
+\end{equation}
+with $\Delta=(E_4^3-E_6^2)/1728=\eta^{24}$. The dependence on $t$ is thus through the cusp form $\Delta^5$ only. The first non-polar
+coefficients are then
+\begin{equation}\label{eq:linear}
+\begin{aligned}
+\Om_3(-\tfrac7{24})&=27\,t+10604090317252,& \Om_3(-\tfrac58)&=81\,t-711621938343916,\\
+\Om_3(-\tfrac{31}{24})&=459\,t+2439967014052427,& \Om_3(-\tfrac{13}8)&=972\,t+174929071009548816,\\
+\Om_3(-\tfrac{55}{24})&=3861\,t-18196988765006597194,\\
+\Om_3(-\tfrac{21}8)&=7293\,t-4492214491213322439 .
+\end{aligned}
+\end{equation}
+
+The rational invariants $\bOm_3$ are not integers in general: each mock term of \eqref{eq:h3AB} contributes fractions with
+denominators 3 and 9. The integer invariants $\Om_3$ differ from them by the multi-cover term $\tfrac19\Om_1(\tfrac{\hq_0}3)$ when
+$\gamma/3$ is a lattice class. For all 16 non-polar coefficients computed ($\hq_0\ge-\tfrac{61}8$ for $\mu=0$, $\hq_0\ge-\tfrac{175}{24}$
+for $\mu=\pm1$), the fractional parts cancel in this way, so that $\Om_3$ is an integer whenever $t$ is: at
+$\hq_0=-\tfrac{13}8,-\tfrac{37}8,-\tfrac{61}8$ the fractional part of $\bOm_3$ is exactly that of $\tfrac19\Om_1(\tfrac{\hq_0}3)$, and the
+other coefficients are integers. This is a non-trivial consistency check of the mock modular completion. The coefficients of $t$ are
+those of the modular form $\tfrac14\eta^{-18}\big(E_6\vartheta_\mu+12E_4D\vartheta_\mu\big)$, which has a single polar term
+$\q^{-3/8}$ in the sector $\mu=0$.
+
+
+\subsection{Seven relations outside the original range}\label{sec:t}
+By \eqref{eq:isolabel}, the leaf $\hq_0=\tfrac38$, $\mu=0$ is first singled out inside the range of Theorem~\ref{thm:genrank} by
+$\PT(24,-127)$, which needs $\GV_{24}^{(128)}$, and the first non-polar leaf $\hq_0=-\tfrac7{24}$, $\mu=1$ by $\PT(22,-108)$, which needs
+$\GV_{22}^{(109)}$. Relations with fewer units of spectral flow need much lower genus, but violate the hypotheses of the theorem. The refined hypotheses of Lemma~\ref{lem:refined} cover several of them.
+
+\begin{proposition}\label{prop:extended}
+Assume the inputs (I1)--(I6) of Appendix~\ref{app:proof}. On $X_{10}$, with $r=3$, the hypotheses of Lemma~\ref{lem:refined} hold for the
+seven relations of Table~\ref{tab:extended}, although each violates (A), (B) or (C). Consequently, with the GV invariants to genus 95,
+\begin{equation}\label{eq:Om3prop}
+\begin{aligned}
+\Om_3(\tfrac38)&=248116927923&&\text{from }\PT(18,-76),\\
+\Om_3(-\tfrac7{24})&=17303247371173&&\text{from }\PT(19,-83)\text{ and }\PT(20,-91).
+\end{aligned}
+\end{equation}
+With, in addition, the GV invariants $\GV_{21}^{(g)}$, $97\le g\le101$, of the genus-105 table, the four relations of degree~21
+give the coefficients in the last column of Table~\ref{tab:extended}, with the values of Section~\ref{sec:results}.
+\end{proposition}
+
+\begin{table}[h]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{llllp{7.2cm}l}
+\toprule
+relation & genus & $\alpha$ & violated & why the extra or modified walls carry no jump & gives\\\midrule
+$\PT(18,-76)$ & 77 & 6.333 & (A), (C) & (A$'$): $[b_2,2b_1]=[8.361,8.611]$ contains no integer and $b_2/b_1=1.94>\tfrac32$; $\ell_{4,0}$: single
+leaf $\Om_{4,2}(\tfrac{47}6)=0$, partitions $3+1$, $2+2$, $2+1+1$, $1+1+1+1$ excluded by the Chern bound & $\Om_3(\tfrac38)$\\
+$\PT(19,-83)$ & 84 & 6.553 & (C) & $\ell_{4,0}$: only $c'=4$ admissible, $\Om_{4,1}(\tfrac{197}{24})=0$ & $\Om_3(-\tfrac7{24})$\\
+$\PT(20,-91)$ & 92 & 6.825 & (B) & $\ell_{3,4}$: $m_1\le-13$, $\alpha'\ge4.875>3.833$; $\ell_{4,0}$: Chern bound & $\Om_3(-\tfrac7{24})$\\
+$\PT(21,-100)$ & 101 & 7.143 & (B) & $\ell_{3,4}$: $m_1\le-15$, $\alpha'\ge5.625>4.167$; $\ell_{4,0}$: Chern bound & $\Om_3(\tfrac38)$\\
+$\PT(21,-99)$ & 100 & 7.071 & (B) & $\ell_{3,4}$: $m_1\le-14$, $\alpha'\ge5.25>4.167$; $\ell_{4,0}$: Chern bound & $\Om_3(-\tfrac58)$\\
+$\PT(21,-98)$ & 99 & 7.000 & (B), (C) & $\ell_{2,9}$: $\alpha'\ge5.333>5$; $\ell_{3,4}$: $\alpha'\ge4.875>4.167$; $\ell_{4,0}$: Chern bound;
+$\ell_{4,1}$: $\alpha'\ge6>3$ & $\Om_3(-\tfrac{13}8)$\\
+$\PT(21,-97)$ & 98 & 6.929 & (B), (C) & $\ell_{2,9}$: $\alpha'\ge5.167>5$; $\ell_{3,4}$: $\alpha'\ge4.5>4.167$; $\ell_{4,0}$:
+$\Om_{4,1}(\tfrac{197}{24})=0$; $\ell_{4,1}$: $\alpha'\ge4.5>3$ & $\Om_3(-\tfrac{21}8)$\\
+\bottomrule
+\end{tabular}
+\caption{Relations of Proposition~\ref{prop:extended}. In each case (D) holds ($b_1<5$), and (A) holds except for $\PT(18,-76)$. For the walls
+$\ell_{c,y}$ with $y>0$, $\alpha'=-3m_1^{\max}/(2y)$ is compared with the slope $s_{c,y}-c$ of $T_c(\ell)$. The indices $\Om_{4,2}(\tfrac{47}6)$ and $\Om_{4,1}(\tfrac{197}{24})$ vanish by Theorem~4
+of~\cite{Alexandrov:2023zjb}, with no wall contributing.}\label{tab:extended}
+\end{table}
+
+\begin{proof}
+The hypotheses of Lemma~\ref{lem:refined} are verified by enumerating all admissible partitions on every
+wall concerned (Table~\ref{tab:extended}), and those of the recursion \eqref{eq:rec} likewise. We detail $\PT(19,-83)$ and $\PT(18,-76)$; the other cases are similar.
+
+For $\PT(19,-83)$: $x=19$, $\alpha=\tfrac{249}{38}$, $R=4$. (A) holds ($6.5526>6.5383$), (B) holds (the intervals
+$(L_c,Y_c]=(\tfrac{51}4,\tfrac{246}{19}]$, $(\tfrac{15}2,\tfrac{150}{19}]$, $(\tfrac{13}4,\tfrac{73}{19}]$ contain no integer), and so does (D)
+($b_1=4.331<5$). Since $Y_4=\tfrac{15}{19}<1$, the only wall with $c=4$ is $\ell_{4,0}$, through $\Pi(v)=(0,-19)$ and
+$\Pi(\cO(4H))=(4,8)\in\partial U$, of slope $\tfrac{27}4$. There $\beta'\cdot H=\tfrac{27}4c'$ lies in $\Z+\tfrac{c'^2}2$ only for $c'=4$,
+so the only partition is the single leaf
+$\alpha_4=v-[\cO(4H)[1]]=(0,4H,27H^2,\tfrac{281}3)$, with $\hq_0=\tfrac{197}{24}=\hq_0^{\max}(4)-\tfrac18$, $\mu=\pm1$, and
+$\chi(v,\alpha_4)=-29$. Its index $\Om_{4,\pm1}(\tfrac{197}{24})$ vanishes, so (C$'$) holds.
+
+For $\PT(18,-76)$: $\alpha=\tfrac{19}3<\tfrac32\sqrt{18}$, so (A) fails, but $b_{1,2}=\tfrac{19\mp\sqrt{37}}3$ give $[b_2,2b_1]=[8.361,8.611]$,
+which contains no integer, and $r'\ge2$ would need $b_2/b_1\le\tfrac32$. So (A$'$) holds. On $\ell_{4,0}$, of slope $\tfrac{13}2$, all
+partitions of 4 are admissible. The total $d=76+\tfrac{32}3=\tfrac{260}3$ exceeds the sum of the Chern bounds for every partition
+with at least two parts (e.g.\ $21.17+64.5$ for $1+3$). The single leaf has $\hq_0=\tfrac{47}6$, $\mu=2$, with vanishing index.
+
+In each case Corollary~\ref{cor:iso} applies ($\alpha\le\tfrac x3+\tfrac32$) and singles out the coefficient in the last column. All other terms
+are polar terms of Table~\ref{tab:polar}, coefficients of $h_1$, $h_2$, and PT invariants. $\PT(18,-76)$, $\PT(19,-83)$ and $\PT(20,-91)$ need
+$\GV_Q^{(g)}$ for $Q=18,19,20$ and $g\ge77,84,92$. These come from the direct-integration table for $g\le95$ and from Theorem~\ref{thm:genrank},
+inside its original range, above. For $Q=21$, Theorem~\ref{thm:genrank} generates the GV invariants only down to genus 102 from the genus-95
+table, so the relations of degree~21 need $\GV_{21}^{(g)}$, $97\le g\le101$, from the genus-105 table.
+\end{proof}
+
+\paragraph{The last polar term.} Proposition~\ref{prop:extended} determines the last polar term directly, without modularity:
+\begin{equation}\label{eq:t}
+t=\Om_3(\tfrac38)=248116927923 .
+\end{equation}
+Together with the ten values of Table~\ref{tab:polar}, all eleven polar terms of $h_3$ follow from wall-crossing and the GV invariants alone.
+
+\paragraph{A test of mock modularity.} The mock modular $h_3$ predicts \eqref{eq:linear}, $\Om_3(-\tfrac7{24})=27\,\Om_3(\tfrac38)+10604090317252$.
+With both sides determined independently by Proposition~\ref{prop:extended}, this is now a test of \eqref{eq:h3AB}, and it is satisfied
+exactly. The four relations of degree~21 test three further non-polar coefficients, $\Om_3(-\tfrac58)$, $\Om_3(-\tfrac{13}8)$ and $\Om_3(-\tfrac{21}8)$,
+as well as $\Om_3(\tfrac38)$ a second time (given the GV invariants of degree 21 of the genus-105 table). All agree with $h_3$.
+
+\paragraph{Sharpness.} Scanning all relations $\PT(Q,m)$ with $Q\le21$ and $1-m\le105$ that violate (A)--(C) and contain, besides known
+invariants, a single coefficient of $h_3$ gives 34 relations. Inserting \eqref{eq:h3AB}, exactly the seven
+of Table~\ref{tab:extended} give $t=248116927923$, and the other 27 give non-integral values of $t$. For instance, $\PT(20,-90)$ misses by 704. The
+hypotheses of Lemma~\ref{lem:refined} hold for exactly these seven relations and fail for all 27 others: the refined hypotheses separate
+the two sets exactly.
+
+\subsection{Final result and consequences}\label{sec:results}
+With $t$ from \eqref{eq:t}, $h_3$ of $X_{10}$ is \eqref{eq:h3AB} with the modular part \eqref{eq:h0} fixed by the eleven polar terms. Its
+first coefficients are ($\Om_3=\bOm_3-\tfrac19\Om_1(\tfrac{\hq_0}3)$ where marked $^\dagger$):
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rl@{\qquad}rl}
+\toprule
+\multicolumn{2}{c}{$\mu=0$} & \multicolumn{2}{c}{$\mu=\pm1$}\\
+$\hq_0$ & $\Om_3(\hq_0)$ & $\hq_0$ & $\Om_3(\hq_0)$\\\midrule
+$\tfrac{43}8$ & $13$ & $\tfrac{113}{24}$ & $33$\\
+$\tfrac{35}8$ & $-3438^\dagger$ & $\tfrac{89}{24}$ & $-11500$\\
+$\tfrac{27}8$ & $441436$ & $\tfrac{65}{24}$ & $3922539$\\
+$\tfrac{19}8$ & $-31770938$ & $\tfrac{41}{24}$ & $-706393619$\\
+$\tfrac{11}8$ & $626513460^\dagger$ & $\tfrac{17}{24}$ & $2725058408$\\
+$\tfrac38$ & $248116927923$ & $-\tfrac7{24}$ & $17303247371173$\\\midrule
+$-\tfrac58$ & $-691524467182153$ & $-\tfrac{31}{24}$ & $2553852683969084$\\
+$-\tfrac{13}8$ & $175170240663489972^\dagger$ & $-\tfrac{55}{24}$ & $-18196030785547886491$\\
+$-\tfrac{21}8$ & $-4490404974457980000$ & $-\tfrac{79}{24}$ & $38824302396648329565210$\\
+$-\tfrac{29}8$ & $1486847837081950124095214$ & $-\tfrac{103}{24}$ & $229621681812656381318688674$\\
+$-\tfrac{37}8$ & $2792040412670761848040079037^\dagger$ & $-\tfrac{127}{24}$ & $197414837404637101743226533869$\\
+$-\tfrac{45}8$ & $1678209698638444637494829716506$ & $-\tfrac{151}{24}$ & $77524787941903552333412605958573$\\
+$-\tfrac{53}8$ & $530213739551335441893142633867858$ & $-\tfrac{175}{24}$ & $18212787302624118798148179965309287$\\
+$-\tfrac{61}8$ & $106678653904766501025250055994814158^\dagger$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The polar terms are above the line in each column, except $\Om_3(-\tfrac7{24})$, the first non-polar term of $\mu=\pm1$, which is listed
+with them because it is also determined by wall-crossing (Proposition~\ref{prop:extended}). All 30 values are integers.
+
+\paragraph{Predicted GV invariants.} The relations for $\PT(22,-108)$, $\PT(23,-117)$ and $\PT(24,-127)$ predict three GV invariants beyond the
+available tables:
+\begin{equation}
+\GV_{22}^{(109)}=1485\,t+C_{22},\qquad \GV_{23}^{(118)}=1647\,t+C_{23},\qquad \GV_{24}^{(128)}=-68\,t+C_{24},
+\end{equation}
+with $C_{22}\approx3.2268\times10^{129}$, $C_{23}\approx2.9097\times10^{139}$, $C_{24}\approx-5.2363\times10^{149}$. At $t=248116927923$ these are integers, with the signs and orders of magnitude expected
+from extrapolating the ratios $\GV_Q^{(g+1)}/\GV_Q^{(g)}$ of the genus-105 table ($\approx-0.74$, $-0.89$, $-1.05$ at $g=105$). Their exact
+values are
+{\footnotesize
+\begin{align*}
+\GV_{22}^{(109)}={}&3226823456021915579166474615485530377638445701723476622489954807\\
+&9971540680450260971233983485765729613086635866433462473599688125\\
+&60,\\
+\GV_{23}^{(118)}={}&2909731645960892758452976252776991851703148350558684951908767089\\
+&0746835720010891305942272079217487792643369553744515136693193430\\
+&082892090611,\\
+\GV_{24}^{(128)}={}&-5236277695873716994246933923016708873459837256072198773491952130\\
+&3918603335518751681202296059195919219511642527237563813286710216\\
+&1004817101630521087270.
+\end{align*}}
+
+\paragraph{Direct integration to higher genus.} Conversely, $h_1$, $h_2$ and $h_3$ supply boundary conditions for the direct integration of
+the holomorphic anomaly equations~\cite{Huang:2006hq}. At genus $g$ the holomorphic ambiguity of $X_{10}$ has $3g-2$ coefficients. The conifold
+gap fixes $2g-2$ of them, the constant map contribution one, and regularity at the orbifold point $\lceil\tfrac45(g-1)\rceil$, leaving
+$N(g)=\lfloor\tfrac{g-1}5\rfloor$ unknowns. Each GV invariant $\GV_Q^{(g)}$ known independently imposes one condition: those that vanish above the
+Castelnuovo bound, and those for which $\PT(Q,1-g)$ lies within the range of Theorem~\ref{thm:genrank} with leaves of D4 charge at most $r$.
+The highest genus $g_{\max}$ reachable is the first genus at which these conditions no longer cover $N(g)$:
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lccccc}
+\toprule
+input & Castelnuovo only & $r\le1$ & $r\le2$ & $r\le3$ & $r\le3$, Lemma~\ref{lem:refined}\\\midrule
+predicted $g_{\max}$ & 45 & 70 & 95 & 115 & 120\\
+actual run & 50 & 70 & 95 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The run to genus 50 also used the values of the GV invariants at the Castelnuovo bound. The counting reproduces the runs based on $h_1$ and $h_2$
+exactly, which supports the estimate $g_{\max}\simeq115$--$120$ based on $h_3$. The margin is thin, however: between genus 100 and 120 the known
+invariants exceed $N(g)$ by at most one, so the estimate assumes that these conditions are linearly independent, as they were in the earlier runs.
+A hypothetical $h_4$ would add only about 5--10 genera (Remark~\ref{rem:sflow}). With $h_3$, the GV invariants of genus 101--105 of the genus-105
+table also follow from wall-crossing, given BMT and the modularity of $h_1$ and $h_2$. This counts conditions only, and does not address the
+numerical cost of the computation at genus 115--120.
+
+%\paragraph{A rank-two consequence.} The Joyce--Song pair at $n=4$ of the rank-two class $(2,0,-H^2,0)$ gives~\cite[Sections~5.8 and~7.1]{CYCLOPS:rank0rank2}
+%$40\,J_{\rm ti}(2,0,-H^2,0)+30\,\Om_3(-\tfrac7{24})=519097421135190$, i.e.\ $J_{\rm ti}(2,0,-H^2,0)=\tfrac14(20097471161763-81t)$. The value
+%\eqref{eq:t} gives $J_{\rm ti}(2,0,-H^2,0)=0$, as found for the analogous class on $X_8$. Conversely, this vanishing would determine $t$, but it
+%is not established independently and is not used here.
+
+
+%======================================================================
+\section{Inputs and checks}\label{sec:checks}
+%======================================================================
+\paragraph{Inputs.} The determination of $h_3$ uses:
+\begin{itemize}
+\item the inputs (I1)--(I6) of Appendix~\ref{app:proof}, including the BMT inequality (for Theorem~\ref{thm:genrank}, Corollary~\ref{cor:iso} and
+Proposition~\ref{prop:extended}), and Theorem~4 of~\cite{Alexandrov:2023zjb} for $\Om_{4,\pm1}(\tfrac{197}{24})=\Om_{4,2}(\tfrac{47}6)=0$;
+\item the GV invariants of $X_{10}$ to genus 95 (degree $\le15$ complete), extended by Theorem~\ref{thm:genrank} inside its proven range;
+\item the modular $h_1$ and the mock modular $h_2$ of \eqref{eq:h1}--\eqref{eq:h2hat}. Their polar terms are themselves reproduced by Theorem~\ref{thm:genrank},
+but the relations for $h_3$ also use deeper coefficients of $h_2$ (to $n=23$, resp.\ $26$, below its top term), taken from the mock modular
+form;
+\item mock modularity of $h_3$ in the form of Alexandrov--Bendriss~\cite{Alexandrov:2024wla}, only for the non-polar coefficients beyond those of
+Proposition~\ref{prop:extended}.
+\end{itemize}
+
+\paragraph{Checks.}
+\begin{itemize}
+\item \emph{Derived duality.} Each polar term with $\mu=\pm1$ follows from relations singling out $\mu=1$ and $\mu=-1$, with identical
+values; the two determinations of $\Om_3(-\tfrac7{24})$ outside the range also have $\mu=-1$ ($Q=19$) and $\mu=+1$ ($Q=20$).
+\item \emph{Vafa--Witten series.} $\mathfrak g_{3,\mu}$ reproduces Table~1 of~\cite{Manschot:2017xcr}.
+\item \emph{Integrality} of the 16 non-polar coefficients computed, for integer $t$, and of $t$ itself in \eqref{eq:t}; the multi-cover
+fractions of $\bOm_3$ come out right.
+\item \emph{Mock modularity of $h_3$.} The non-polar coefficients $\Om_3(-\tfrac7{24})$ (twice), and, with the GV invariants of
+degree 21 of the genus-105 table, $\Om_3(-\tfrac58)$, $\Om_3(-\tfrac{13}8)$, $\Om_3(-\tfrac{21}8)$, obtained by wall-crossing in Proposition~\ref{prop:extended}, agree with \eqref{eq:h3AB}
+at the value \eqref{eq:t} of the last polar term, itself obtained twice. The vanishing of $J_{\rm ti}(2,0,-H^2,0)$, a rank-two consequence, is
+consistent as well.
+\item \emph{GV invariants.} The genus-105 table reproduces all GV invariants of genus 96--105 generated by Theorem~\ref{thm:genrank}, and 1020
+relations with independent input hold.
+\end{itemize}
+
+\paragraph{Open.} An independent computation of the GV invariants $\GV_{21}^{(g)}$, $97\le g\le101$, needed by the relations
+of degree~21; the three GV invariants predicted in Section~\ref{sec:results}, which would test $h_3$ further; and the sharp range of validity of
+Theorem~\ref{thm:genrank}, of which Lemma~\ref{lem:refined} is a step.
+
+\appendix
+%======================================================================
+\section{Proof of the wall-crossing formula at general rank}\label{app:proof}
+%======================================================================
+We prove Theorem~\ref{thm:genrank}, the recursion \eqref{eq:rec}, Corollary~\ref{cor:iso} and an explicit sufficient range of validity. The proof follows the structure of the proof of Theorem~1 in Appendix~A of~\cite{Alexandrov:2023ltz}, which is the case $r=2$.
+
+\subsection{Setting and inputs}
+We use tilt stability $\nu_{b,w}$ on the hearts $\mathcal A_b$, the region $U=\{(b,w):w>b^2/2\}$, and the invariants $\Om_{b,w}(\gamma)$ and
+$\bOm_{b,w}(\gamma)$. For $\gamma$ with $\ch_0\neq0$, $\Pi(\gamma)=\big(\tfrac{\ch_1\cdot H^2}{\kappa\ch_0},\tfrac{\ch_2\cdot H}{\kappa\ch_0}\big)$. For an integer
+$c$, twisting by $\cO(-cH)$ acts on the $(b,w)$-plane by $T_c(b,w)=(b-c,\,w-cb+\tfrac{c^2}2)$, which preserves $U$, $\partial U$ and
+$w-b^2/2$, and satisfies $\bOm_{b,w}(\gamma\otimes\cO(cH))=\bOm_{T_c(b,w)}(\gamma)$. PT-type classes are $F=(-1,0,\beta',-m')$; their
+large-volume invariant at $b>0$ is $\PT(Q',m')$, $Q'=\beta'\cdot H$. Leaves are rank-zero classes $\alpha=(0,c'H,\beta',d)$ with $c'\ge1$, and
+for $\gamma=(-1,0,\beta,\cdot)$
+\begin{equation}
+\chi(\gamma,\alpha)=c'\,\beta\cdot H-d-\tfrac{c'c_2}{12}.
+\end{equation}
+For walls of $v$ above $\ell_f$ we write $b^\ell_\pm$ for the end points of the chord $\ell\cap\overline U$, and $\delta=\tfrac xR+\tfrac R2-\alpha$.
+One checks $s_{c,y}\ge\alpha\iff y\le Y_c$, $s_{c,y}R-x\ge\tfrac{R^2}2\iff y\le L_c$, and $Y_c-L_c=c\,\delta$.
+
+The following inputs are used without proof; they are those of Appendix~A of~\cite{Alexandrov:2023ltz}, plus (I7).
+\begin{itemize}
+\item[(I1)] \emph{BMT.} No $\nu_{b,w}$-semistable object of class $v$ exists below $\ell_f$; likewise for every PT-type class and its own $\ell_f$.
+This follows from the BMT inequality, now proven in a $\Gamma$-deformed form~\cite{Li:2026frob,Rekuski:2026gbmt}.
+\item[(I2)] \emph{Lemma~1 of~\cite{Alexandrov:2023ltz} along a wall.} If $E'\to E\to E''$ destabilises $E$ of class $v$ along a wall $\ell$, and
+$\ch_{\le1}(E_0)=(r',cH)$ for the factor $E_0$ of non-negative rank, then $b_+^\ell\,r'\le c\le b_-^\ell(1+r')$; $E_0$ is a slope-semistable sheaf
+whose invariant does not change between $\ell$ and large volume, and only classes of Jordan--H\"older factors of semistable objects of class
+$v$ occur in the wall-crossing formula.
+\item[(I3)] \emph{Bogomolov--Gieseker.} Semistable objects satisfy $\ch_1^2-2\ch_0\ch_2\ge0$; a semistable object with
+$\ch_{\le2}=(-1,-cH,-\tfrac{c^2}2H^2)$ is $\cO(cH)[1]$.
+\item[(I4)] \emph{Chern-number bound.} A slope-semistable sheaf with $\ch_1=c'H$ has $\ch_3\le\tfrac{(\ch_2\cdot H)^2}{2\kappa c'}+\tfrac{\kappa c'^3}{24}$.
+\item[(I5)] \emph{Castelnuovo bound.} $\PT(Q',m')=0$ unless $m'\ge-\big(\tfrac{Q'^2}{2\kappa}+\tfrac{Q'}2\big)$.
+\item[(I6)] \emph{Wall-crossing formula} of Joyce--Song and Kontsevich--Soibelman~\cite{Joyce:2008pc,Kontsevich:2008fj}.
+\item[(I7)] \emph{Needed only to exclude walls with $c=R$ and $y>0$}: the rank $-1$ factor $E_1$ of such a wall stays semistable up to large
+volume, so that $E_1(-RH)$ obeys (I5). For $y=0$ this follows from (I3).
+\end{itemize}
+In (C), $A_y=\tfrac{3x}{4R}+\tfrac{3R}4-\tfrac{3y}{2R}+\tfrac{3(R+1)}{4x}\,y\big(1+\tfrac yR\big)$, so that $A_0=\tfrac{3(x+R^2)}{4R}$.
+
+\subsection{Geometry of walls}
+\begin{lemma}\label{lem:geom}
+Assume (A) and $x>r^2$. Walls for $v$ are the intersections with $U$ of lines through $\Pi(v)=(0,-x)$ of slope $s\ge\alpha$; such a line meets
+$\partial U$ at $b_\pm(s)=s\pm\sqrt{s^2-2x}$, with $b_-$ decreasing and $b_+$ increasing in $s$. For a wall on or above $\ell_f$,
+$b^\ell_-\le b_1$ and $b^\ell_+-b^\ell_-\ge b_2-b_1>b_1\ge b^\ell_-$, $b^\ell_+\ge b_2>2\sqrt x>2r\ge R$. Different walls do not meet inside $U$.
+\end{lemma}
+\begin{proof}
+$b_\pm(s)$ are the roots of $b^2-2sb+2x=0$; monotonicity follows by differentiating. By (A), $b_2>2b_1$, so $b_2^2>2b_1b_2=4x$, whence
+$b_2>2\sqrt x>2r\ge R$. Two lines through $\Pi(v)\notin\overline U$ meet only at $\Pi(v)$.
+\end{proof}
+
+\begin{lemma}\label{lem:param}
+Assume (A), (D) and $x>r^2$. Let $\ell$ be a wall for $v$ on or above $\ell_f$, with factors $E_0$, $E_1$ as in (I2). Then $E_0$ has
+$\ch_1=cH$ with $1\le c\le b^\ell_-\le b_1<R+1$, $E_1(-cH)$ has class $(-1,0,\beta_1,-m_1)$ with $Q_1=\beta_1\cdot H\ge0$,
+$\ch_{\le2}(E_1)=\big(-1,-cH,(-\tfrac{c^2}2+y)H^2\big)$, $y=Q_1/\kappa$, and $\ell=\ell_{c,y}$, on or above $\ell_f$ iff $y\le Y_c$. All rank-zero
+factors on $\ell$ have $\beta'\cdot H=c'\kappa s_{c,y}$.
+\end{lemma}
+\begin{proof}
+(I2) gives $r'(b^\ell_+-b^\ell_-)\le b^\ell_-$, hence $r'=0$ by Lemma~\ref{lem:geom}, and then $c\le b^\ell_-\le b_1<R+1$ by (D). The class of
+$E_1(-cH)$ has $\ch_1=0$, so $\ch_2\cdot H\in\Z$, and $y\ge0$ by (I3). Both $\Pi(v)$ and $\Pi(E_1)=(c,\tfrac{c^2}2-y)$ lie on $\ell$, whose slope is
+therefore $s_{c,y}$. A rank-zero factor has $\nu_{b,w}=\tfrac{\beta'\cdot H}{\kappa c'}-b$, which must equal $\nu_{b,w}(E_1)$ along $\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:reach}
+For $c\le R$ and $y\ge0$, the wall $\ell_{c,y}$ meets the line $b=R$ in $\overline U$ iff $y\le L_c$. Then $p_R=(R,s_{c,y}R-x)$ satisfies
+$T_c(p_R)=(R-c,w_{c,y})$ and $w_{c,y}\ge(R-c)^2/2$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:geom}, $b^\ell_+>R$, so $\ell\cap\{b=R\}\subset\overline U$ iff $s_{c,y}R-x\ge\tfrac{R^2}2$ iff $y\le L_c$. Next,
+$T_c(p_R)=\big(R-c,\,s_{c,y}R-x-cR+\tfrac{c^2}2\big)$ and $s_{c,y}R-x-cR+\tfrac{c^2}2=w_{c,y}$, using $c\,s_{c,y}=\tfrac{c^2}2+x-y$. The
+inequality holds because $T_c$ preserves $w-b^2/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:noR}
+Under (A), (C), (D) and $x>r^2$ there is no wall for $v$ on or above $\ell_f$ with $c=R$.
+\end{lemma}
+\begin{proof}
+Suppose $\ell=\ell_{R,y}$ is such a wall, so $0\le y\le Y_R$. Then $\ch_2(E_0)\cdot H=\kappa\big(x+\tfrac{R^2}2-y\big)$ and
+$\ch_3(E_0)=-m+m_1-\kappa Ry+\tfrac{\kappa R^3}6$. By (I4),
+\[
+-m+m_1-\kappa Ry+\tfrac{\kappa R^3}6\le\frac{\kappa(x+\frac{R^2}2-y)^2}{2R}+\frac{\kappa R^3}{24}.
+\]
+By (I5) for $E_1(-RH)$ (from (I3) if $y=0$, from (I7) if $y>0$), $m_1\ge-\tfrac\kappa2y(y+1)$. Inserting this, dividing by $\kappa$ and using
+$-m/\kappa=\tfrac23\alpha x$ gives $\tfrac23\alpha x\le\tfrac{x^2}{2R}+\tfrac{Rx}2-\tfrac{xy}R+\tfrac{(R+1)y}2+\tfrac{(R+1)y^2}{2R}$ (the terms in $R^3$
+cancel), i.e.\ $\alpha\le A_y$, which contradicts (C).
+\end{proof}
+
+\subsection{The wall-crossing formula along a wall}
+\begin{lemma}\label{lem:wcf}
+Assume (A), (D) and $x>r^2$, and let $\ell=\ell_{c,y}$ be a wall for $v$ on or above $\ell_f$. Then
+\[
+\bOm_+(v)-\bOm_-(v)=\sum_{(c',Q'_1,m'_1):\ \ell_{c',y'}=\ell}\cW_{c'}(Q'_1,m'_1)\,\bOm_{p^+}(v'_1),\qquad v'_1=\cO(c'H)\otimes(-1,0,\beta'_1,-m'_1),
+\]
+for any point $p\in\ell\cap U$, where $\bOm_\pm(v)$ are the invariants just above and below $\ell$.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak g$ be the Lie algebra with basis $e_\gamma$ and $[e_\gamma,e_{\gamma'}]=(-1)^{\chi(\gamma,\gamma')}\chi(\gamma,\gamma')e_{\gamma+\gamma'}$. By (I6), at
+$p\in\ell$ the ordered products $\prod^{\to}\exp(\bOm_{p^\pm}(\gamma)e_\gamma)$ over the classes with the phase of $v$ coincide. By (I2) and
+Lemma~\ref{lem:param}, only leaves $\alpha$ of slope $s_{c,y}$ and rank $-1$ classes $v-\eta$, $\eta$ a sum of leaves, contribute to charge $v$.
+All leaves have the same $\nu_{b,w}$ everywhere, so they stay on one side of every rank $-1$ class and their invariants equal
+$\bOm_\infty(\alpha)$ on both sides of $\ell$. They commute, since $\chi(\alpha_i,\alpha_j)\propto c'_iQ'_j-c'_jQ'_i=0$, and
+$\chi(\alpha,v-\eta)=\chi(\alpha,v)$. Discarding brackets of two rank $-1$ classes (rank $-2$), the identity reads $Y^-=e^{\mathrm{ad}X}Y^+$
+with $X=\sum_\alpha\bOm_\infty(\alpha)e_\alpha$, $Y^\pm=\sum\bOm_{p^\pm}(v-\eta)e_{v-\eta}$. Identifying $e_{v-\eta}\leftrightarrow t^{\Delta-\eta}$, $e^{\mathrm{ad}X}$
+acts as multiplication by $e^A$, $A=\sum_\alpha a_\alpha\bOm_\infty(\alpha)t^\alpha$, $a_\alpha=-(-1)^{\chi_\alpha}\chi_\alpha$, $\chi_\alpha=\chi(v,\alpha)$, and
+$\bOm_-(v)-\bOm_+(v)=\sum_{\eta\neq0}\bOm_+(v-\eta)[e^A]_\eta$. Since $-[e^A]_\eta=[1-e^{-A'}]_\eta$ with $A'=-A$, expanding $1-e^{-A'}$ gives
+the weights \eqref{eq:W}.
+\end{proof}
+
+\subsection{Proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:genrank}]
+Walls for $v$ on or above $\ell_f$ are finitely many disjoint segments in $U$ (Lemma~\ref{lem:geom}). Below the lowest one $\bOm(v)=0$ by (I1),
+and in the top chamber $\bOm(v)=\PT(Q,m)$. Hence $\PT(Q,m)$ is the sum of the jumps over all walls. By Lemmas~\ref{lem:param} and~\ref{lem:noR},
+each wall is $\ell_{c,y}$ with $c\le r$, and by (B) and Lemma~\ref{lem:reach} it meets $b=R$ in $\overline U$ at $p_R$. Lemma~\ref{lem:wcf} at $p_R$
+and the twist give $\bOm_{p_R^+}(v'_1)=\bOm_{T_{c'}(p_R)^+}(F')=P^{(R-c',w_{c',y'})}_{m'_1,\beta'_1}$. Every triple $(c',Q'_1,m'_1)$ belongs to exactly one
+wall, which gives \eqref{eq:genrank}. Condition (i) is Lemma~\ref{lem:param}; (ii) and (iii) are the lattice conditions and (I4) for the leaves;
+(iv) is (I5) for $c=r$, where $P^{(1,w)}=\PT$, and the BMT bound for $F'$ at $(R-c,w_{c,y})$ for $c<r$.
+\end{proof}
+
+\begin{proof}[Proof of the recursion \eqref{eq:rec}]
+Along the vertical line $b=B$ from $(B,w)$ up to large volume, where $\bOm(F)=\PT(Q',m')$, the walls of $F$ crossed are the lines through
+$(0,-x')$ of slope $s'>\sigma=(w+x')/B$, i.e.\ those meeting $b=B$ strictly inside $U$. Their chords contain the chord of the line through
+$(0,-x')$ and $(B,w)$, so the assumption $b'_+-b'_->b'_-$ gives the analogue of (A) for $F$. Lemma~\ref{lem:param}, with $F$ in place of $v$ and $B$
+in place of $R$, gives $c'\le B-1$ and the parametrisation by $(c',y'')$, the condition of being above $(B,w)$ being $y''<x'+\tfrac{c'^2}2-c'\sigma$.
+Lemma~\ref{lem:wcf} at the point of each wall on $b=B$ gives its jump, with $\bOm(v''_1)=P^{(B-c',w'')}_{m'',\beta''}$ after the twist; the chord
+of the twisted line is that of the wall shifted by $-c'$, so the hypothesis is preserved at the next level. Summing the jumps gives
+\eqref{eq:rec}, and for $B=1$ there is no wall, so $P^{(1,w)}=\PT$.
+\end{proof}
+
+\begin{proposition}[Explicit range]\label{prop:range}
+Let $g_c=\lfloor\kappa L_c\rfloor+1-\kappa L_c\in(0,1]$, $\varepsilon_R=\min_{1\le c\le r}g_c/c$, and
+\[
+\tilde f_r(x)=\begin{cases}\tfrac32\sqrt x,& r^2<x<R^2,\\[2pt]
+\max\Big\{\dfrac xR+\dfrac R2-\dfrac{\varepsilon_R}{\kappa},\ A_0,\ \dfrac x{R+1}+\dfrac{R+1}2\Big\},& x\ge R^2.\end{cases}
+\]
+If $x>r^2$ and $\alpha>\tilde f_r(x)$, then (A), (B), (D) hold, and so does $\alpha>A_0$ whenever $Y_R\ge0$. If moreover $Y_R<\tfrac1\kappa$, which
+holds automatically for $x<R^2$, then (C) holds.
+\end{proposition}
+
+\begin{remark}[Comparison with~\cite{Alexandrov:2023ltz}]\label{rem:range}
+Remark~3 of~\cite{Alexandrov:2023ltz} gives the range $\alpha>f_r(x)$, with $f_r=\tfrac32\sqrt x$ for $x<R^2$ and
+$f_r=\tfrac xR+\tfrac R2$ for $x\ge R^2$.
+\begin{itemize}
+\item For $r^2<x<R^2$, the two ranges coincide: $\tilde f_r=f_r$.
+\item For $x\ge R^2$, the bound $\alpha>\tfrac xR+\tfrac R2$ makes every $Y_c$ smaller than $L_c$, so that (B) and (C) hold
+vacuously. Hypothesis (B) only requires $Y_c$ to stay below the next point of $\frac1\kappa\Z$ above $L_c$. This lowers the
+first entry of $\tilde f_r$ by $\varepsilon_R/\kappa$.
+\item Below $\tfrac xR+\tfrac R2$, however, $Y_R$ can be non-negative and $b_1$ is no longer automatically below $R+1$. The
+other two entries, $A_0$ and $\tfrac x{R+1}+\tfrac{R+1}2$, restore (C) and (D). Within this window, (C) also needs
+$Y_R<\tfrac1\kappa$, or else (I7).
+\end{itemize}
+For $x\ge R^2$, both extra entries are at most $\tfrac xR+\tfrac R2$: $A_0=\tfrac xR+\tfrac R2-\tfrac{x-R^2}{4R}$, and
+$\tfrac x{R+1}+\tfrac{R+1}2\le\tfrac xR+\tfrac R2$ whenever $x\ge\tfrac{R(R+1)}2$. Hence $\tilde f_r\le f_r$, with strict
+inequality for $x>R^2$.
+\end{remark}
+\begin{proof}
+For $r^2<x<R^2$: $\alpha>\tfrac32\sqrt x$ is (A); $b_1<\sqrt x<R$ gives (D); and $\tfrac32\sqrt x>\tfrac xR+\tfrac R2$ gives $\delta<0$, so $Y_c<L_c$
+for all $c$ and $Y_R<0$, making (B) and (C) vacuous. For $x\ge R^2$: $A_0\ge\tfrac32\sqrt x$ by the AM--GM inequality gives (A);
+$\alpha>\tfrac xR+\tfrac R2-\tfrac{\varepsilon_R}\kappa$ gives $Y_c=L_c+c\delta<(\lfloor\kappa L_c\rfloor+1)/\kappa$, the next lattice point above $L_c$,
+hence (B); and if $\alpha>R+1$, then $b_1<R+1$ iff $\alpha>\tfrac x{R+1}+\tfrac{R+1}2$, while $b_1\le\alpha<R+1$ otherwise, hence (D).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:iso}]
+The condition $\alpha\le\tfrac xr+\tfrac r2$ is $Y_r\ge0$, so the wall $\ell_{r,0}$ is admissible. There $E_1=\cO(rH)[1]$, $m_1=0$ and
+$P^{(1,\cdot)}_{0,0}=1$. The leaf data are $c'=r$, $k=1$, $\beta'\cdot H=Q+\tfrac{\kappa r^2}2$, $d=-m+\tfrac{\kappa r^3}6$, and
+$\chi=m+rQ-\tfrac{\kappa r^3}6-\tfrac{rc_2}{12}=\chi_*$. All other terms of \eqref{eq:genrank} involve leaves of lower rank or lower $Q$.
+\end{proof}
+
+\begin{remark}
+When a wall passes exactly through $(R,\tfrac{R^2}2)\in\partial U$, the evaluation point $p_R$ lies on $\partial U$ and $P^{(\cdot,\cdot)}$ is
+understood as a limit from inside $U$, as in the proof of Lemma~3 of~\cite{Alexandrov:2023ltz}. For $x\le r^2$ one uses the theorem with a smaller
+value of $r$. For $\kappa>1$ (not needed here) Lemma~\ref{lem:param} may require modifications for small $x$.
+\end{remark}
+
+\subsection{Refined hypotheses}\label{app:refined}
+\begin{proof}[Proof of Lemma~\ref{lem:refined}]
+We follow the proof of Theorem~\ref{thm:genrank} above and indicate the changes.
+
+\emph{(A$'$).} (A) is used there for two purposes. The first is $b_+^\ell\ge b_2>R$ for walls above $\ell_f$, which (A$'$) assumes
+directly. The second is to show that the rank-zero factor $E_0$ of every wall has $\ch_0=r'=0$. By Lemma~1 of~\cite{Alexandrov:2023ltz} along a wall,
+$r'b_+^\ell\le c\le(1+r')b_-^\ell$, and $b_-^\ell\le b_1$, $b_+^\ell\ge b_2$ for walls above $\ell_f$. So $r'\ge1$ needs an integer in
+$[r'b_2,(1+r')b_1]$, which (A$'$) excludes.
+
+\emph{(B$'$).} A wall $\ell_{c,y}$ with $L_c<y\le Y_c$ does not reach $b=R$ inside $U$, and the proof of the theorem cannot evaluate
+its jump there. By the wall-crossing formula along a wall (Lemma~\ref{lem:wcf}), the jump at a point $p\in\ell\cap U$ is a sum over
+admissible partitions of products of leaf indices with $\bOm_{p^+}(E_1)=\bOm_{T_c(p)^+}(F')$. The point $T_c(p)$ lies on the line
+$T_c(\ell)$, which passes through $T_c(\Pi(E_1))=(0,-y)=\Pi(F')$ with slope $s_{c,y}-c$. By BMT (I1) for $F'$, there is no semistable
+object of class $F'$ on, or just above, lines through $\Pi(F')$ of slope smaller than $\alpha'=-\tfrac{3m_1}{2y}$. Since $\alpha'$ decreases
+with $m_1$, (B$'$) gives $\bOm_{T_c(p)^+}(F')=0$ for all allowed $m_1$, so the wall carries no jump. The corresponding terms of
+\eqref{eq:genrank} vanish as well: condition (iv) leaves no $m_1$.
+
+\emph{(C$'$).} Walls with $c=R$ are treated in the same way. For $y>0$, BMT for $F'$ replaces the Castelnuovo bound, and hence (I7).
+For $y=0$, $E_1=\cO(RH)[1]$ by Bogomolov--Gieseker, so $m_1=0$. A partition then contributes only if $m_1^{\max}\ge0$, and a single leaf
+contributes $(-1)^\chi\chi\,\Om_{R,\mu}(\hq_0)$, which vanishes by assumption.
+
+The remaining steps of the proof are unchanged, and the sum of the jumps over all walls is \eqref{eq:genrank}.
+\end{proof}
+
+
+
+%======================================================================
+\section{The second prescription of Alexandrov and Bendriss}\label{app:second}
+%======================================================================
+The anomaly equation fixes the anomalous coefficients $g^{(r_1,\dots,r_n)}$ only up to modular ambiguities, which are free
+for small charges and propagate to larger ones~\cite[Section~3]{Alexandrov:2024wla}. Besides the solution used in
+Section~\ref{sec:mock} (Hecke-like operators for two charges, Vafa--Witten invariants of $\mathbb P^2$ for unit
+charges~\cite[Section~4]{Alexandrov:2024wla}), Alexandrov and Bendriss construct a second one from indefinite theta series on
+an extended lattice~\cite[Section~5]{Alexandrov:2024wla}, eqs.~(5.71) and (5.99) there. They show that the two
+are consistent: for two charges their difference is a weakly holomorphic modular form, and for three unit charges the
+combination (H.9) of~\cite{Alexandrov:2024wla} is a weak Jacobi form. Here we implement the second prescription for $X_{10}$
+and check that it gives the same $h_3$.
+
+\paragraph{Anomalous coefficients.} For $\kappa=1$ and $r=3$, Theorem~3.1 of~\cite{Alexandrov:2024wla} reads, in the second prescription,
+\begin{equation}\label{eq:h3AB2}
+h_{3,\mu}=h^{(0)\prime}_{3,\mu}+2\,h_1\sum_{\nu=0,1}\check G^{(1;2,1)}_{2\mu-3\nu}\,\tilde h^{(0)\prime}_{2,\nu}
++g^{(1;1,1,1)}_\mu\,h_1^3 ,
+\end{equation}
+to be compared with \eqref{eq:h3AB}: $H_\nu$ is replaced by $\check G^{(1;1,1)}_\nu$, so that the modular part
+$\tilde h^{(0)}_{2,\nu}$ of $\tilde h_2$ is replaced by $\tilde h^{(0)\prime}_{2,\nu}:=\tilde h_{2,\nu}-\check G^{(1;1,1)}_\nu\,h_1^2$; $G^{(3)}$ by $\check G^{(1;2,1)}$; and $\tfrac19\mathfrak g_3$ by $g^{(1;1,1,1)}$. The index of $\check G^{(1;2,1)}$ follows
+from~\cite[(D.24)]{Alexandrov:2024wla}; it is $2\mu-3\nu$ for the splitting $1+2$ and $3\nu-2\mu$ for $2+1$, and since
+$\check G_{-x}=\check G_x$ the two splittings contribute equally.\footnote{Ref.~\cite{Alexandrov:2024wla} lists the function for
+the ordering $(2,1)$ only. We use it for both orderings: any function with the right anomaly gives a valid solution.} We use the
+$\q$-expansions of $\check G^{(1;1,1)}_\nu$, $\check G^{(1;2,1)}_x$ ($x=0,\dots,3$) and $g^{(1;1,1,1)}_\mu$ given in eqs.~(I.1),
+(I.2) and (I.10) of~\cite{Alexandrov:2024wla}, nine terms each. As a check of the transcription, $\sum_\ell\big(\check
+G^{(1;1,1)}_\ell-H_\ell\big)\,\vartheta_\ell(\tau,0)$, with $\vartheta_\ell(\tau,0)=\sum_{k\in\Z+\ell/2}\q^{k^2}$, reproduces
+$7E_4^2E_6/(497664\,\Delta)$, the value at $z=0$ of the weak Jacobi form (H.3a) of~\cite{Alexandrov:2024wla} (whose overall sign
+depends on the convention in (H.2) there), to all eight orders available.
+
+\paragraph{Modular part.} These coefficients have deeper poles than those of the first prescription: $\check G^{(1;1,1)}_0=
+\tfrac7{497664}\,\q^{-1}+\dots$ whereas $H_0=-\tfrac1{12}+\dots$, and similarly for the others. The modular part
+$h^{(0)\prime}_3$ therefore has poles beyond the Bogomolov bound, down to $\q^{-51/8}$ for $\mu=0$ and $\q^{-161/24}$ for
+$\mu=\pm1$. The argument of Section~\ref{sec:mock} applies with one more power of $\Delta^{-1}$:
+\begin{equation}
+h^{(0)\prime}_{3,\mu}=\eta^{-162}\big(A'(E_4,E_6)\,\vartheta_\mu+B'(E_4,E_6)\,D\vartheta_\mu\big),
+\end{equation}
+with $A'$, $B'$ of weights 78 and 76, i.e.\ $7+7$ parameters. They are fixed uniquely by the eleven polar terms of $h_3$, with
+$t=\Om_3(\tfrac38)=248116927923$ as determined in Section~\ref{sec:t}, together with the vanishing of the coefficients of $\q^{-51/8}$, $\q^{-161/24}$ and
+$\q^{-137/24}$ in $h_3$. The first coefficients of the two modular parts are
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rll}
+\toprule
+& $h^{(0)}_3$, first prescription & $h^{(0)\prime}_3$, second prescription\\\midrule
+$\mu=0$: $\q^{-51/8}$ & $0$ & $\tfrac{161}{2293235712}$\\
+$\q^{-43/8}$ & $13$ & $\tfrac{130581007079}{10032906240}$\\
+$\q^{-35/8}$ & $-\tfrac{6871}2$ & $-\tfrac{165815721632569}{48157949952}$\\
+$\q^{-3/8}$ & $\tfrac{2186977612427}{54}$ & $-\tfrac{4000847987029234373129}{48157949952}$\\\midrule
+$\mu=\pm1$: $\q^{-161/24}$ & $0$ & $\tfrac{35}{41278242816}$\\
+$\q^{-137/24}$ & $0$ & $\tfrac{12859829}{22932357120}$\\
+$\q^{-113/24}$ & $33$ & $\tfrac{36216614609629}{1083553873920}$\\
+$\q^{7/24}$ & $\tfrac{105153708645827}6$ & $\tfrac{180072734201539590569467637}{13002646487040}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the modular part of $\tilde h_2$ is $\tilde h^{(0)\prime}_{2,0}=-\tfrac7{55296}\,\q^{-47/12}+\dots$ instead of
+$\tilde h^{(0)}_{2,0}=-\tfrac92\,\q^{-35/12}+\dots$.
+
+\paragraph{Result.} With the nine available terms of each anomalous coefficient, the coefficients of $h_3$ are determined up to
+$\hq_0=-\tfrac{13}8$ for $\mu=0$ and $\hq_0=-\tfrac{31}{24}$ for $\mu=\pm1$. Besides the polar terms, which are input, this
+includes four non-polar coefficients:
+\begin{equation}\begin{aligned}
+\bOm_3(-\tfrac58)&=-691524467182153, & \bOm_3(-\tfrac{13}8)&=\tfrac{1576532165971681703}9,\\
+\bOm_3(-\tfrac7{24})&=17303247371173, & \bOm_3(-\tfrac{31}{24})&=2553852683969084 .
+\end{aligned}\end{equation}
+All four coincide with those obtained from \eqref{eq:h3AB} in the first prescription, and they do so as polynomials in
+$t$ (e.g.\ $\bOm_3(-\tfrac58)=81\,t-711621938343916$ in both); in particular the
+relation \eqref{eq:linear} between $\Om_3(-\tfrac7{24})$ and $\Om_3(\tfrac38)$ used in Section~\ref{sec:t} is the same. The two
+prescriptions thus give different modular parts but the same generating function $h_3$, as expected. Computing further
+coefficients in the second prescription would require more terms of the series of~\cite[App.~I]{Alexandrov:2024wla}, or the
+theta series (5.71) and (5.99) there.
+
+\paragraph{Acknowledgments.} 
+We thank the CYCLOPS collaboration for discussions, and Soheyla Feyzbakhsh and Thorsten Schimannek
+for collaboration on closely related projects. We acknowledge support from Anthropic under their AI for Science programme.
+Claude Code and OpenAI Codex were used to optimize the direct integration method, to generalize the wall-crossing formulae
+of~\cite{Alexandrov:2023zjb,Alexandrov:2023ltz} to arbitrary D4-brane charge, 
+to compute the mock modular generating series, and to prepare a first version of this draft. 
+The authors assume responsibility for the results reported here.
+
+
+
+\section*{Version history}
+\begin{itemize}
+\item 19 November 2026: CYCLOPS header; earlier versions in the CYCLOPS repository.
+\item 24 November 2026: motivation for $X_{10}$ in the introduction; checks by the wall-scanning algorithm omitted; GV invariants written
+$\GV_d^{(g)}$ and the expansion variable $\q$; table of dimensions of spaces of modular forms; common bibliography;
+acknowledgments; introduction rewritten; Appendix~\ref{app:second} on the second prescription of Alexandrov and Bendriss, with the value of $t$ substituted; notation $\tilde h^{(0)}_{2,\nu}$, $\tilde h^{(0)\prime}_{2,\nu}$ for the modular parts of $\tilde h_2$; Remark~\ref{rem:range} comparing the range of Proposition~\ref{prop:range} with that of~\cite{Alexandrov:2023ltz}.
+\item 29 November 2026: hypothesis (H3) renamed (I7).
+\item 30 November 2026: introduction, Provenance and Data availability paragraphs and acknowledgments taken from the rewritten
+version \texttt{h3-x10-draft} (same folder), with its minor corrections (``composition'' replaced by ``partition'', wording in
+Section~\ref{sec:setting}); the paragraph on a rank-two consequence commented out; Appendix ``Files'' replaced by the Data
+availability paragraph, with the paths of the public repository; abstract of \texttt{h3-x10-draft}.
+\end{itemize}
+
+\bibliographystyle{utphys}
+\bibliography{cyclops}
+\end{document}

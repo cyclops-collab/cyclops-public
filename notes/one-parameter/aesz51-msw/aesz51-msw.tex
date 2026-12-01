@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{arydshln}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+%---------------------------------------------------------------------
+% CYCLOPS header at the top of the first page, with the stage of the
+% document and the validation status of its results (\notestage and
+% \notestatus, defined below). The logo is taken from
+% collaboration/assets/ of the repository (or from the note's own folder);
+% if it is not found, the header is printed without it.
+%---------------------------------------------------------------------
+\newcommand{\cyclopslogo}{%
+  \IfFileExists{cyclops_mark.png}{\includegraphics[height=1.1cm]{cyclops_mark.png}}{%
+  \IfFileExists{../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../collaboration/assets/cyclops_mark.png}}{%
+  \IfFileExists{../../../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../../../collaboration/assets/cyclops_mark.png}}{}}}}
+\makeatletter
+\def\cyclops@capfirst#1#2\@nil{\MakeUppercase{#1}#2}
+\newcommand{\cyclopsheader}{%
+  \vspace*{-1.6cm}%
+  \noindent\makebox[0pt][l]{\large\sffamily The CYCLOPS collaboration}%
+  \hfill\raisebox{-0.4\height}{\cyclopslogo}\hfill
+  \makebox[0pt][r]{\large\sffamily\expandafter\cyclops@capfirst\notestage\@nil
+    \edef\cyclops@status{\notestatus}\ifx\cyclops@status\@empty\else\ $\cdot$\ \notestatus\fi}\par
+  \vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\par}
+\let\cyclops@maketitle\maketitle
+\renewcommand{\maketitle}{\cyclopsheader{\let\newpage\relax\cyclops@maketitle}}
+\makeatother
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\GV}{\mathrm{GV}}
+
+% Stage of the document and validation status of its results (internal notes only),
+% shown in the CYCLOPS header.
+\newcommand{\notestage}{preliminary draft}
+\newcommand{\notestatus}{}
+
+\title{Abelian D4-D2-D0 indices on the double cover of $B_5$}
+\author{Boris Pioline\\[1mm]
+\normalsize Sorbonne Universit\'e, CNRS, Laboratoire de Physique Th\'eorique et Hautes Energies,\\
+\normalsize Campus Pierre et Marie Curie, 4 place Jussieu, F-75005, Paris, France\\
+\normalsize\texttt{pioline@lpthe.jussieu.fr}}
+\date{Version of 24 November 2026, 06:40 CET}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the S-duality conjecture for D4-D2-D0 indices, which predicts that their generating series are
+modular, for a one-parameter Calabi--Yau threefold of non-hypergeometric type. The threefold $X$ is a double cover of
+the quintic del Pezzo threefold $B_5$, branched along a quartic section, and its mirror is governed by the Picard--Fuchs
+operator AESZ \#51. Direct integration of the holomorphic anomaly equations determines its Gopakumar--Vafa invariants
+up to genus 60. Through the wall-crossing theorems relating Pandharipande--Thomas invariants to rank-zero
+Donaldson--Thomas invariants, these invariants fix all polar terms, and a number of non-polar ones, of the generating
+series of Abelian D4-D2-D0 indices. There are more polar terms than dimensions in the relevant space of vector-valued
+modular forms, and a unique modular form matches all of them, as well as all the computed non-polar coefficients. In
+turn, this modular form predicts Gopakumar--Vafa invariants beyond the reach of direct integration. Counts of curves on
+$B_5$ and of complete intersections in $X$ independently confirm both the Gopakumar--Vafa invariants and these
+predictions.
+\end{abstract}
+
+\section{Introduction}
+
+D4-D2-D0 bound states in type IIA string theory on a Calabi--Yau threefold $X$ lift to M5-branes wrapped on a divisor
+$\mathcal D\subset X$. Their indices are counted by the elliptic genus of the $(0,4)$ superconformal field theory
+of Maldacena, Strominger and Witten (MSW) \cite{Maldacena:1997de}. As a consequence, their generating series are
+expected to be modular, a property inherited from the S-duality of type IIB string theory. For an irreducible divisor,
+the generating series of D4-D2-D0 indices with fixed D4-brane charge is then a vector-valued modular form of weight
+$-\frac32$ \cite{Gaiotto:2006wm,deBoer:2006vg}. Such a modular form is determined by its polar
+terms, which are accessible as bound states of D6 and anti-D6 branes \cite{Denef:2007vg}. This was used to test
+modularity for the quintic and other hypergeometric models \cite{Gaiotto:2007cd}. For reducible divisors the
+generating series are mock modular \cite{Alexandrov:2018lgp,Alexandrov:2019rth}; see \cite{Alexandrov:2025sig} for a
+review.
+
+Recent progress has made these predictions testable in many examples. In \cite{Alexandrov:2022pgd}, the polar terms
+of the generating series of Abelian D4-D2-D0 indices were estimated from bound states of a single
+D6-anti-D6 pair, leading to candidate modular forms with integer coefficients for ten of the thirteen hypergeometric
+one-parameter models. In \cite{Alexandrov:2023zjb}, explicit wall-crossing
+formulae proved by Feyzbakhsh \cite{Feyzbakhsh:2022ydn}, based on work with Thomas
+\cite{Feyzbakhsh:2023dvv,Feyzbakhsh:2021rcv,Feyzbakhsh:2021nds} (assuming the Bayer--Macr\`\i--Toda conjecture
+\cite{Bayer:2011xb}) were combined with the Gopakumar--Vafa (GV) invariants obtained by direct integration of the
+holomorphic anomaly equations \cite{Bershadsky:1993cx,Huang:2006hq}. This determined the polar terms rigorously, and hence the
+modular form, for several hypergeometric models, and conversely produced GV invariants of genus higher than direct
+integration alone can reach. The two-D4 case, where mock modularity enters, was treated in \cite{Alexandrov:2023ltz}.
+In \cite{McGovern:2024kno}, similar results were obtained for further threefolds, mostly free quotients of
+hypergeometric models.
+
+In this note we extend this program to a one-parameter model whose Picard--Fuchs operator is not hypergeometric: the
+double cover $X$ of the quintic del Pezzo threefold $B_5$ branched along a quartic section, with mirror operator
+AESZ \#51 \cite{Almkvist:2005qoo,cycluster}. This model appears in \cite{Katz:2022lyl} as the smooth deformation of a nodal
+double cover, and it is related by a conifold transition to a two-parameter K3-fibered model of
+\cite{Doran:2024kcb}. Its point at infinity has resonant exponents, and we show that the amplitudes are regular there, as at a
+Gepner point: we identify it as a $\Z_4$ Landau--Ginzburg orbifold of a quartic potential on the cone over $B_5$. With this boundary condition, direct integration reaches genus 60 (Section~\ref{sec:geometry}). The GV
+invariants then fix all 19 polar coefficients of the Abelian generating series, and 24 non-polar ones. Since the space
+of vector-valued modular forms with the same polar structure has dimension 17, the polar coefficients overdetermine the
+modular form. We find a unique solution, which matches all 43 computed coefficients (Section~\ref{sec:msw}). It predicts
+GV invariants of degree $\ge30$ near the Castelnuovo bound, and, if correct, would allow direct integration up to
+genus 80. In Section~\ref{sec:curves} we interpret the GV invariants of highest genus in low degree as Euler
+characteristics of Hilbert schemes of rational curves on $B_5$, and those in degree $10k$ in terms of complete
+intersections, which confirms both the direct integration and the modular predictions. Section~\ref{sec:outlook}
+summarizes the results and discusses two open directions.
+
+\section{Geometry and direct integration}\label{sec:geometry}
+
+\subsection{The double cover of $B_5$}
+
+The quintic del Pezzo threefold $B_5=\mathrm{Gr}(2,5)\cap\PP^6$ is a smooth Fano threefold of index 2 and degree 5:
+$-K_{B_5}=2H_B$ with $H_B^3=5$, $c_2(B_5)\cdot H_B=12$ and $\chi(B_5)=4$. Let $\pi:X\to B_5$ be the double cover
+branched along a smooth surface $S\in|4H_B|$. Since the branch divisor is twice $2H_B=-K_{B_5}$, $X$ is a Calabi--Yau
+threefold. With $H=\pi^*H_B$ the generator of the Picard lattice, the intersection numbers are given by
+\begin{equation}
+\begin{gathered}
+ \kappa=H^3=2H_B^3=10,\qquad c_2(X)\cdot H=2\,(c_2(B_5)+4H_B^2)\cdot H_B=64,\\
+ \chi(X)=2\chi(B_5)-\chi(S)=8-208=-200,
+\end{gathered}
+\end{equation}
+using $c(TX)=\pi^*\big[c(TB_5)(1+2H_B)/(1+4H_B)\big]$ and
+$\chi(S)=\int_{B_5}(c_2(B_5)+8H_B^2)\cdot4H_B=208$. Thus $h^{1,1}=1$ and $h^{2,1}=101$. Moreover $X$ is simply connected: since $B_5$ is simply connected with
+$H^2(B_5,\Z)=\Z H_B$ and $S\in|4H_B|$ is smooth and ample, $\pi_1(B_5\setminus S)$ is abelian, hence cyclic of
+order 4 generated by a meridian $\gamma$ of $S$; the unramified double cover $X\setminus\pi^{-1}(S)$ has fundamental group
+$\langle\gamma^2\rangle\cong\Z_2$, generated by the meridian of the ramification divisor $\pi^{-1}(S)$, which becomes
+trivial in $X$. We will also use
+\begin{equation}
+ \chi_{\mathcal D}=\chi(\mathcal O_X(H))=\frac\kappa6+\frac{c_2(X)\cdot H}{12}=7,\qquad
+ \frac{\kappa+c_2(X)\cdot H}{24}=\frac{37}{12}.
+\end{equation}
+The threefold $X$ also arises by a conifold transition from the two-parameter K3-fibered threefold $X_5^{[2,2]}$ of
+\cite{Doran:2024kcb}. This threefold, with Hodge numbers $(h^{1,1},h^{2,1})=(2,62)$ and $\chi=-120$, is fibered by
+K3 surfaces of degree 10 and admits a Tyurin degeneration into two copies of $B_5$. Shrinking its 40 rational curves
+of class $(0,1)$ and smoothing the resulting nodes yields the double cover of $B_5$, with
+$\chi=-120-2\cdot40=-200$; the divisor class $J_1$, with $J_1^3=10$ and $c_2(X_5^{[2,2]})\cdot J_1=64$, becomes $H$.
+
+\subsection{The mirror and its Picard--Fuchs operator}\label{sec:mirror}
+
+The periods of the mirror family are annihilated by the operator 4.2.7 of the Calabi--Yau operator database
+\cite{cycluster} (AESZ \#51, the Hadamard product ``C$*$b'' of \cite{Almkvist:2005qoo}), with $\theta=z\frac{d}{dz}$,
+\begin{equation}
+ \mathcal L=\theta^4-4z\,(4\theta+1)(4\theta+3)(11\theta^2+11\theta+3)-16z^2(4\theta+1)(4\theta+3)(4\theta+5)(4\theta+7).
+ \label{eq:L}
+\end{equation}
+Its holomorphic solution at $z=0$ is
+\begin{equation}
+ \varpi_0(z)=\sum_{n\ge0}\binom{4n}{2n}\binom{2n}{n}\,A_n\,z^n=1+36z+7980z^2+2716560z^3+\dots,\qquad
+ A_n=\sum_{k=0}^n\binom nk^2\binom{n+k}k,
+\end{equation}
+the Hadamard product of the hypergeometric sequence $\frac{(4n)!}{(2n)!\,n!^2}$ with the Ap\'ery numbers $A_n$.
+The operator has three singular points.
+\begin{itemize}
+\item A point of maximal unipotent monodromy at $z=0$, the large volume limit of $X$.
+\item A pair of conifold points at the roots $\alpha_\pm=(-11\pm5\sqrt5)/128$ of $\Delta(z)=1-704z-4096z^2$, with
+exponents $(0,1,1,2)$. There is no apparent singularity.
+\item The point $z=\infty$, with exponents $(\frac14,\frac34,\frac54,\frac74)$. These differ by integers, but the local
+solutions have no logarithms, and the monodromy has order 4.
+\end{itemize}
+The Yukawa coupling is $z^3C_{zzz}=10/\Delta(z)$. The mirror map has no normalization constant, and the genus-zero GV
+invariants, which we denote by $\GV^{(g)}_d$ (genus $g$, degree $d$), are $\GV^{(0)}_{d}=920,\,50520,\,5853960,\dots$, ten times the instanton numbers of the database.
+
+The topological data above are confirmed by numerical analytic continuation of the integral periods. In the
+$\widehat\Gamma$-class basis built with $(\kappa,c_2(X)\cdot H,\chi)=(10,64,-200)$, the D6-brane period vanishes at
+$\alpha_+$, and the monodromies around both conifold roots are integral transvections of content 1: a single
+hypermultiplet becomes massless at each root. Genus-one integrality also selects $\chi=-200$. The continuation also gives the normalization of the vanishing period at the conifold pair. Near each root, let
+$w_0^c=1+O(\delta)$ and $w_1^c=\delta+O(\delta^2)$ be the regular and vanishing Frobenius solutions in a local
+coordinate $\delta$, and $U=w_1^c/w_0^c$. The vanishing integral period, divided by $w_0^c$, is the flat coordinate
+$t_c=k_U\,U+O(U^2)$, which defines $k_U$. We find
+\begin{equation}
+ k_U^2=\frac{123}{40960}-\frac{341}{160}\,\alpha,\qquad \alpha^2+\frac{11}{64}\,\alpha-\frac1{4096}=0 .
+ \label{eq:kU}
+\end{equation}
+\subsection{The point at infinity as a Landau--Ginzburg orbifold}\label{sec:LG}
+
+The finite monodromy at $z=\infty$ has a simple physical origin. Since $\mathrm{Gr}(2,5)=\mathbb C^{2\times5}/\!/U(2)$,
+and $X$ is a quartic in the weighted cone over $B_5$ with an extra coordinate $y$ of weight 2, $X$ is the large-volume
+phase of a $U(2)$ gauged linear sigma model \cite{Witten:1993yc,Hori:2006dk} with five doublets $x_i$, whose baryons
+$B_{ij}=\epsilon_{\alpha\beta}x_i^\alpha x_j^\beta$ are the Pl\"ucker coordinates, and with fields $y$, $p_a$
+($a=1,2,3$) and $p_0$, invariant under $SU(2)$, which transform under $U(2)$ as the powers $2$, $-1$ and $-4$ of the
+determinant. The superpotential is
+\begin{equation}
+ W=\sum_{a=1}^3p_a\,L_a(B)+p_0\big(y^2-f_4(B)\big),
+ \label{eq:WGLSM}
+\end{equation}
+where the linear forms $L_a$ cut out $\PP^6\subset\PP^9$ and $f_4$ is a quartic. The Calabi--Yau condition holds, since the
+total $U(1)$ charge vanishes, $5+2-3-4=0$, and $z\to\infty$ is the limit $\zeta\to-\infty$ of the Fayet--Iliopoulos parameter.
+
+\paragraph{The orbifold phase.} For $\zeta\ll0$ the $D$-term forces $p\neq0$. The $p_a$ give the doublets the
+antisymmetric mass matrix $A(p)=\sum_ap_aL_a$. For smooth $B_5$ the net $\langle L_1,L_2,L_3\rangle$ contains no form
+of rank $\le2$, since these form the cone over $\mathrm{Gr}(2,5)$, of codimension 3 in $\Lambda^2(\mathbb C^5)^*$. Hence
+$A(p)$ has rank 4 whenever $(p_1,p_2,p_3)\neq0$, which leaves a single massless doublet, and $SU(2)$ with one doublet
+has no supersymmetric vacuum \cite{Hori:2006dk}. The vacuum therefore sits at $p_a=0$, $p_0\neq0$, the $\Z_4$ point of
+the weighted projective plane $\PP(1,1,1,4)$ of the $p$'s. There $y$ is massive, and the vacuum expectation value of
+$p_0$ breaks $U(2)$ to $\{g\in U(2):\det g^4=1\}$, an extension of $\Z_4$ by $SU(2)$. Since
+$\mathbb C^{2\times5}/\!/SL(2)$ is the affine cone over $\mathrm{Gr}(2,5)$, the low-energy theory is, at least
+classically, the Landau--Ginzburg orbifold
+\begin{equation}
+ \Big[\,C(B_5)\times\mathbb C_y\,,\ W=y^2-f_4\,\Big]\big/\Z_4 ,
+ \label{eq:LGorb}
+\end{equation}
+where $C(B_5)\subset\mathbb C^7$ is the affine cone over $B_5$, and the generator $g$ of $\Z_4$ acts by $i$ on the
+coordinates of $\mathbb C^7$ and by $-1$ on $y$.\footnote{This is the analogue of the Gepner point of the octic $X_8$,
+the double cover of $\PP^3$ branched along an octic surface, which is $[\mathbb C^4\times\mathbb C_y,\ y^2-f_8]/\Z_8$.
+There the even sectors are projected out by the same mechanism as below, and each odd sector carries a single state,
+with exponents $\frac18,\frac38,\frac58,\frac78$. By contrast, for $X_{4,4}\subset\PP(1^4,2^2)$ the exponents at
+$z=\infty$, $(\frac14,\frac14,\frac34,\frac34)$, give the same eigenvalues $\pm i$ as here, but they come with
+logarithms: the monodromy has infinite order, and $z=\infty$ is not an orbifold point.} Two consistency checks support this identification: the central charge of
+\eqref{eq:LGorb} is that of a Calabi--Yau threefold, and its untwisted sector reproduces the complex structure
+deformations of $X$.
+\begin{itemize}
+\item \emph{Central charge.} With $W$ of weight 1 the coordinates of $C(B_5)$ have weight $\frac14$. Since $B_5$ has
+index 2, the holomorphic volume form of the four-dimensional cone has weight $2\cdot\frac14$, and the cone contributes
+$\frac c3=4-2\cdot\frac12=3$. The field $y$, of weight $\frac12$, contributes $1-2\cdot\frac12=0$. Hence $c=9$.
+\item \emph{Untwisted moduli.} The marginal deformations of $W$ are the quartics on $B_5$ modulo the derivatives of
+$f_4$ along the vector fields of the cone, which are the Euler field and the $\mathfrak{sl}_2$ of
+$\mathrm{Aut}(B_5)=PGL(2)$. Their number, $h^0(\mathcal O_{B_5}(4))-4=105-4=101$, is $h^{2,1}(X)$. Together with the
+identity and its spectral-flow partners, the untwisted sector gives the $2+2h^{2,1}=204$ Ramond ground states
+of $H^3(X)$.
+\end{itemize}
+
+\paragraph{Twisted sectors.} Since the Witten index of the untwisted sector is $-204$ while $\chi(X)=-200$, the twisted
+sectors must supply the remaining four Ramond ground states, those of $H^{\rm even}(X)$:
+\begin{itemize}
+\item \emph{$\ell=2$.} The element $g^2$ acts by $-1$ on $\mathbb C^7$ and trivially on $y$. The ground state of the
+massive field $y$, which is untwisted in this sector, is odd under $g$, since $g$ acts by $-1$ on $y$
+\cite{Vafa:1989xc}, so the whole sector is projected out. In the periods, it shows up as the factor $1/(2n)!$ in the coefficients
+$\frac{(4n)!}{(2n)!\,n!^2}A_n$ of $\varpi_0$: continued to $n\in-\frac12+\Z$, this factor vanishes, so there is no
+exponent in $\frac12+\Z$.
+\item \emph{$\ell=1,3$.} Away from the vertex of the cone, $g$ and $g^3$ have no fixed points. By the index count they
+carry four states in total, and charge conjugation $\ell\to-\ell$ splits them as $2+2$. On $\mathbb C^n$ an isolated
+fixed point supports a single twisted ground state; here the singular vertex of $C(B_5)$ supports two. On the period
+side, the coefficients of $\varpi_0$ obey a three-term (second-order) recursion, inherited from Ap\'ery's recursion
+$(n+1)^2A_{n+1}=(11n^2+11n+3)A_n+n^2A_{n-1}$. Each surviving class $n\in-\frac\ell4+\Z$ therefore carries a
+two-dimensional space of solutions, with exponents $\frac\ell4$ and $\frac\ell4+1$. For the octic the recursion is first
+order, and each surviving sector carries one state. The number 2 also equals the Witten index $\binom{2}{1}$ of
+$Sp(1)=SU(2)$ with five doublets \cite{Hori:2011pd}, the theory of the five massless doublets at $p_a=0$. We have not
+derived the twisted spectrum from first principles, however.
+\end{itemize}
+Ordering the four states by their charge $q=0,1,2,3$ in the $(a,c)$ ring, that is by the exponents
+$\frac14,\frac34,\frac54,\frac74$, they correspond to $H^0,H^2,H^4,H^6$ of $X$. The sector $\ell=1$ contains $H^0$ and
+$H^4$, and the sector $\ell=3$ contains $H^2$ and $H^6$. The quantum symmetry thus acts as $i\,(-1)^k$ on $H^{2k}(X)$, and
+$g^2=-1$. This last relation is a consequence of Kn\"orrer periodicity \cite{Knorrer:1987} for the factor $y^2$.
+
+The numerical continuation of Section~\ref{sec:mirror} confirms this. In the basis
+$(\Pi_{D0},\Pi_{D2},\Pi_{D4},\Pi_{D6})=(\varpi_0,\ \frac{\varpi_1}{2\pi i},\
+\frac{c_2\cdot H}{24}\varpi_0-\frac{\kappa\varpi_2}{(2\pi i)^2},\
+\frac{\kappa\varpi_3}{(2\pi i)^3}+\frac{c_2\cdot H}{24}\frac{\varpi_1}{2\pi i}+\frac{\zeta(3)\chi}{(2\pi i)^3}\varpi_0)$
+of integral periods, the monodromy for $u\to e^{2\pi i}u$ is
+\begin{equation}
+ M_\infty=\begin{pmatrix}9&2&-2&-5\\4&0&-1&-2\\0&9&0&-2\\18&0&-4&-9\end{pmatrix},\qquad M_\infty^2=-1 .
+ \label{eq:Minf}
+\end{equation}
+In particular, no period vanishes at $z=\infty$, and the point is a regular orbifold
+point of the conformal field theory, without the logarithms of a hybrid point. This justifies the regularity condition
+of Section~\ref{sec:bc}.
+
+\subsection{Boundary conditions and direct integration}\label{sec:bc}
+
+The genus-$g$ topological amplitude is written in the Yamaguchi--Yau form \cite{Yamaguchi:2004bt}
+\begin{equation}
+ F^{(g)}(z)=\big(z^3C_{zzz}\big)^{1-g}P^{(g)}(v_1,v_2,v_3;z)+f_g(z),
+\end{equation}
+where the polynomial $P^{(g)}$ in the generators $v_i$ is fixed recursively by the holomorphic anomaly equations
+\cite{Bershadsky:1993cx}. The holomorphic ambiguity
+\begin{equation}
+ f_g(z)=\sum_{i=0}^{2g-2}a_iz^i+\sum_{j=1}^{2g-2}\frac{b_jz+b'_j}{\Delta(z)^j}
+\end{equation}
+has $6g-5$ unknown coefficients. The polynomial part has degree $2g-2$ because the Yukawa coupling has a double zero
+at $z=\infty$. The following conditions are imposed.
+\begin{enumerate}
+\item \emph{Conifold gap} \cite{Huang:2006hq}. At each root $\alpha_\pm$, with $U$ the flat coordinate built from the
+vanishing period and $w_0^c$ the regular period,
+$(w_0^c)^{2g-2}F^{(g)}=\frac{|B_{2g}|}{2g(2g-2)}\,k_U^{2g-2}U^{2-2g}+O(U^0)$, with $k_U^2$ from \eqref{eq:kU}. Treating
+the two roots together over $\Q(\sqrt5)$, this gives $4g-4$ rational conditions.
+\item \emph{Constant map} at $z=0$:
+$F^{(g)}\to(-1)^g\frac{\chi}{2}\frac{|B_{2g}B_{2g-2}|}{2g(2g-2)(2g-2)!}$, one condition.
+\item \emph{Regularity at $z=\infty$.} Let $u=1/z$ and $w_0=u^{1/4}\hat w_0(u)$ the local period with the smallest
+exponent. Then $w_0^{2g-2}F^{(g)}$ must be regular at $u=0$ in the frame $(u^{1/4},u^{3/4})$ of the two smallest
+exponents, as at the Gepner point of the quintic \cite{Huang:2006hq}; this is justified by the orbifold
+interpretation of Section~\ref{sec:LG}. Since $\hat w_0^{2g-2}F^{(g)}$ has a pole of
+order at most $2g-2$ in $u$, this gives $2(g-1)-\lfloor\frac{g-1}2\rfloor$ conditions.
+\item \emph{Vanishing GV invariants}: the rigorous vanishing for $d\le4$ shown in Section~\ref{sec:curves}, and the Castelnuovo-type bound $\GV^{(g)}_{d}=0$ for
+$g>1+\frac d2+\frac{d^2}{2\kappa}$. For curves lying on a surface in $|H|$ this follows from the Hodge index
+theorem, but in general it is conjectural; for the quintic, the analogous bound was proven in~\cite{Alexandrov:2023zjb},
+assuming the BMT conjecture, and independently in~\cite{Liu:2022agh}.
+\end{enumerate}
+Regularity at infinity is not automatic for resonant exponents, but here it holds: imposing only the gap and $\GV^{(2)}_{1}=\GV^{(2)}_{2}=\GV^{(2)}_{3}=0$, the genus-2 solution has
+$\hat w_0^{\,2}F^{(2)}=\frac{773}{46080}+O(u)$ in the frame $(u^{1/4},u^{3/4})$. In the frames $(u^{1/4},u^{5/4})$ and
+$(u^{1/4},u^{7/4})$ it behaves instead as $-\frac{32}3u^{-2}$ and $-\frac{256}3u^{-2}$.
+
+Conditions 1--3 leave $N_{\rm need}(g)=\lfloor\frac{g-1}2\rfloor$ coefficients, to be fixed by vanishing GV
+invariants. The Castelnuovo-type bound supplies $\#\{d:1+\frac d2+\frac{d^2}{20}<g\}\simeq\sqrt{20g}$ of them. The
+count holds up to genus 60 and fails first at genus 61, so $g_{\max}=60$.
+
+The integration confirms this prediction. Every linear system up to genus 58 is overdetermined: by 3, 2, 3, 3, 4
+equations at genus $2,\dots,6$, by 4 to 6 equations up to genus 40, by 3 at genus 41--45, by 2 at genus 50 and by 1
+at genus 55--58. The systems at genus 59 and 60 are
+exactly determined, with 349 and 355 equations for as many unknowns. All systems are consistent, and all GV
+invariants are integers. The regularity at infinity holds with margin at every genus; at genus 60, for instance, the six
+coefficients of $u^{-118},\dots,u^{-113}$ vanish identically. At genus 61 the count fails by one, and the integration stops there. We optimized the
+recursion by eliminating one of the three generators, as described in \cite{CYCLOPS:reduced}; up to genus 25 the reduced recursion and the original one agree
+on all 780 invariants. The resulting table, for $g\le60$ and $d\le30$,
+begins with
+\begin{equation}
+\begin{array}{c|rrrrrrr}
+ g\backslash d & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline
+ 0 & 920 & 50520 & 5853960 & 999820120 & 210541591520 & 50726392934600 & 13414062769202760\\
+ 1 & 0 & 3 & -1840 & 340009 & 1947267584 & 1647668876313 & 1015529214081408\\
+ 2 & 0 & 0 & 0 & 580 & -346840 & 1058149280 & 9922992514680\\
+ 3 & 0 & 0 & 0 & 5 & -3680 & 1034700 & 963998080\\
+ 4 & 0 & 0 & 0 & 0 & 0 & 1520 & 16559080\\
+ 5 & 0 & 0 & 0 & 0 & 0 & 10 & -11040
+\end{array}
+\end{equation}
+At every genus $g\ge3$ the first non-vanishing degree is either the first degree allowed by the Castelnuovo-type bound
+or the next one, so the bound is essentially saturated. In degree 30, for instance, the invariants of the three highest
+genera are $\GV^{(58)}_{30}=-80013100$, $\GV^{(59)}_{30}=133535$ and $\GV^{(60)}_{30}=12120$.
+
+In \cite{Katz:2022lyl} this model appears as the smooth deformation of a double cover of $B_5$ with 50 nodes,
+whose dual is the Pfaffian Calabi--Yau threefold in $\PP^6_{1111222}$ (AESZ \#238). The non-commutative resolution of
+the nodal double cover has the same $J^3=10$ and $c_2\cdot J=64$, and its $\Z_2$-refined GV invariants add up to ours,
+$\GV^{(g)}_{d}=\GV^{(g)}_{d,0}+\GV^{(g)}_{d,1}$ (e.g.\ $920=460+460$, $3=0+3$, $580=280+300$). All 72 invariants $\GV^{(g)}_{d}$ with $g\le10$,
+$d\le11$ listed in Appendix~C of \cite{Katz:2022lyl} agree with ours.
+
+\section{Abelian D4-D2-D0 indices}\label{sec:msw}
+
+\subsection{Modularity}
+
+A D4-D2-D0 charge with D4-brane charge $r$ is a rank-zero class $\gamma=(0,rH,\mathrm{ch}_2,\mathrm{ch}_3)$. Its D2-brane
+charge $\mathrm{ch}_2\cdot H+\frac{\kappa r^2}2$ is an integer, shifted by $\kappa r$ under the spectral flow
+$\gamma\mapsto\gamma\otimes\mathcal O(H)$, and we denote by $\mu\in\Z/\kappa r\Z$ its residue class. The invariant D0-brane charge
+\begin{equation}
+ \hat q_0=\mathrm{ch}_3-\frac{(\mathrm{ch}_2\cdot H)^2}{2\kappa r}+\frac{c_2(X)\cdot H\,r}{24}
+ \le\frac{\kappa r^3+c_2(X)\cdot H\,r}{24}
+\end{equation}
+is unchanged by spectral flow. Since $\mathrm{ch}_3+\frac{c_2(X)\cdot H\,r}{12}=\chi(\gamma)\in\Z$ by Hirzebruch--Riemann--Roch, it
+takes values in the shifted lattice
+\begin{equation}
+ \hat q_0\in\frac{\kappa r^3+c_2(X)\cdot H\,r}{24}-\frac{\mu^2}{2\kappa r}+\frac{r\mu}2+\Z .
+ \label{eq:q0lattice}
+\end{equation}
+For a (weak) stability condition $\sigma$, let $\bar\Omega_\sigma(\gamma)\in\Q$ be the generalized DT invariant of Joyce and
+Song~\cite{Joyce:2008pc}, which counts $\sigma$-semistable objects of class $\gamma$. For $\sigma$ generic with respect to $\gamma$, it is
+related to an integer invariant $\Omega_\sigma(\gamma)$ by the multicover formula
+\begin{equation}
+ \bar\Omega_\sigma(\gamma)=\sum_{d|\gamma}\frac{\Omega_\sigma(\gamma/d)}{d^2}.
+\end{equation}
+The D4-D2-D0 indices are the large volume limit $\bar\Omega_\infty(\gamma)$ of the invariants for tilt stability, which count
+$H$-Gieseker semistable sheaves of class $\gamma$; for Picard rank one this is the large volume attractor point. They are invariant
+under spectral flow, hence depend only on $(r,\mu,\hat q_0)$, and we set $\bar\Omega_{r,\mu}(\hat q_0)=\bar\Omega_\infty(\gamma)$,
+$\Omega_{r,\mu}(\hat q_0)=\Omega_\infty(\gamma)$. They are invariant under $\mu\to-\mu$.
+
+From now on we consider $r=1$, i.e.\ D4-branes wrapped on a divisor in the class $H$. Then $\gamma$ is primitive, so that
+$\bar\Omega_{1,\mu}(\hat q_0)=\Omega_{1,\mu}(\hat q_0)$ is an integer, and \eqref{eq:q0lattice} reads $\hat q_0\in\Delta_\mu+\Z$, with
+$\Delta_\mu$ defined below. The generating series
+\begin{equation}
+ h_\mu(\tau)=\sum_{\hat q_0\le\frac{\kappa+c_2(X)\cdot H}{24}}\Omega_{1,\mu}(\hat q_0)\,q^{-\hat q_0}
+ =q^{-\Delta_\mu}\sum_{n\ge0}c_{\mu,n}\,q^n,\qquad c_{\mu,n}=\Omega_{1,\mu}(\Delta_\mu-n),
+\end{equation}
+is conjectured to be a vector-valued modular form of weight $-\frac32$ for $SL(2,\Z)$, with a multiplier system
+determined by $\kappa$ and $c_2(X)\cdot H$ \cite{Gaiotto:2006wm,Alexandrov:2022pgd}. Here
+\begin{equation}
+ \Delta_\mu=\frac{\kappa+c_2(X)\cdot H}{24}-\Big\{\frac12\Big(\frac{\mu^2}{\kappa}+\mu\Big)\Big\},
+ \qquad\{x\}=x-\lfloor x\rfloor .
+\end{equation}
+Since the weight is negative, such a form is determined by its polar coefficients, those with $n<\Delta_\mu$. These
+are not independent: they satisfy as many linear relations as $n_{\rm polar}$ exceeds the dimension of the space of
+forms. For the double cover of $B_5$, with $\mu=0,\dots,5$ after the symmetry $\mu\to-\mu$,
+\begin{equation}
+ (\Delta_\mu)=\Big(\frac{37}{12},\frac{38}{15},\frac{173}{60},\frac{32}{15},\frac{137}{60},\frac73\Big),
+\end{equation}
+so $h_0$ has four polar terms and every other component three: $n_{\rm polar}=19$. The space of vector-valued modular
+forms with poles at most $q^{-\Delta_\mu}$ has dimension 17. A convenient basis \cite{Alexandrov:2023zjb} is
+\begin{equation}
+ h_\mu(\tau)=\frac{1}{\eta(\tau)^{4\kappa+c_2(X)\cdot H}}\sum_{\ell=0}^{6}P_\ell(E_4,E_6)\,D^\ell\vartheta_\mu(\tau),
+ \qquad
+ \vartheta_\mu(\tau)=(-1)^{\mu+\frac\kappa2}\sum_{k\in\Z+\frac{\mu}{\kappa}+\frac12}q^{\frac\kappa2k^2},
+ \label{eq:basis}
+\end{equation}
+with $4\kappa+c_2(X)\cdot H=104$. Here $D^\ell$ is the $\ell$-th iterate of the Serre derivative
+$D_w=q\frac{d}{dq}-\frac{w}{12}E_2$, starting from the weight $\frac12$ of $\vartheta_\mu$, and $P_\ell$ is a modular
+form of weight $50-2\ell$. The 19 polar coefficients must therefore satisfy two linear relations.
+
+\subsection{From GV invariants to D4-D2-D0 indices}
+
+Let $\PT(d,m)$ denote the Pandharipande--Thomas invariant counting stable pairs with $\mathrm{ch}_2\cdot H=d$ and
+$\mathrm{ch}_3=m$. It vanishes for $m<-\mathcal C(d)$, with
+$\mathcal C(d)=\lfloor\frac{2d^2}{3\kappa}+\frac d3\rfloor$ for $d<\kappa$ and
+$\lfloor\frac{d^2}{2\kappa}+\frac d2\rfloor$ otherwise. The PT invariants are given by the GV invariants through the
+GV/PT relation, and $\PT(d,m)$ involves the GV invariants of degree $d$ only through $\GV^{(g)}_{d}$ with $g\ge1-m$. Set
+$x=d/\kappa$ and $\alpha=-\frac{3m}{2d}$, and let
+\begin{equation}
+ f(x)=\begin{cases}x+\frac12,&0<x<1,\\ \sqrt{2x+\frac14},&1\le x<\frac{15}8,\\ \frac23x+\frac34,&\frac{15}8\le x<\frac94,\\
+ \frac13x+\frac32,&\frac94\le x<3,\\ \frac12x+1,&x\ge3.\end{cases}
+\end{equation}
+
+\begin{theorem}[\cite{Alexandrov:2023zjb}, Theorem~1]\label{thm:1}
+Assume that $X$ has Picard rank one and satisfies the BMT conjecture. If $\alpha>f(x)$, then
+\begin{equation}
+ \PT(d,m)=\sum_{(d',m')\in M_{d,m}}(-1)^{\chi_{d',m'}}\chi_{d',m'}\,\PT(d',m')\,\Omega_{1,d-d'}(\hat q_0'),
+ \label{eq:thm1}
+\end{equation}
+with $\chi_{d',m'}=d+d'+m-m'-\chi_{\mathcal D}$,
+$\hat q_0'=\frac{\kappa+c_2(X)\cdot H}{24}+m'-m-\frac{(d-d')^2}{2\kappa}-\frac{d+d'}2$, and $M_{d,m}$ the set of
+integers $(d',m')$ with $0\le d'\le d+\kappa\big(\frac12-\alpha\big)$ and
+$-\mathcal C(d')\le m'\le\frac{(d-d')^2}{2\kappa}+\frac{d+d'}2+m$.
+\end{theorem}
+
+The term $(d',m')=(0,0)$ contains the index $\Omega_{1,d}(\hat q_0)$ itself. With $d=\kappa k\pm\mu$ and
+$n=m+\lfloor\frac{d^2}{2\kappa}+\frac d2\rfloor$, eq.~\eqref{eq:thm1} can thus be inverted for $c_{\mu,n}$, at any
+spectral flow $k$ for which $\alpha>f(x)$. The other terms involve PT invariants of lower degree and indices with
+larger $\hat q_0$, determined recursively in the same way. Conversely, when the $c_{\mu,n}$ are known,
+eq.~\eqref{eq:thm1} predicts PT invariants, hence GV invariants near the Castelnuovo bound. When
+$0\le\frac{\kappa+c_2(X)\cdot H}{24}-\hat q_0<\frac\kappa{32}$, Theorem~4 of \cite{Alexandrov:2023zjb} gives the index directly in terms of products of PT and rank-one DT invariants. Here it
+applies to $c_{0,0}$ and $c_{2,0}$ only.
+
+\subsection{Results}
+
+Our GV invariants determine all PT invariants of degree $d\le29$, and those of degree 30 once $\GV^{(61)}_{30}$, the only
+GV invariant of degree 30 beyond genus 60, is known. Theorem~\ref{thm:1} at $(d,m)=(30,-60)$ gives
+$\PT(30,-60)=\GV^{(61)}_{30}=259=(\chi_{\mathcal D}+30)\chi_{\mathcal D}$, as expected for the invariant at the Castelnuovo
+bound \cite{Alexandrov:2023zjb}. The next two values, $\PT(30,-59)$ and $\PT(30,-58)$, obtained from $c_{0,1}$ and
+$c_{0,2}$ (themselves determined at $d=20$), agree with our GV invariants.
+
+We choose in each case the minimal admissible $k$, and a sign of $\mu$ for which all PT invariants involved have degree
+$d\le30$. This gives, for $\mu=0,\dots,5$ (rows) and $n=0,\dots,5$ (columns), with a dashed line separating the polar
+coefficients (on the left) from the non-polar ones,
+\begin{equation}
+ \arraycolsep=2.5pt
+ \big(c_{\mu,n}\big)=\left(
+ \begin{array}{cccccc}
+ 7 & -1200 & 97513 & \multicolumn{1}{c:}{-2702320} & -852068030 & 19245031382944 \\ \cdashline{4-4} \noalign{\vskip 2mm}
+ 0 & 4600 & \multicolumn{1}{c:}{-720360} & -23758080 & 215552431320 & 986448675384400 \\[1mm]
+ 0 & 15 & \multicolumn{1}{c:}{-204480} & 32942410 & 1159458640 & 82681790387005 \\[1mm]
+ 0 & 7360 & \multicolumn{1}{c:}{16470760} & -2287585520 & 10046015154800 & 13139360108931440 \\[1mm]
+ 10 & -2400 & \multicolumn{1}{c:}{1202115} & -2135639840 & 1860505628815 & -\frac{\PT(34,-69)}{42}-6771200 \\[1mm]
+ 0 & 5520 & \multicolumn{1}{c:}{-1087440} & -3822611408 & 808703634800 & \frac{\PT(35,-73)}{45}+\frac{19702720}{9}
+ \end{array}\right).
+ \label{eq:cmn}
+\end{equation}
+For $\mu=1,\dots,4$, the representative $-\mu$ ($d=29,28,27,26$) gives access to entries which with $+\mu$ would
+require PT invariants of degree $\mu+30$. Only $c_{4,5}$ and $c_{5,5}$ remain in terms of PT invariants of degree 34
+and 35, which involve GV invariants outside the computed range.
+\begin{itemize}
+\item All 19 polar coefficients are known.
+\item The same procedure yields $c_{0,n}$ up to $n=9$, $c_{1,n}$ up to $n=8$ and $c_{2,n}$ up to $n=7$. In all,
+$N_\mu=10,9,8,6,5,5$ consecutive coefficients are known for $\mu=0,\dots,5$, 43 in total.
+\item All 54 admissible evaluations with $d\le29$ (both signs, every admissible $k$, $n\le5$) give mutually
+consistent results, a nontrivial check of Theorem~\ref{thm:1} and of the GV invariants.
+\item Theorem~4 of \cite{Alexandrov:2023zjb} gives $c_{0,0}=(-1)^{\chi_{\mathcal D}+1}\chi_{\mathcal D}=7$ and
+$c_{2,0}=0$ (an empty sum), in agreement with \eqref{eq:cmn}. The value $c_{0,0}=\chi(\mathcal O_X(H))$ is the
+expected count of the most polar D6-$\overline{\rm D6}$ bound state.
+\end{itemize}
+The restriction $\alpha>f(x)$ is crucial. With one unit less of spectral flow, the right-hand side of \eqref{eq:thm1}
+reproduces some entries of \eqref{eq:cmn}, but not others; for instance it would give $c_{0,0}=3$.
+
+\paragraph{The modular form.} The 19 polar coefficients satisfy the two linear relations required by modularity: the
+17 polar coefficients other than $c_{0,3}$ and $c_{1,2}$ fix a unique form of the type \eqref{eq:basis}, and its
+expansion reproduces $c_{0,3}$ and $c_{1,2}$. This form has
+{\small
+\begin{equation}
+\begin{aligned}
+ P_0={}&\tfrac{7412397465328592819923841}{78673362372586446383820570624}\,E_4^{11}E_6,\\
+ P_1={}&\tfrac{19486372963159}{37915717156208640}\,E_4^{12}
+ +\tfrac{1746971860712258044132889}{341464246408795340207554560}\,E_4^{9}E_6^{2}
+ -\tfrac{2971252999277890771}{4721574203661439991808}\,E_4^{6}E_6^{4}\\
+ &-\tfrac{30630157485785951}{6855161661842522112}\,E_4^{3}E_6^{6}
+ -\tfrac{9137370325}{52660718272512}\,E_6^{8},\\
+ P_2={}&-\tfrac{1118514871549978263646714571}{46211494680656969374755717120}\,E_4^{10}E_6
+ +\tfrac{5895378300432568894577}{70998486173575727284224}\,E_4^{7}E_6^{3}
+ -\tfrac{3572242027557167165}{132533125462288760832}\,E_4^{4}E_6^{5}\\
+ &-\tfrac{396167710825}{52660718272512}\,E_4E_6^{7},\\
+ P_3={}&\tfrac{285803316905}{6582589784064}\,E_4^{11}
+ +\tfrac{7724815079707968112504615}{8022828937614057183117312}\,E_4^{8}E_6^{2}
+ -\tfrac{1408512634787572975075}{1664027019693181108224}\,E_4^{5}E_6^{4}\\
+ &-\tfrac{6070076540524925}{16435159407525888}\,E_4^{2}E_6^{6},\\
+ P_4={}&-\tfrac{3634157749059682680158395}{2292236839318302052319232}\,E_4^{9}E_6
+ +\tfrac{845726483524048358825}{369783782154040246272}\,E_4^{6}E_6^{3}
+ +\tfrac{91451693589397625}{230092231705362432}\,E_4^{3}E_6^{5}\\
+ &-\tfrac{1105780625}{60949905408}\,E_6^{7},\\
+ P_5={}&-\tfrac{125}{22856214528}\,E_4\big(40502321\,E_4^{9}+546392901\,E_4^{6}E_6^{2}+502648035\,E_4^{3}E_6^{4}
+ +39158695\,E_6^{6}\big),\\
+ P_6={}&-\tfrac{125}{83571134766813095657472}\big({-2519478983153995124397}\,E_4^{8}E_6
+ +6915582425996804545920\,E_4^{5}E_6^{3}\\
+ &+2081534621773605683200\,E_4^{2}E_6^{5}\big).
+\end{aligned}
+\label{eq:Pell}
+\end{equation}}%
+Its expansion begins with, polar terms underlined,
+{\small
+\begin{equation}\label{eq:pred}
+\begin{split}
+h_0&=q^{-\frac{37}{12}}\Big(\underline{7-1200\,q+97513\,q^{2}-2702320\,q^{3}}-852068030\,q^{4}+19245031382944\,q^{5}+\dots\Big),\\
+h_1&=q^{-\frac{38}{15}}\Big(\underline{0+4600\,q-720360\,q^{2}}-23758080\,q^{3}+215552431320\,q^{4}+986448675384400\,q^{5}+\dots\Big),\\
+h_2&=q^{-\frac{173}{60}}\Big(\underline{0+15\,q-204480\,q^{2}}+32942410\,q^{3}+1159458640\,q^{4}+82681790387005\,q^{5}+\dots\Big),\\
+h_3&=q^{-\frac{32}{15}}\Big(\underline{0+7360\,q+16470760\,q^{2}}-2287585520\,q^{3}+10046015154800\,q^{4}+13139360108931440\,q^{5}+\dots\Big),\\
+h_4&=q^{-\frac{137}{60}}\Big(\underline{10-2400\,q+1202115\,q^{2}}-2135639840\,q^{3}+1860505628815\,q^{4}+4987730010361120\,q^{5}+\dots\Big),\\
+h_5&=q^{-\frac73}\Big(\underline{0+5520\,q-1087440\,q^{2}}-3822611408\,q^{3}+808703634800\,q^{4}+3684428758778928\,q^{5}+\dots\Big).
+\end{split}
+\end{equation}}%
+It reproduces all numerical entries of \eqref{eq:cmn}, polar and non-polar, as well as the further coefficients
+$c_{0,6},\dots,c_{0,9}$, $c_{1,6},c_{1,7},c_{1,8}$ and $c_{2,6},c_{2,7}$. All 43 coefficients obtained from
+Theorem~\ref{thm:1} thus agree with the modular form, 26 of them beyond the 17 needed to fix it. Comparing
+\eqref{eq:cmn} with \eqref{eq:pred} also predicts $\PT(34,-69)=-209484660719557440$ and
+$\PT(35,-73)=165799294046538160$.
+
+\subsection{Gopakumar--Vafa invariants beyond genus 60}
+
+Theorem~\ref{thm:1} can be read in the opposite direction. For $d\ge30$ its condition reads
+$m<-\frac{d^2}{30}-\frac{2d}3$. In this range $\PT(d,m)$ is given by the index $c_{\mu,n}$ with $\mu\equiv\pm d$ mod
+10 and $n=m+\lfloor\frac{d^2}{20}+\frac d2\rfloor$, corrected by PT invariants of low degree. Since $\PT(d,m)$
+involves the GV invariants of degree $d$ only through $\GV^{(g)}_{d}$ with $g\ge1-m$, and lower-degree invariants which are
+themselves near their Castelnuovo bound, the GV/PT relation can be inverted genus by genus from the top. The $N_\mu$
+coefficients obtained above determine $\GV^{(g)}_{d}$ for $g_C(d)-N_\mu<g\le g_C(d)$, with
+$g_C(d)=1+\lfloor\frac{d^2}{20}+\frac d2\rfloor$, at every degree $d\ge30$. Table~\ref{tab:GVpred} lists the first five
+values. Those at the Castelnuovo genus reproduce, for $d=30$ and 40, the expected values
+$(\chi_{\mathcal D}+\frac{\kappa k(k-1)}2)\chi_{\mathcal D}=259$ and 469 \cite{Alexandrov:2023zjb}. The predictions in
+degree 31 reach down to genus 56, inside the range of direct integration, and could be tested by expanding the
+amplitudes to degree 31. The same theorem also predicts PT invariants beyond our table, e.g.\
+$\PT(31,-61)=-26653320$, $\PT(32,-64)=1284753990$, $\PT(33,-67)=-93791006320$ and $\PT(34,-70)=80001742039045$.
+\begin{table}[ht]\centering\small
+\begin{tabular}{rr|rrrrr}
+\hline
+ $d$ & $g_C(d)$ & $\GV^{(g_C)}_{d}$ & $\GV^{(g_C-1)}_{d}$ & $\GV^{(g_C-2)}_{d}$ & $\GV^{(g_C-3)}_{d}$ & $\GV^{(g_C-4)}_{d}$\\
+\hline
+ 30 & 61 & 259 & 12120 & 133535 & $-80013100$ & $-25250025590$\\
+ 31 & 64 & 0 & $-174800$ & $-4978120$ & 2795414480 & 7299800122920\\
+ 32 & 68 & 0 & 615 & 8098020 & 226694100 & $-141208586720$\\
+ 33 & 71 & 0 & 316480 & $-735446160$ & 3237986000 & $-395658724192480$\\
+ 34 & 75 & 470 & 40840 & 43019875 & 87092183440 & 67161949786015\\
+ 35 & 79 & 0 & 270480 & 10543200 & $-184451827456$ & $-9815037862720$\\
+ 36 & 83 & 530 & 37880 & 48087325 & 98211492000 & 74993945973805\\
+ 37 & 87 & 0 & 404800 & $-958237040$ & 33926838160 & $-514908131777440$\\
+ 38 & 92 & 0 & 885 & 11700540 & $-219236100$ & $-211508672960$\\
+ 39 & 96 & 0 & $-285200$ & 9675640 & 4639061360 & 12008357998640\\
+ 40 & 101 & 469 & $-14600$ & $-103955$ & $-137917140$ & $-36671760630$\\
+\hline
+\end{tabular}
+\caption{GV invariants of the double cover of $B_5$ near the Castelnuovo genus $g_C(d)$, obtained from
+Theorem~\ref{thm:1} and the Abelian indices. For $d=30$ only $\GV^{(61)}_{30}$ is new, the other entries being those of
+the direct integration; for $d\ge31$ all entries are new. Further values are known for $\mu\equiv\pm d$ mod 10 with
+$N_\mu>5$, down to $g_C(d)-N_\mu+1$.}
+\label{tab:GVpred}
+\end{table}
+
+\paragraph{Pushing the direct integration further.} At genus $g$ the $N_{\rm need}(g)=\lfloor\frac{g-1}2\rfloor$
+remaining coefficients of the ambiguity can be fixed by all GV invariants $\GV^{(g)}_{d}$ that are known in advance: those
+with $g>g_C(d)$, which vanish, and those supplied by Theorem~\ref{thm:1}. When all invariants of lower genus are known,
+the inversion above gives $\GV^{(g)}_{d}$ whenever $g\ge\max\big(2+\lfloor\frac{d^2}{30}+\frac{2d}3\rfloor,\,g_C(d)+1-N_\mu\big)$,
+and it is never obstructed by unknown invariants of lower degree.
+\begin{itemize}
+\item \emph{With the 43 coefficients obtained above.} This provides $32,32,32,32,32,33,33,33$ conditions at genus
+$61,\dots,68$, against $30,30,31,31,32,32,33,33$ needed, but only 33 against 34 at genus 69. The rigorously known
+indices thus extend the direct integration from genus 60 to genus 68. The bottleneck is $\mu=4,5$, for which
+$c_{\mu,n}$ with $n\ge5$ requires PT invariants of degree 34--36 at genus $\ge70$.
+\item \emph{Assuming that $h_\mu$ is the modular form \eqref{eq:basis}, \eqref{eq:Pell}.} Then all $c_{\mu,n}$ are
+known, and $\GV^{(g)}_{d}$ is available for $g\ge2+\lfloor\frac{d^2}{30}+\frac{2d}3\rfloor$, i.e.\ at roughly $\sqrt{30g}$
+degrees instead of the $\sqrt{20g}$ supplied by the vanishing alone. The count then holds up to genus 80 and fails at
+genus 81. Modularity would thus allow the holomorphic ambiguity to be fixed up to $g_{\max}=80$.
+\end{itemize}
+Going beyond genus 80 would require the rank-two D4-D2-D0 indices.
+
+\paragraph{Remark.} Theorem~\ref{thm:1} was stated in \cite{Alexandrov:2023zjb} under the assumption of the BMT
+conjecture for $X$. A $\Gamma$-deformed version of the BMT inequality has since been proven for arbitrary Calabi--Yau
+threefolds \cite{Li:2026frob,Rekuski:2026gbmt}, and it is sufficient for the validity of Theorem~\ref{thm:1}. The
+modular form assumes the modularity conjecture for Abelian D4-D2-D0 indices. The direct integration relies on the
+regularity at $z=\infty$. This condition was verified independently at genus 2 and is consistent with the
+overdetermined systems at every genus. The agreement of 43 coefficients from geometry with a single modular form, 26
+of them beyond those needed to fix it, is strong evidence for both assumptions.
+
+\section{Curve counting on $B_5$ and its double cover}\label{sec:curves}
+
+In this section we compare some of the GV invariants with direct counts of curves in $X$, along the lines
+of~\cite{Katz:1999xq}. Since $X$ is a double
+cover of $B_5$, its curves of low degree, and its curves of highest genus in a given degree, can be described in terms
+of curves and surfaces in $B_5$. We first classify the curves of degree $d\le4$, which justifies the vanishing
+conditions used in Section~\ref{sec:geometry}. We then interpret the invariants of highest genus in degree $2k$ as Euler
+characteristics of Hilbert schemes of rational curves on $B_5$, and those in degree $10k$ in terms of complete
+intersections. These counts provide checks of the direct integration, and of the predictions of
+Section~\ref{sec:msw}, that are independent of the boundary conditions and of modularity.
+
+Low-degree curves can be described explicitly. A curve $C\subset X$ maps to $B_5$ with degree 1 or 2 onto its image,
+and $H\cdot C$ is the degree of the image times that degree. Curves of degree 1 are lines. Curves of degree 2 are conics
+or double covers of lines branched at the 4 points where the line meets $S$ (genus 1). Curves of degree 3 are twisted or
+plane cubics ($B_5$ contains no planes, so $g\le1$). Curves of degree 4 are quartics with $g\le1$ or double covers of
+conics branched at 8 points ($g=3$). Hence the GV invariants vanish rigorously for $d\le3$, $g\ge2$ and for $d=4$,
+$g\ge4$.
+
+The GV invariants of highest genus in a given degree have a direct geometric meaning. Suppose the curves of degree
+$d$ and genus $g$ in $X$ form a smooth family $M$, and there are no curves of degree $d$ and higher genus. Then
+$\GV^{(g)}_{d}=(-1)^{\dim M}\chi(M)$, and the universal curve $\mathcal C\to M$ contributes
+\begin{equation}
+ \GV^{(g-1)}_{d}=(-1)^{\dim M+1}\big(\chi(\mathcal C)+(2g-2)\,\chi(M)\big)
+ \label{eq:kkv}
+\end{equation}
+to the next invariant \cite{Katz:1999xq,Pandharipande:2007kc}. We identify two kinds of such families in the table.
+
+\paragraph{Double covers of rational curves.} Let $R\subset B_5$ be a smooth rational curve of degree $k$, and assume
+for simplicity that it meets the branch surface $S$ transversally, at $4k$ points. Its preimage $\pi^{-1}(R)\subset X$
+is a double cover of $R$ branched at these points: a curve of degree $2k$ and genus $2k-1$. Rational curves of degree $k$
+on $B_5$ move in a family of dimension $-K_{B_5}\cdot R=2k$, the Hilbert scheme $H_k(B_5)$. For $k\le4$, the genus
+$2k-1$ is the highest genus with a non-vanishing invariant in degree $2k$, and the table gives
+\begin{equation}
+ \GV^{(1)}_{2}=3,\qquad \GV^{(3)}_{4}=5,\qquad \GV^{(5)}_{6}=10,\qquad \GV^{(7)}_{8}=30 .
+\end{equation}
+These are exactly the Euler characteristics of $H_1(B_5)\simeq\PP^2$, $H_2(B_5)\simeq\PP^4$ and
+$H_3(B_5)\simeq\mathrm{Gr}(2,5)$ \cite{Sanna:2014lga}, and of $H_4(B_5)$, a $\mathrm{Gr}(3,5)$-bundle over $\PP^2$ with 30
+torus-fixed points \cite{Chung:2025qcd}. The GV invariants of highest genus of the double cover thus count rational
+curves on the Fano threefold $B_5$, as expected if the double covers are the only curves of this degree and genus. For $k\ge5$ the genus $2k-1$ is no longer the highest one in
+degree $2k$, and $\chi(H_k(B_5))$ could be extracted from $\GV^{(2k-1)}_{2k}$ only after subtracting the contributions of
+other families, such as those described next. For $k=5$ this can be done. In degree 10 the only curves of genus $\ge10$ are the complete
+intersections of the next paragraph, a family $M\simeq\mathrm{Gr}(2,7)$ of curves of genus 11. Extending
+\eqref{eq:kkv} to the next order, their contribution to $\GV^{(9)}_{10}$ is $\chi(\mathcal C^{[2]})-18\,\GV^{(10)}_{10}-190\,\GV^{(11)}_{10}$,
+where $\mathcal C^{[2]}$ is the relative Hilbert scheme of two points. Its fibre over a length-two subscheme
+$Z\subset X$ is $\mathrm{Gr}(2,5)$, or $\mathrm{Gr}(2,6)$ when $\pi(Z)$ is a single point; the latter locus is
+isomorphic to $B_5$. Hence $\chi(\mathcal C^{[2]})=10\,(\chi(X^{[2]})-4)+15\cdot4=195020$, with
+$\chi(X^{[2]})=19500$, and the complete intersections contribute $144590$. Assuming that the double covers of
+rational quintics are the only other curves of degree 10 and genus 9, we find
+\begin{equation}
+ \chi\big(H_5(B_5)\big)=\GV^{(9)}_{10}-144590=144635-144590=45 .
+\end{equation}
+The values $30$ and $45$ for $k=4,5$ suggest, tentatively, $\chi(H_k(B_5))=15(k-2)$ for $k\ge4$; this rests on two
+data points and could be tested by torus localization, as done for $k=4$ in \cite{Chung:2025qcd}.
+
+\paragraph{Complete intersections.} In degree $d=10k$ the highest genus is attained by the curves $C=D_1\cap D_k$, with
+$D_1\in|H|$ and $D_k\in|kH|$, whose genus is $g_C(10k)=1+5k(k+1)$ by adjunction.
+\begin{itemize}
+\item For $k=1$ these curves are cut out by pencils in $|H|\simeq\PP^6$, so $M\simeq\mathrm{Gr}(2,7)$. Each of them is the
+double cover of an elliptic quintic curve $B_5\cap\PP^4$, branched at 20 points. Through a given point of $X$ passes a
+$\mathrm{Gr}(2,6)$ of them, so $\chi(\mathcal C)=\chi(X)\,\chi(\mathrm{Gr}(2,6))=-3000$, and \eqref{eq:kkv} gives
+\begin{equation}
+ \GV^{(11)}_{10}=\chi(\mathrm{Gr}(2,7))=21,\qquad \GV^{(10)}_{10}=-\big({-3000}+20\cdot21\big)=2580,
+\end{equation}
+in agreement with the table.
+\item For $k\ge2$ the divisor $D_1$ is determined by $C$, and $M$ is a $\PP^{N_k-1}$-bundle over $|H|\simeq\PP^6$, with
+\begin{equation}
+ N_k=h^0\big(\mathcal O_{D_1}(kH)\big)=\chi\big(\mathcal O_X(kH)\big)-\chi\big(\mathcal O_X((k-1)H)\big)
+ =\chi_{\mathcal D}+\frac{\kappa k(k-1)}2=5k^2-5k+7 .
+\end{equation}
+Hence $\GV^{(g_C)}_{10k}=\chi(M)=\chi_{\mathcal D}N_k$, the value quoted in Section~\ref{sec:msw}. The curves through a given
+point of $X$ form a $\PP^{N_k-2}$-bundle over $\PP^5$, so $\chi(\mathcal C)=6\,\chi(X)(N_k-1)$, and \eqref{eq:kkv} gives
+\begin{equation}
+ \GV^{(g_C-1)}_{10k}=1200\,(N_k-1)-10k(k+1)\,\chi_{\mathcal D}N_k .
+\end{equation}
+\end{itemize}
+For $k=2,3,4$ this gives $\big(\GV^{(g_C)}_{10k},\GV^{(g_C-1)}_{10k}\big)=(119,12060)$, $(259,12120)$ and $(469,-14600)$. The
+pair for $k=2$, $\GV^{(31)}_{20}$ and $\GV^{(30)}_{20}$, and $\GV^{(60)}_{30}=12120$ are entries of our table, obtained by direct
+integration. On the other hand, $\GV^{(61)}_{30}=259$ and the pair for $k=4$ are among the predictions of
+Table~\ref{tab:GVpred}, obtained from Theorem~\ref{thm:1} and the Abelian indices. The geometry of complete
+intersections thus independently confirms both the genus-60 integration and the predictions of Section~\ref{sec:msw}, at
+the two highest genera in degrees $10k$.
+
+\section{Summary and outlook}\label{sec:outlook}
+
+In this note, we tested the modularity property of the generating series of MSW invariants for the double cover of the Fano threefold $B_5$, whose mirror is governed by the non-hypergeometric operator AESZ \#51. Requiring regularity at the Landau--Ginzburg orbifold point $z=\infty$, as well as the usual large volume behavior and conifold gap conditions, we could determine the GV invariants up to genus 60, exactly as predicted from the singularity structure. Through Theorem~1 of
+\cite{Alexandrov:2023zjb}, these invariants fix all 19 polar coefficients and 24 non-polar ones of the generating
+series of Abelian D4-D2-D0 indices. Remarkably, all these coefficients are matched
+by a unique vector-valued modular form of weight $-3/2$, providing a strong test of
+modularity, and confirmation of the S-duality conjecture. In turn, this modular form predicts GV
+invariants beyond the range of direct integration, which would allow the integration to proceed up to genus 80. The
+invariants of highest genus in low degree are Euler characteristics of Hilbert schemes of rational curves on $B_5$, and
+those in degree $10k$ are accounted for by complete intersections, consistently with both the direct integration and
+the modular predictions. 
+
+Given that the one-parameter threefold $X$  is related by a conifold transition to the two-parameter K3-fibered threefold $Y=X_5^{[2,2]}$ of \cite{Doran:2024kcb}, through 40 nodes, our result provides boundary conditions for the direct integration of this  two-parameter model at high genus, via the usual Higgsing relation $\GV^{(g)}_d(X)=\sum_k\GV^{(g)}_{(d,k)}(Y)$. The analogue of this relation for MSW invariants
+remains to be understood. It is also interesting to relate it to the 50-nodal double cover of \cite{Katz:2022lyl}, whose non-commutative resolution carries $\Z_2$-refined invariants. We hope to return to these models in future work.
+
+\paragraph{Acknowledgments.} I thank the CYCLOPS
+collaboration for discussions, and TIFR Mumbai and ICTS Bangalore for their kind hospitality and stimulating atmosphere
+while this work was completed. Claude Code was used to code the reduced recursion method and wall-crossing algorithms
+and to prepare a first version of this draft. 
+The author takes full responsibility for the results reported here.
+
+\section*{Version history}
+\begin{itemize}
+\item 8 November 2026: first version in the CYCLOPS repository.
+\item 11--12 November 2026: revised abstract, S-duality framing, $\chi(H_5(B_5))$, editorial changes.
+\item 18 November 2026: lattice of $\hat q_0$ and definition of $\bar\Omega_{r,\mu}$ via Joyce--Song invariants and the
+multicover formula; KKV reference in Section~\ref{sec:curves}; wording.
+\item 19 November 2026: CYCLOPS header.
+\item 24 November 2026: Section~\ref{sec:LG} on the point at infinity as a $\Z_4$ Landau--Ginzburg orbifold; notation
+$\GV^{(g)}_d$; common bibliography \texttt{cyclops.bib}; acknowledgments; rewritten summary and outlook; fixed time stamp and version history.
+\end{itemize}
+
+\bibliographystyle{utphys}
+\bibliography{cyclops}
+
+\end{document}

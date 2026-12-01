@@ -1,4 +1,4 @@
 # reduced-recursion
 
-Preliminary draft: *Optimizing the direct integration for one-parameter Calabi–Yau models: a reduced recursion with two generators*. PDF: [`reduced-recursion.pdf`](reduced-recursion.pdf); the LaTeX source will be added here.
+Preliminary draft: *Optimizing the direct integration for one-parameter Calabi–Yau models: a reduced recursion with two generators*. PDF: [`reduced-recursion.pdf`](reduced-recursion.pdf); LaTeX source: [`reduced-recursion.tex`](reduced-recursion.tex) (compile from this folder with pdflatex (twice)).
 Code: [`code/one-parameter/reduced-recursion/`](../../../code/one-parameter/reduced-recursion/).

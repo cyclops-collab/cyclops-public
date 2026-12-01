@@ -1,0 +1,1261 @@
+% CYCLOPS note. See notes/GUIDELINES.md for the rules.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+\usepackage{xcolor,tikz}
+
+\newcommand{\cyclopslogo}{%
+  \IfFileExists{cyclops_mark.png}{\includegraphics[height=1.1cm]{cyclops_mark.png}}{%
+  \IfFileExists{../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../collaboration/assets/cyclops_mark.png}}{%
+  \IfFileExists{../../../collaboration/assets/cyclops_mark.png}{\includegraphics[height=1.1cm]{../../../collaboration/assets/cyclops_mark.png}}{}}}}
+\makeatletter
+\def\cyclops@capfirst#1#2\@nil{\MakeUppercase{#1}#2}
+\newcommand{\cyclopsheader}{%
+  \vspace*{-1.6cm}%
+  \noindent\makebox[0pt][l]{\large\sffamily The CYCLOPS collaboration}%
+  \hfill\raisebox{-0.4\height}{\cyclopslogo}\hfill
+  \makebox[0pt][r]{\large\sffamily\expandafter\cyclops@capfirst\notestage\@nil
+    \edef\cyclops@status{\notestatus}\ifx\cyclops@status\@empty\else\ $\cdot$\ \notestatus\fi}\par
+  \vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\par}
+\let\cyclops@maketitle\maketitle
+\renewcommand{\maketitle}{\cyclopsheader{\let\newpage\relax\cyclops@maketitle}}
+\makeatother
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\GV}{\mathrm{GV}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\PT}{\mathrm{PT}}
+\newcommand{\DT}{\mathrm{DT}}
+\newcommand{\Om}{\Omega}
+\newcommand{\bOm}{\overline{\Omega}}
+\newcommand{\hq}{\hat q_0}
+\newcommand{\eps}{\epsilon}
+\newcommand{\q}{\mathrm{q}}
+
+\newcommand{\notestage}{preliminary draft}
+\newcommand{\notestatus}{}
+
+\title{Rank 2 MSW invariants for the quintic threefold}
+\author{Soheyla Feyzbakhsh (Imperial College London)\\ Albrecht Klemm (University of Sheffield)\\ Boris Pioline (LPTHE, CNRS and Sorbonne Universit\'e)}
+\date{Version of 30 November 2026, 16:10 CET}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The rank 2 MSW invariants of the quintic threefold, which count D4-D2-D0 bound states with D4 charge two, are generated
+by a vector-valued mock modular form $h_2$ of depth one, fixed by 36 polar coefficients. We obtain all of them by
+wall-crossing in tilt stability, following each class from large volume to an empty chamber and using only proven
+Bogomolov--Gieseker-type inequalities. The result is a closed formula for each polar coefficient in terms of DT and PT
+invariants of low degree, which we evaluate and compare with the rank $-1$ wall-crossing theorem and with the GV
+invariants determined by modularity at rank 1. The 36
+values satisfy the single constraint imposed by mock modularity and determine $h_2$ uniquely. All its computed
+coefficients are integers, and four non-polar coefficients obtained independently by wall-crossing agree with it.
+\end{abstract}
+
+\paragraph{Provenance.}
+The wall-crossing formulas are those of three notes by S.~Feyzbakhsh: \cite{CYCLOPS:SFh2X5} (Sections~\ref{sec:sf} and~\ref{sec:groupI}),
+\cite{CYCLOPS:SFallpolar}, which gives the closed formulas for all polar coefficients
+(Section~\ref{sec:polar} and Appendix~\ref{app:walls}), and~\cite{CYCLOPS:SFnonpolar}, which gives
+the non-polar coefficients (Section~\ref{sec:nonpolar} and Appendix~\ref{app:nonpolar}). Their evaluation, the
+comparisons and the construction of $h_2$ were done by Claude Code (Claude Opus 5.5), under the direction of
+B.~Pioline. The rank $-1$ theorem is evaluated
+with an adaptation of the code of~\cite{CYCLOPS:h3} (exact rational arithmetic); the formulas
+of~\cite{CYCLOPS:SFh2X5} are evaluated with index sets and multiplicities recomputed from its general formulas and compared with
+its printed lists (all agree). Checks are described in Section~\ref{sec:checks}.
+
+\paragraph{Data availability.}
+Input data: the GV table \texttt{data/one-parameter/GVTables\_X5.m} (including $h_1$), and the exact genus-83 HAE table of the
+quintic up to degree 44. The same GV table records $h_2$: its modular part and its coefficients up to $\q^{50}$
+(Section~\ref{sec:mock}). Code and results: \texttt{code/one-parameter/h2-x5/} (\texttt{allpolar.py} for the
+closed formulas of Section~\ref{sec:all36}, \texttt{mock2.py} for $h_2$, whose coefficients are in \texttt{results/h2\_X5.json},
+\texttt{walls.py} and \texttt{nonpolar\_walls.py} for Appendices~\ref{app:walls} and~\ref{app:nonpolar}). These files are in
+the public repository of the CYCLOPS collaboration~\cite{CYCLOPS:repo}.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+The quintic hypersurface $X_5\subset\PP^4$ is the most studied compact Calabi--Yau threefold, following the advent of
+mirror symmetry~\cite{Candelas:1990rm}. Its GV invariants are computable by direct integration of the holomorphic
+anomaly equations up to genus 53, using the conifold gap, regularity at the Gepner point and the vanishing of GV
+invariants above the Castelnuovo bound~\cite{Huang:2006hq}. The spectrum of D-brane bound states near large volume was
+explored in~\cite{Brunner:1999jq} and matched to the conformal field theory description near the Gepner
+point~\cite{Recknagel:1997sb}, and its moduli dependence was studied using split attractor flows
+in~\cite{Denef:2001xn}.
+
+For one unit of D4-brane charge, Gaiotto, Strominger and Yin~\cite{Gaiotto:2006wm} determined the first few terms of
+the generating series of MSW invariants, counted as D6-$\overline{\rm D6}$ bound states, and found a vector-valued
+modular form interpolating them. On the mathematical side, tilt stability conditions near large volume were
+constructed in~\cite{Bayer:2011xb}, subject to a conjectural Bogomolov--Gieseker type inequality later proved by Li for
+the quintic~\cite{Li:2018rlj}. Using wall-crossing in the space of tilt stability conditions, many terms of the generating
+series $h_1$ were then computed rigorously in~\cite{Alexandrov:2023zjb}, confirming the modular form conjectured
+in~\cite{Gaiotto:2006wm}.\footnote{Several of the polar terms have been recently determined using Tyurin degeneration
+in~\cite{Sheshmani:2026a,Sheshmani:2026hkl}.} For two units of D4-brane charge, an Ansatz for the depth-one vector-valued mock modular form
+$h_2$ was constructed in~\cite[Section~5]{Alexandrov:2022pgd}, reducing the problem to the determination of an ordinary
+weakly holomorphic modular form, and hence to that of its 36 polar coefficients. However, the rank $-1$ wall-crossing
+theorem used for $X_{10}$ and $X_8$ in~\cite{Alexandrov:2023ltz} determines only 9 of them with the GV invariants
+available today (Section~\ref{sec:thm}).
+
+In this note we obtain all 36 polar coefficients, using in addition the stronger Bogomolov--Gieseker inequality proven by
+Xu for the quintic~\cite{Xu:2025bg}. Following each D4-D2-D0 class through the space of tilt stability conditions down to
+an empty chamber, using these inequalities only where they are proven, gives a closed formula for every polar
+coefficient in terms of DT and PT invariants of low degree (Section~\ref{sec:all36}). Every wall crossed on the way
+describes a bound state of D6 and anti-D6-branes: most polar coefficients count two-centre D6-$\overline{\rm D6}$ bound
+states, as anticipated in~\cite{Denef:2007vg,Alexandrov:2022pgd}, while the others receive contributions from multi-centre
+configurations, such as a pair of D6-branes at threshold bound to two anti-D6-branes. An independent derivation, based on
+the rank $-1$ theorem and on further wall-crossing formulas evaluated with the available GV invariants
+(Sections~\ref{sec:rk1} and~\ref{sec:groupI}), reproduces 29 of the 36 values. The polar coefficients satisfy the single
+constraint imposed by mock modularity and fix $h_2$ uniquely (Section~\ref{sec:mock}). All its computed coefficients give
+integer invariants, and four non-polar coefficients, obtained independently by wall-crossing, agree with it.
+
+%======================================================================
+\section{Setting}\label{sec:setting}
+%======================================================================
+The quintic $X_5\subset\PP^4$ has $\kappa=H^3=5$, $c_2\cdot H=50$, $\chi(X)=-200$. Rank-zero classes of D4 charge 2 are
+$\gamma=(0,2H,\beta,\ch_3)$; following~\cite{CYCLOPS:SFh2X5} we label the
+polar ones as
+\begin{equation}\label{eq:vDj}
+\begin{gathered}
+v_{D,j}=\big(0,\,2,\,D,\,\tfrac53-j\big),\\
+\mu\equiv -D\ (\mathrm{mod}\ 10),\qquad \hq=\tfrac{35}6-j-\tfrac{D^2}{20},
+\end{gathered}
+\end{equation}
+where the entries are $(\ch_0,\ch_1\cdot H^2/\kappa,H\cdot\ch_2,\ch_3)$, $0\le D\le5$ by duality and twisting, and
+$\Om(v_{D,j})$ is the coefficient of $\q^{-\hq}$ in $h_{2,\mu}$. The class is polar when $\hq>0$, i.e.\
+$\delta:=j+D^2/20<\tfrac{35}6$: six terms in each of the sectors $\mu=0,\dots,5$, 36 in all~\cite{Alexandrov:2022pgd}.
+Below $\bOm$ denotes the rational invariant. It differs from the integer one only when $\gamma/2$ is a lattice class,
+$\Om(\gamma)=\bOm(\gamma)-\tfrac14\Om_1(\gamma/2)$, with $\Om_1$ a coefficient of $h_1$. For polar terms this
+requires $D$ odd and $j$ even. The correction vanishes for $(D,j)=(1,0),(1,2),(1,4),(3,0),(3,2)$, and is
+$-\tfrac54$ for $(5,0)$, $+200$ for $(5,2)$, $-\tfrac{8625}4$ for $(3,4)$ and $-14625$ for $(5,4)$.
+
+\paragraph{Input data.} The GV invariants $\GV^{(g)}_d$ are known
+\begin{itemize}
+\item for $d\le29$ and all genera (up to the Castelnuovo bound $g\le1+\lfloor d^2/10+d/2\rfloor$), from the table
+\texttt{GVTables\_X5.m}: genus $\le83$ from the exact direct integration of the holomorphic anomaly equations, genus
+84--99 from rank-one modularity near the Castelnuovo bound;
+\item for $30\le d\le44$ up to genus 83 only, from the same HAE computation.
+\end{itemize}
+The HAE boundary conditions use the rank-one MSW invariants and three rank-two wall arguments, so all these data are
+conditional on them. The generating function $h_1$ of D4 charge one is that of~\cite{Alexandrov:2023zjb}, recorded in
+\texttt{GVTables\_X5.m}; we evaluate it to 90 terms per component (the 30 tabulated terms agree). We also checked the
+Mathematica file \texttt{X5-AI.m} of the earlier rank-zero project. Its extended table has numerical GV invariants above
+genus 83 only in degrees 30--33, near the Castelnuovo bound, and all 110 of them that overlap with the invariants
+derived in Section~\ref{sec:thm} agree. It provides nothing beyond them.
+
+%======================================================================
+\section{Polar terms from rank $-1$ wall-crossing}\label{sec:rk1}
+%======================================================================
+Both arguments of this section compute a rank-two polar coefficient from the large-volume invariant $\PT(Q,m)$ of a rank
+$-1$ class $(-1,0,Q,-m)$, following it down to an empty chamber. The walls it meets have rank-zero factors of D4 charge one
+or two, and the polar term enters as a single rank-two leaf, multiplied by its Euler pairing. The first argument is the
+theorem of~\cite{Alexandrov:2023ltz}, which assumes the BMT inequality and holds only near the Castelnuovo bound
+(Section~\ref{sec:thm}). The second, due to S.~Feyzbakhsh~\cite{CYCLOPS:SFh2X5}, extends it to a smaller framing,
+using only proven inequalities (Section~\ref{sec:sf}).
+
+\subsection{\texorpdfstring{The extended rank $-1$ wall-crossing theorem~\cite{CYCLOPS:h3}}{The extended rank -1 wall-crossing theorem}}\label{sec:thm}
+Theorem~1 of~\cite[App.~A]{Alexandrov:2023ltz} expresses the PT invariant $\PT(Q,m)$ of curve degree $Q$ and
+$\chi(\cO_C)=m$, for $(Q,m)$ close enough to the Castelnuovo bound, as a finite sum over walls whose rank-zero factors
+have D4 charge at most $r$. The note~\cite{CYCLOPS:h3} extends it to any $r$ and enlarges its range
+of validity (conditions (A)--(D) there). Both assume the BMT inequality on the region $U$ of tilt stability. With
+$x=Q/\kappa$ and $\alpha=-3m/(2Q)$, the original range is $x>r^2$ and $\alpha>f_r(x)$, with $f_r=\tfrac32\sqrt x$ for
+$x<(r+1)^2$ and $f_r=\tfrac x{r+1}+\tfrac{r+1}2$ above; we use $r=1,2$, and we never need hypothesis (I7) of the
+improved version.
+
+When $\alpha\le \tfrac x2+1$, the relation for $\PT(Q,m)$ with $r=2$ contains a single rank-two leaf, at the bottom of
+the wall structure, with coefficient $(-1)^{\chi_*}\chi_*$:
+\begin{equation}\label{eq:iso}
+\begin{gathered}
+\PT(Q,m)=(-1)^{\chi_*}\chi_*\,\bOm_{2,\mu}(\hq)+\cdots,\qquad \chi_*=m+2Q-15,\\
+\hq=-m+\tfrac{65}6-\tfrac{(Q+10)^2}{20},\qquad \mu\equiv-Q\ (\mathrm{mod}\ 10),
+\end{gathered}
+\end{equation}
+where the dots involve $h_1$, PT invariants of lower degree and rank-two leaves of lower $\hq$. Each polar term is
+isolated by relations with $Q$ in its spectral-flow orbit $Q\equiv\pm D\pmod{10}$. The smallest admissible $Q$ ranges from 25 to 44.
+These $\PT(Q,m)$ lie near the Castelnuovo bound, so for $Q\ge30$ they need GV invariants of genus above 83.
+
+\paragraph{Completing the GV table.} As in~\cite{Alexandrov:2023zjb} and in~\cite{CYCLOPS:h3}, the missing GV invariants of
+degree $Q\ge30$ are obtained from the theorem itself, from the highest genus down: $\PT(Q,1-g)$ is computed with the
+smallest admissible $r$, then $\GV^{(g)}_Q$ from the GV/PT relation. This stops at the first genus where $\PT(Q,1-g)$ is
+outside the range for $r\le2$, or needs an unknown rank-two invariant. With only $h_1$ as input it gives
+$\GV^{(g)}_Q$ for $g\ge84$ in degrees 30--32, $g\ge88$ in degree 33, $g\ge93$ in degree 34, and so on. In total,
+769 invariants for $30\le Q\le44$.
+
+\paragraph{Result.} We collect all relations of the theorem for $Q\le44$, with $r=1$ and $r=2$, and solve them for the
+rank-two invariants. In the improved range there are 1875 relations. 59 of them are not available (a PT invariant
+or a coefficient of $h_1$ is missing), 9 of them determine
+\begin{equation}\label{eq:thm9}
+\begin{gathered}
+\bOm(v_{0,0})=15,\qquad \bOm(v_{0,1})=-2800,\\
+\bOm(v_{1,0})=\bOm(v_{1,1})=\bOm(v_{2,0})=\bOm(v_{2,1})=\bOm(v_{2,2})=\bOm(v_{3,0})=\bOm(v_{5,-1})=0,
+\end{gathered}
+\end{equation}
+from $\PT(30,-75)$, $\PT(30,-74)$, $\PT(29,-71)$, $\PT(29,-70)$, $\PT(28,-67)$, $\PT(32,-82)$, $\PT(32,-81)$, $\PT(27,-63)$
+and $\PT(25,-56)$ respectively. Of the others, 769 were used to complete the GV table (and are therefore trivially satisfied), and the
+remaining 1038 contain no unknown and are checks: 220 with $r=1$, which test $h_1$ against the GV table, and 818 with
+$r=2$. None is violated. The original range of~\cite{Alexandrov:2023ltz} gives the same 9 values,
+with 990 checks. The other 27 polar terms are not reached: their isolating relations need GV invariants that the
+completion cannot supply.
+
+\subsection{Framed formulas with a smaller framing}\label{sec:sf}
+The note~\cite{CYCLOPS:SFh2X5} writes each polar term as an explicit sum of wall contributions. It uses two kinds of inequalities
+for tilt-semistable objects, only where they are proven. Write $\nu_{b,w}$ for tilt stability, with $w>\frac12b^2$, and
+$(r,c,t,e)$ for the coordinates $(\ch_0,\ch_1\cdot H^2/\kappa,H\cdot\ch_2,\ch_3)$ of Section~\ref{sec:setting}.
+\begin{itemize}
+\item \emph{The BMS inequality}, i.e.\ the BMT conjecture~\cite{Bayer:2011xb} in the form of~\cite{Bayer:2016bms}. A
+$\nu_{b,w}$-semistable object $E$ satisfies
+\begin{equation}\label{eq:BMS}
+(2w-b^2)\big(c^2-\tfrac25rt\big)+4t_b^2-6c_be_b\ \ge0,
+\end{equation}
+with $c_b=c-br$, $t_b=\frac t5-bc+\frac{b^2}2r$, $e_b=\frac e5-\frac{bt}5+\frac{b^2}2c-\frac{b^3}6r$ the twisted characters
+$e^{-bH}\ch(E)$, normalised by $\kappa=5$. Li proved~\eqref{eq:BMS} on the quintic in the region
+$w>\frac12b^2+\frac12\{b\}(1-\{b\})$~\cite{Li:2018rlj}. It controls the third Chern character, and gives empty chambers far
+enough below large volume.
+\item \emph{The Li--Xu bounds} on the second Chern character, which strengthen the Bogomolov--Gieseker inequality
+$\frac t{5r}\le\frac12\big(\frac cr\big)^2$. A slope-stable sheaf of rank $r>0$ and slope $x=c/r$, with $0<|x|\le\frac12$,
+satisfies $\frac t{5r}\le f(|x|)$. Li proved the first bound of this type~\cite{Li:2018rlj}, and Xu refined it
+to~\cite[Thm.~4.8]{Xu:2025bg}
+\begin{equation}\label{eq:LiXu}
+f(x)=\begin{cases}-\frac x2,&x\le\frac14,\\ \frac x2-\frac14,&\frac14\le x\le\frac5{13},\\ -\frac{3x}{20},&\frac5{13}\le x\le\frac6{13},\\
+\frac x2-\frac3{10},&\frac6{13}\le x\le\frac12,\end{cases}
+\end{equation}
+extended to $\frac12\le x\le1$ by $f(x)=f(1-x)+x-\frac12$ and to all slopes by twisting. These bounds have three uses: they
+exclude factors of high rank on the walls, they give Li's Brill--Noether estimate $\chi(A)\le h^0(A)\le r+2c+\frac45t$ for tilt-stable
+objects $A$ near the origin, and they let tilt stability extend below the parabola $w=\frac12b^2$ near the integers.
+\end{itemize}
+For eleven polar classes, namely $(0,5)$, $(1,5)$, $(2,5)$, $(3,4)$, $(3,5)$, $(4,3)$, $(4,4)$, $(4,5)$, $(5,2)$, $(5,3)$
+and $(5,4)$, the note uses the class of $\cO_X(-n)\to F$, i.e.\ the rank $-1$ class $(-1,0,Q,-m)$ with $Q=D+10(n+1)$, and
+$n=1$ for $(5,2)$, $n=2$ otherwise. It obtains
+\begin{equation}\label{eq:group2}
+\Om(v_{D,j})=\frac{(-1)^{N+1}}N\Big[\PT(Q,m)+P_1+P_2+P_3-\delta_{D,0}\,\Om_{K_5}(4,3)\Big],
+\qquad N=\chi\big(v_{D,j}(n)\big),
+\end{equation}
+in the notation of~\cite{Alexandrov:2023ltz}.\footnote{In~\cite{CYCLOPS:SFh2X5} the sums $P_1$, $P_2$, $P_3$ are denoted
+$S_1$, $S_{11}$ and $R_2$.} Here
+\begin{itemize}
+\item $P_1$ is the sum over walls with one D4-brane of charge one: coefficients of $h_1$ times PT invariants of degree $\le17$;
+\item $P_2$ is the sum over walls with two D4-branes of charge one: products of two coefficients of $h_1$;
+\item $P_3$ is the sum over walls with one D4-brane of charge two, other than the leaf: polar coefficients of lower $j$
+times PT invariants of degree $\le2$;
+\item the Kronecker term $\Om_{K_5}(4,3)=3685$ is present only for $(0,5)$.
+\end{itemize}
+Formula~\eqref{eq:group2} has the structure of the theorem of Section~\ref{sec:thm}, with the polar term as the rank-two
+leaf. It is not a case of the theorem, however, but an extension of it.
+\begin{itemize}
+\item \emph{Smaller framing.} The framing $n\le2$, i.e.\ $Q=25$--35, is smaller than Remark~2 of~\cite{Alexandrov:2023ltz}
+allows, and the PT invariants used lie outside the range of the theorem. This is why the theorem does not reach these
+classes, although $\PT(25,-53)$, $\PT(30,-70)$, $\PT(31,-74)$ and $\PT(32,-78)$ are known.
+\item \emph{Proven inequalities.} BMT is replaced by~\eqref{eq:BMS} in Li's region and by the Li--Xu
+bounds~\eqref{eq:LiXu}. With these inequalities no smaller $n$ works, in any of the eleven cases.
+\item \emph{Additional walls.} For $(0,5)$ the last wall is the Kronecker chord through $\Pi(\cO(3))$ and $\Pi(\cO(4))$,
+which~\eqref{eq:LiXu} closes, and which contributes $\Om_{K_5}(4,3)$. In $P_2$ the support tests force the inner residual
+to be $\cO_X(2)[1]$.
+\end{itemize}
+
+The large-degree inputs are $\PT(25,-53)$, $\PT(30,-70)$, $\PT(31,-74)$, $\PT(32,-78)$, $\PT(33,-83)$,
+$\PT(33,-82)$, $\PT(34,-88..-86)$ and $\PT(35,-92)$, $\PT(35,-91)$.
+\begin{itemize}
+\item $\PT(25,-53)$ needs only the GV table.
+\item $\PT(30,-70)$, $\PT(31,-74)$ and $\PT(32,-78)$ also need GV invariants of genus 84 and above in degrees 30--32. These come
+from the completion of Section~\ref{sec:thm}: with $r=1$ in degrees 30 and 31, and with $r=1,2$ in degree 32, where
+only the rank-two invariants of~\eqref{eq:thm9} enter.
+\item The other seven need $\GV^{(84,85)}_{33}$, $\GV^{(87..89)}_{34}$ and $\GV^{(92..94)}_{35}$, which are not available.
+The theorem cannot produce them either: $\PT(33,-84)$, $\PT(34,-88)$ and $\PT(35,-92)$ are outside its range for $r\le2$,
+even with all the other polar coefficients as input.
+\end{itemize}
+Each sum in~\eqref{eq:group2} is computed with the index sets recomputed from the general formulas
+of~\cite{CYCLOPS:SFh2X5} (its Section 4.2), and they coincide with the lists printed there. The multiplicities of $P_2$ and
+$P_3$ were likewise recomputed from the Euler form. The results are
+\begin{equation}\label{eq:group2val}
+\begin{aligned}
+(5,2):&\quad \PT(25,-53),\ N=18: &\bOm(v_{5,2})&=-1421000,\quad \Om(v_{5,2})=-1420800,\\
+(0,5):&\quad \PT(30,-70),\ N=25: &\Om(v_{0,5})&=-33337210300,\\
+(1,5):&\quad \PT(31,-74),\ N=27: &\Om(v_{1,5})&=43202895250,\\
+(2,5):&\quad \PT(32,-78),\ N=29: &\Om(v_{2,5})&=-106923470750 .
+\end{aligned}
+\end{equation}
+The bracket in~\eqref{eq:group2} is divisible by $N$ in all four cases, a non-trivial check, since $\PT(Q,m)$
+is a 37- to 51-digit number. For $\mu=5$, $\gamma/2$ is a lattice class with $\Om_1=-800$, which accounts for the
+shift between $\bOm$ and $\Om$.
+
+%======================================================================
+\section{Coefficients from D6-$\overline{\rm D6}$ bound states}\label{sec:all36}
+%======================================================================
+Two further notes by S.~Feyzbakhsh follow the classes $v_{d,j}$ from large
+volume to an empty chamber. They give closed wall-crossing formulas for all polar coefficients
+(\cite{CYCLOPS:SFallpolar}, Section~\ref{sec:polar}) and for some non-polar ones
+(\cite{CYCLOPS:SFnonpolar}, Section~\ref{sec:nonpolar}). The direct formulas of~\cite{CYCLOPS:SFh2X5} are a
+special case (Section~\ref{sec:groupI}).
+
+\subsection{Polar coefficients}\label{sec:polar}
+The note~\cite{CYCLOPS:SFallpolar} follows every
+class $v_{d,j}$ from large volume to an empty chamber, using the stronger Bogomolov--Gieseker inequalities and the BMS
+inequality only where they are proven~\cite{Li:2018rlj,Xu:2025bg}. It gives a closed formula for each of the 36 polar
+coefficients. The large-degree PT invariants of the framed formulas of Section~\ref{sec:sf} no longer appear; the
+inputs are $\DT(0,m)$ for $m\le5$, PT and DT invariants of degree at most 7, and $\PT(13,-19)$, $\PT(14,-22)$. The last two
+compute primitive hyperplane invariants and enter only $(3,5)$ and $(4,5)$. For the seven classes left open in
+Table~\ref{tab:all}, with $P_{a,n}=\PT(a,n)$, $R_{a,n}=\DT(a,n)$, $D_m=\DT(0,m)$ and $L=P_{1,1}$:
+\begin{equation}\label{eq:sf7}
+\begin{aligned}
+J_{3,4}&=-8R_{3,1}-\tfrac{15}2P_{2,2}-\tfrac{21}4L^2,\qquad J_{4,3}=-8R_{4,-1}+21L,\\
+J_{4,4}&=7R_{4,0}+15(P_{1,3}+D_1P_{1,2}),\qquad J_{5,3}=7R_{5,-2}-49D_3-42D_1D_2,\\
+J_{5,4}&=-6R_{5,-1}+\tfrac{75}2D_4+\tfrac{57}2D_1D_3+\tfrac{51}4D_2^2+24D_1-18L^2,\\
+J_{3,5}&=7R_{3,2}+5R_{7,-4}+\tfrac{10}{11}P_{13,-19}-15D_1(R_{2,2}+P_{3,1})\\
+&\quad-25D_2R_{2,1}-15R_{2,3}-15LR_{1,2},\\
+J_{4,5}&=-6R_{4,1}+5R_{6,-2}-\tfrac5{13}P_{14,-22}+10D_1(P_{4,0}+R_{1,3})+30D_2R_{1,2}+60D_3L\\
+&\quad+\tfrac{15}2\sum_{p=2}^4(p-1)P_{1,p}\,[z^{4-p}]D(z)^2,
+\end{aligned}
+\end{equation}
+where $J=\bOm$ and $D(z)$ is the generating function of the degree-zero DT invariants $D_m=\DT(0,m)$, i.e.\ of
+D0-branes bound to a single D6-brane~\cite{Maulik:2003rzb}:
+\begin{equation}\label{eq:Dz}
+D(z)=\sum_{m\ge0}D_mz^m=M(-z)^{\chi(X)}=\prod_{\ell\ge1}\big(1-(-z)^\ell\big)^{200\ell},\qquad
+M(q)=\prod_{\ell\ge1}(1-q^\ell)^{-\ell},
+\end{equation}
+with $M(q)$ the MacMahon function (generating function of plane partitions) and $\chi(X)=-200$. Thus $D_1=-\chi(X)=200$,
+$D_2=19500$, $D_3=1234000$, $D_4=56923950$, $D_5=2037791040$. The formulas also involve D4-branes of unit charge,
+wrapped on a hyperplane section. We write
+\begin{equation}\label{eq:Ydef}
+Y(s,p)=J_\infty(0,1,s,p)
+\end{equation}
+for the large-volume invariant of the rank-zero class with $\ch_1=H$, $H\cdot\ch_2=s$ and $\chi=p$ (Euler coordinates
+$(\ch_0,\ch_1/H,H\ch_2,\chi)$). Up to a twist by a multiple of $H$, which shifts $s$ by multiples of 5, it is a coefficient of
+the generating function $h_1$ of D4 charge one. Appendix~\ref{app:walls} lists, for each class, the walls and their jumps.
+We evaluated all 36 formulas (\texttt{allpolar.py}). They reproduce exactly the 29 values of Table~\ref{tab:all}
+obtained in Sections~\ref{sec:rk1} and~\ref{sec:groupI}, and the 7 formulas~\eqref{eq:sf7} give the remaining ones.
+The half-charge corrections listed in~\cite{CYCLOPS:SFallpolar} agree with Section~\ref{sec:setting}: $J(v/2)=3L$, $5$, $-4D_1$ and
+$3D_2$ for $(d,j)=(3,4)$, $(5,0)$, $(5,2)$ and $(5,4)$.
+
+\paragraph{Physical interpretation.} Every wall crossed by $v_{d,j}$ on its way from large volume to the empty chamber
+splits it into constituents of non-zero D6 charge. These are D6-branes carrying a flux, i.e.\ twisted ideal sheaves
+$I_C(kH)$, and anti-D6-branes, i.e.\ shifted derived duals of twisted stable pairs or the trivial anti-D6
+$S=\cO_X[1]$. So every polar coefficient counts D6-$\overline{\rm D6}$ bound states, in the spirit
+of~\cite{Denef:2007vg}. In most cases a single wall contributes: one D6 with flux $H$ bound to one $\overline{\rm D6}$
+with flux $H$. Its contribution is the two-centre degeneracy $(-1)^{K-1}K$ times the product of the DT invariant of
+the D6, with its D2-D0 charges, and the PT invariant of the $\overline{\rm D6}$:
+\begin{equation}\label{eq:DM}
+C_{a,z}(j)=(-1)^{K-1}K\sum_{m+n=j-a-z}\DT(a,m)\,\PT(z,n),\qquad K=15-j-a-z .
+\end{equation}
+This is the term kept in the Ansatz of~\cite[(5.20)]{Alexandrov:2022pgd}. The other terms come from bound states with
+more than two centres. Examples are:
+\begin{itemize}
+\item the Grassmannian $\mathrm{Gr}(3,6)$ fibred over $X$ in $J_{0,4}$, which binds a rank $-3$ factor to three D6-branes;
+\item the 5-Kronecker quiver in $J_{5,0}$, with two D6 of flux $H$ and two $S$;
+\item the last walls of the classes with $j=5$, which involve D6-branes of flux $2H$ and pairs of D6-branes.
+\end{itemize}
+
+The formula for $J_{4,5}$ in~\eqref{eq:sf7} is the clearest example. The class $v_{4,5}$ crosses two walls:
+\begin{equation}\label{eq:J45split}
+J_{4,5}=\underbrace{-6R_{4,1}}_{\text{first wall}}+\;5B_1-15B_2 .
+\end{equation}
+\begin{itemize}
+\item The first wall is the two-centre term~\eqref{eq:DM}, with $K=6$: a D6 of flux $H$ with D0-branes, bound to a
+$\overline{\rm D6}$ of flux $H$ carrying a curve of degree 4.
+\item On the last wall, $w=2b/5$, the class splits into one D4-charged D6 core $F_r=(r,2H,\cdot,\cdot)$, of rank $r=1$ or
+$2$, together with $r$ trivial anti-D6-branes $S$. The rigid ray of $S$ multiplies the rank polynomial by
+$(1+z^{-1})^5$, since a core has five sections. This gives the multiplicities $\binom51=5$ for one anti-D6, and
+$\binom52-5\binom51=-15$ for two, after removing the configurations already counted in $B_1$.
+\item $B_1$ is a single D6 of flux $2H$, carrying a curve of degree 6, bound to one $S$. This is a D6-$\overline{\rm D6}$
+pair with the flux split $(2,0)$ instead of $(1,1)$. Its large-volume invariant is $R_{6,-2}$, corrected by the
+three-centre configurations in which the core splits further into a D6 with $p$ D0-branes and a single D4-brane on a
+hyperplane: $B_1=R_{6,-2}-\sum_{p=0}^3(-1)^p(p+1)D_p\,Y(\tfrac32,p)$. The invariants~\eqref{eq:Ydef} of this D4-brane are $Y(\tfrac32,1)=P_{4,0}+R_{1,3}$, $Y(\tfrac32,2)=-2R_{1,2}$,
+$Y(\tfrac32,3)=3L$. The primitive one, $Y(\tfrac32,0)$, is evaluated through the auxiliary rank $-1$ class
+$\PT(14,-22)$, with the two-centre factor $\tfrac1{13}$. This is the origin of the terms
+$-\tfrac5{13}P_{14,-22}+10D_1(P_{4,0}+R_{1,3})+30D_2R_{1,2}+60D_3L$.
+\item $B_2$ is a rank-two D6 core, two D6-branes each with flux $H$, bound to two anti-D6-branes $S$. It is therefore
+a four-centre configuration of two D6 and two $\overline{\rm D6}$, which is absent from the single-pair
+Ansatz~\cite{Alexandrov:2022pgd}. Twisted by $-H$, the core is the kernel of $\cO_X^2\to\cO_\ell(k)$ on a line $\ell$:
+two D6-branes sharing a D2-brane on $\ell$. Its invariant comes from splitting the core into two rank-one D6-branes of
+equal slope. One carries the line, as a stable pair counted by $P_{1,p}$, and the D0-branes are distributed over
+both, which gives $D(z)^2$. The two D6-branes form a threshold bound state, counted by the half-commutator: their
+Euler pairing $p-1$ times $\tfrac12$. Hence
+\begin{equation}\label{eq:B2}
+B_2=-\tfrac12\sum_{p=2}^4(p-1)\,P_{1,p}\,[z^{4-p}]D(z)^2 ,
+\end{equation}
+and $-15B_2$ is the last, ``funny'' term of $J_{4,5}$: a pair of marginally bound D6-branes sharing a D2-brane on a
+line, bound to two anti-D6-branes.
+\end{itemize}
+The factor $\tfrac{15}2$ reflects this threshold bound state of two D6-branes. Likewise, the quarter-integer
+coefficients of $J_{5,4}$ come from the rational invariant $\tfrac14[z^{10-q}]D(-z)^2$ of two identical D6-branes with
+D0-branes. The same structure produces $J_{3,5}$, with a curve of degree 7 on the D6 of flux $2H$, the primitive
+invariant $\PT(13,-19)$ with factor $\tfrac1{11}$, and a rank-two core twisted by $-H$ to the kernel of a quotient of
+$\cO_X^2$ supported on a curve of degree two.
+
+\subsection{Non-polar coefficients}\label{sec:nonpolar}
+The note~\cite{CYCLOPS:SFnonpolar} treats the classes $v_{d,j}$ with $j$ beyond the polar range in the
+same way. The walls on the rank-zero path are the same as for the polar classes, together with a new wall at $d=0$, of
+intercept $\tfrac1{10}$, between a D6 and a $\overline{\rm D6}$ each carrying a conic. It first appears at $j=6$.
+\begin{itemize}
+\item \emph{Direct formulas.} For $(d,j)=(0,6)$, $(0,7)$, $(1,6)$ and $(2,6)$, the coefficient is an explicit polynomial in
+PT invariants of degree at most 15, which we evaluated (\texttt{nonpolar.py}). Appendix~\ref{app:nonpolar} lists their walls and subsidiary walls. Hyperplane D4-brane factors enter through
+the rank $-1$ reduction $Y(s,p)\propto\PT(Q,\cdot)$ of the invariants~\eqref{eq:Ydef}, with $Q\le15$. The results are
+\begin{equation}\label{eq:nonpolarcheck}
+\begin{aligned}
+\bOm_{2,0}(-\tfrac16)&=3920368793650, & \bOm_{2,0}(-\tfrac76)&=905506353370750,\\
+\bOm_{2,1}(-\tfrac{13}{60})&=-2673876725875, & \bOm_{2,2}(-\tfrac{11}{30})&=11178778392875 .
+\end{aligned}
+\end{equation}
+All four agree exactly with the mock modular form $h_2$ of Section~\ref{sec:mock}, eq.~\eqref{eq:h2nonpolar}. This is the
+first test of $h_2$ beyond its polar part that does not rely on modularity.
+\item \emph{Framed formulas.} Eleven further coefficients are obtained from the framed classes $\cO_X(-nH)-v_{d,j}$,
+with the smallest twist $n$ for which the BMS inequality, in the region where it is proven, gives an empty chamber.
+Their leading inputs are
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$n=2$: & $(3,6)$: $\PT(33,-81)$ & $(4,6)$: $\PT(34,-85)$ & $(4,7)$: $\PT(34,-84)$\\
+ & $(5,5)$: $\PT(35,-90)$ & $(5,6)$: $\PT(35,-89)$ & $(5,7)$: $\PT(35,-88)$\\\midrule
+$n=3$: & $(0,8)$: $\PT(40,-112)$ & $(1,7)$: $\PT(41,-118)$ & $(2,7)$: $\PT(42,-123)$\\
+ & $(3,7)$: $\PT(43,-128)$ & $(3,8)$: $\PT(43,-127)$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+These PT invariants need GV invariants of degree 33--43 above genus 83, which are not available, so we have not
+evaluated the framed formulas. Conversely, $h_2$ predicts these eleven coefficients, and through the framed formulas
+the PT invariants above.
+\end{itemize}
+
+\subsection{\texorpdfstring{Relation to the direct formulas of~\cite{CYCLOPS:SFh2X5}}{Relation to the direct formulas of h2-X5}}\label{sec:groupI}
+For 25 polar classes (Group I), the note~\cite{CYCLOPS:SFh2X5} follows the ray $b=0$ from large volume to an empty chamber and
+writes $\Om(v_{D,j})=P_{D,j}+B_{D,j}$. These direct formulas are the first instance of the D6-$\overline{\rm D6}$ picture
+of Section~\ref{sec:polar}.
+\begin{itemize}
+\item $P_{D,j}$ is the sum of the jumps at the walls of positive intercept. Each of them is a two-centre wall: the factors
+are an ideal sheaf $I_C(H)$ of a curve of degree $u$ and a shifted derived dual of a stable pair of degree $z=u+D$,
+twisted by $H$, on the line $w=\frac D{10}b+\frac{5-u-z}{10}$, and the jump is $C_{u,z}(j)$ of~\eqref{eq:DM}. These are
+exactly the two-centre walls of~\cite{CYCLOPS:SFallpolar} with $u+z\le4$. For example
+$C_{0,0}(4)+C_{1,1}(4)=11\,\DT(0,4)+9\,\PT(1,1)^2$ is the D6-$\overline{\rm D6}$ part of $J_{0,4}$.
+\item $B_{D,j}$ is the invariant just above $w=0$, i.e.\ the contribution of the last wall $W_D$. It vanishes for 22 of
+the 25 classes, where the chamber below the two-centre walls is shown to be empty case by case. The other three are explicit
+moduli-space terms:
+\begin{itemize}
+\item $\chi(X)\chi(\mathrm{Gr}(3,6))=-4000$;
+\item the rational 5-Kronecker invariant $\bOm_{K_5}(2,2)=-\tfrac{155}4$;
+\item $-\chi(X)\chi(\mathrm{Gr}(2,4))\chi(\PP^8)=10800$.
+\end{itemize}
+They are, respectively, the Grassmannian of extensions on $w=0$ for $(0,4)$, and the objects on the chord $w=\frac b2$,
+which is $W_5$, with factors $\cO_X(H)$ and $\cO_X[1]$ for $(5,0)$, and $\cO_X(H)$, $I_p(H)$, $\cO_X[1]^2$ for $(5,1)$.
+\end{itemize}
+The note~\cite{CYCLOPS:SFallpolar} treats the last wall instead by conjugation with the rigid ray of
+$S=\cO_X[1]$ (Appendix~\ref{app:walls}), and reproduces these three terms. Its paths, $b=\pm\frac1{16}$ instead of $b=0$,
+cross the same walls above $W_D$, since all walls of a rank-zero class are lines through the same point $\Pi(v)$.
+The inputs are $\DT(0,1..4)=200,19500,1234000,56923950$, $\DT(1,1)=\PT(1,1)=2875$, $\PT(1,2)=-5750$, $\PT(1,3)=8625$,
+$\PT(2,1)=\PT(3,0)=609250$, $\PT(2,2)=2912875$ and $\PT(4,-2)=8625$. The values are listed in
+Table~\ref{tab:all}, and they are reproduced by the closed formulas of Section~\ref{sec:polar} (\texttt{allpolar.py}).
+\begin{itemize}
+\item \emph{Agreement:} on the 9 classes of~\eqref{eq:thm9} they coincide with the theorem. For example,
+$\Om(v_{0,1})=-14\,\DT(0,1)=-2800$.
+\item \emph{The other 16 values are not tested by the theorem.} Used as input, they produce no violated relation. But
+shifting any one of them by one unit does not produce a violation either, whereas shifting any of the 9 values
+of~\eqref{eq:thm9} does. The relations that isolate them, at $Q=33$--44, are exactly those used to complete the GV
+table, so with these values as input they only produce further GV invariants.
+\end{itemize}
+
+%======================================================================
+\section{The mock modular form $h_2$}\label{sec:mock}
+%======================================================================
+Following~\cite[Section 5]{Alexandrov:2022pgd} and~\cite{Alexandrov:2023ltz}, we write
+\begin{equation}\label{eq:h2mock}
+h_{2,\mu}=h^{(0)}_{2,\mu}+(-1)^{\mu+1}\sum_{\mu_1=0}^{4}G^{(5)}_{\mu-2\mu_1+5}\,h_{1,\mu_1}h_{1,\mu-\mu_1},\qquad
+h^{(0)}_{2,\mu}=\eta^{-164}\sum_{\ell=0}^{5}f_\ell(E_4,E_6)\,D^\ell\theta_\mu ,
+\end{equation}
+with $\mu\in\Z/10\Z$ and $h_{2,-\mu}=h_{2,\mu}$. Here:
+\begin{itemize}
+\item $G^{(5)}=\tfrac12\mathcal T_5[H]$ is the Hecke-type image of the generating function of Hurwitz class numbers;
+\item $\theta_\mu=\sum_{n\in\Z+\mu/10}\q^{5n^2}$;
+\item $D$ is the Serre derivative;
+\item $f_\ell$ is a modular form of weight $80-2\ell$.
+\end{itemize}
+The $f_\ell$ have 40 coefficients in all. Requiring no term below the Bogomolov bound $\hq\le\tfrac{35}6$ imposes 5
+conditions, which leaves a 35-dimensional space of modular parts, as in~\cite{Alexandrov:2022pgd}.
+
+\paragraph{Polar terms.} The 36 polar terms are collected\footnote{These polar coefficients were independently conjectured in~\cite{Hecht:2026wdr}. They are now rigorous results.} in Table~\ref{tab:all}. They come from two independent
+derivations. The first uses the GV invariants: the rank $-1$ theorem fixes 9 of them (T, Section~\ref{sec:thm}), and
+the formulas of~\cite{CYCLOPS:SFh2X5} fix 20 more, 16 by its direct formulas (D, Section~\ref{sec:groupI}) and four by its
+framed formulas (F, Section~\ref{sec:sf}), through a PT invariant of degree 25--32. The second, alternative derivation is the D6-$\overline{\rm D6}$ picture of Section~\ref{sec:all36}:
+each class is followed from large volume to an empty chamber, every wall is a bound state of D6- and anti-D6-branes
+(Appendix~\ref{app:walls}), and the result is a closed formula in DT and PT invariants of degree at most 14 for all 36
+terms. The two derivations agree on the 29 terms they share, and the second alone gives the 7 terms marked N.
+
+\begin{longtable}{rrrrlr}
+\caption{The 36 polar terms of $h_2$ on the quintic, $\bOm$ the rational invariant. Source: T = rank $-1$
+theorem (Section~\ref{sec:thm}), also given by the direct formula of~\cite{CYCLOPS:SFh2X5}; D = direct formula of
+\cite{CYCLOPS:SFh2X5} only (Section~\ref{sec:groupI}); F = framed formula of~\cite{CYCLOPS:SFh2X5} (Section~\ref{sec:sf}), with the PT invariant shown; N = closed formula of
+\cite{CYCLOPS:SFallpolar} only (Section~\ref{sec:all36}). All 36 entries are reproduced by the
+D6-$\overline{\rm D6}$ formulas of Section~\ref{sec:all36}.}\label{tab:all}\\
+\toprule
+$\mu$ & $j$ & $\hq$ & $\bOm$ & source & \\\midrule\endfirsthead
+\toprule $\mu$ & $j$ & $\hq$ & $\bOm$ & source & \\\midrule\endhead
+0 & 0 & $\tfrac{35}6$ & 15 & T & $\PT(30,-75)$\\
+0 & 1 & $\tfrac{29}6$ & $-2800$ & T & $\PT(30,-74)$\\
+0 & 2 & $\tfrac{23}6$ & 253500 & D & \\
+0 & 3 & $\tfrac{17}6$ & $-14808000$ & D & \\
+0 & 4 & $\tfrac{11}6$ & 700550075 & D & \\
+0 & 5 & $\tfrac56$ & $-33337210300$ & F & $\PT(30,-70)$\\\midrule
+1 & 0 & $\tfrac{347}{60}$ & 0 & T & $\PT(29,-71)$\\
+1 & 1 & $\tfrac{287}{60}$ & 0 & T & $\PT(29,-70)$\\
+1 & 2 & $\tfrac{227}{60}$ & $-34500$ & D & \\
+1 & 3 & $\tfrac{167}{60}$ & 6261750 & D & \\
+1 & 4 & $\tfrac{107}{60}$ & $-549211250$ & D & \\
+1 & 5 & $\tfrac{47}{60}$ & 43202895250 & F & $\PT(31,-74)$\\\midrule
+2 & 0 & $\tfrac{169}{30}$ & 0 & T & $\PT(28,-67)$\\
+2 & 1 & $\tfrac{139}{30}$ & 0 & T & $\PT(32,-82)$\\
+2 & 2 & $\tfrac{109}{30}$ & 0 & T & $\PT(32,-81)$\\
+2 & 3 & $\tfrac{79}{30}$ & $-6092500$ & D & \\
+2 & 4 & $\tfrac{49}{30}$ & 1122865875 & D & \\
+2 & 5 & $\tfrac{19}{30}$ & $-106923470750$ & F & $\PT(32,-78)$\\\midrule
+3 & 0 & $\tfrac{323}{60}$ & 0 & T & $\PT(27,-63)$\\
+3 & 1 & $\tfrac{263}{60}$ & 0 & D & \\
+3 & 2 & $\tfrac{203}{60}$ & 0 & D & \\
+3 & 3 & $\tfrac{143}{60}$ & 5483250 & D & \\
+3 & 4 & $\tfrac{83}{60}$ & $-\tfrac{14310768375}4$ & N & $\Om=-3577694250$\\
+3 & 5 & $\tfrac{23}{60}$ & 548933500750 & N & \\\midrule
+4 & 0 & $\tfrac{151}{30}$ & 0 & D & \\
+4 & 1 & $\tfrac{121}{30}$ & 0 & D & \\
+4 & 2 & $\tfrac{91}{30}$ & 77625 & D & \\
+4 & 3 & $\tfrac{61}{30}$ & $-18293625$ & N & \\
+4 & 4 & $\tfrac{31}{30}$ & 28015012000 & N & \\
+4 & 5 & $\tfrac{1}{30}$ & $-6018459251750$ & N & \\\midrule
+5 & $-1$ & $\tfrac{67}{12}$ & 0 & T & $\PT(25,-56)$\\
+5 & 0 & $\tfrac{55}{12}$ & $-\tfrac{155}4$ & D & ($\Om=-40$)\\
+5 & 1 & $\tfrac{43}{12}$ & 10800 & D & \\
+5 & 2 & $\tfrac{31}{12}$ & $-1421000$ & F & $\PT(25,-53)$; $\Om=-1420800$\\
+5 & 3 & $\tfrac{19}{12}$ & 460250 & N & \\
+5 & 4 & $\tfrac{7}{12}$ & $-439524971175$ & N & $\Om=-439524985800$\\
+\bottomrule
+\end{longtable}
+
+Matching the 36 polar terms of Table~\ref{tab:all} gives 41 linear equations for the 40 coefficients. They have rank 40
+and are consistent, so the one constraint of mock modularity is satisfied and $h_2$ is uniquely determined
+(\texttt{mock2.py}). Explicitly, the modular part is
+\begin{equation}\label{eq:h20explicit}
+h^{(0)}_{2,\mu}=\frac{1}{\eta^{164}}\sum_{\ell=0}^{5}f_\ell(E_4,E_6)\,D^\ell\theta_\mu,\qquad
+\theta_\mu=\sum_{n\in\Z+\mu/10}\q^{5n^2},
+\end{equation}
+where $D^\ell\theta_\mu$ is the $\ell$-th iterated Serre derivative $D_w=\q\partial_\q-\tfrac w{12}E_2$, starting
+from weight $w=\tfrac12$, and
+{\small
+\begin{align}
+f_0&=\frac{5}{2^{46}\cdot3^{24}}\big(5911925619084762789E_4^{20}+280749863386202409278E_4^{17}E_6^{2}\nonumber\\
+&\quad+1163789064226614700319E_4^{14}E_6^{4}+160201430312745654836E_4^{11}E_6^{6}-1196580086889679138157E_4^{8}E_6^{8}\nonumber\\
+&\quad-397578527994058751570E_4^{5}E_6^{10}-16493668660909637495E_4^{2}E_6^{12}\big),\label{eq:f0}\\
+f_1&=\frac{5}{2^{41}\cdot3^{23}\cdot7}\big(-20073062409618125659E_4^{18}E_6-217574639123553255973E_4^{15}E_6^{3}\nonumber\\
+&\quad-255193867894583311282E_4^{12}E_6^{5}+263808917611007760214E_4^{9}E_6^{7}+211148098303004784625E_4^{6}E_6^{9}\nonumber\\
+&\quad+17869068715319408575E_4^{3}E_6^{11}+15484798422739500E_6^{13}\big),\label{eq:f1}\\
+f_2&=\frac{5^{3}}{2^{39}\cdot3^{21}\cdot7}\big(64694761701091979E_4^{19}+2287018250316436930E_4^{16}E_6^{2}\nonumber\\
+&\quad+6323595258696505873E_4^{13}E_6^{4}-2020355067219268788E_4^{10}E_6^{6}-5612746086081066499E_4^{7}E_6^{8}\nonumber\\
+&\quad-1027705261016984110E_4^{4}E_6^{10}-14501856396715385E_4E_6^{12}\big),\label{eq:f2}\\
+f_3&=\frac{5^{3}}{2^{34}\cdot3^{21}\cdot7}\big(-124990436493626581E_4^{17}E_6-1264609245346486807E_4^{14}E_6^{3}\nonumber\\
+&\quad-1199920737592256338E_4^{11}E_6^{5}+1555527066485756626E_4^{8}E_6^{7}+968705602559375575E_4^{5}E_6^{9}\nonumber\\
+&\quad+65287750387237525E_4^{2}E_6^{11}\big),\label{eq:f3}\\
+f_4&=\frac{5^{5}}{2^{34}\cdot3^{19}\cdot7}\big(327113677992601E_4^{18}+10761199309357686E_4^{15}E_6^{2}\nonumber\\
+&\quad+25788592848227259E_4^{12}E_6^{4}-12818277409258364E_4^{9}E_6^{6}-21213125348598657E_4^{6}E_6^{8}\nonumber\\
+&\quad-2825743701193050E_4^{3}E_6^{10}-19759376527475E_6^{12}\big),\label{eq:f4}\\
+f_5&=\frac{5^{5}}{2^{29}\cdot3^{19}\cdot7}\big(-117579810518479E_4^{16}E_6-857836963276213E_4^{13}E_6^{3}\nonumber\\
+&\quad-315325259185942E_4^{10}E_6^{5}+964421234915734E_4^{7}E_6^{7}+316969576705525E_4^{4}E_6^{9}\nonumber\\
+&\quad+9351221359375E_4E_6^{11}\big).\label{eq:f5}
+\end{align}
+}
+These $f_\ell$, the full series $h_{2,\mu}$ and its rational and integer coefficients up to $\q^{50}$ are recorded in
+\texttt{data/one-parameter/GVTables\_X5.m} (\texttt{h2fun}, \texttt{h2RatTab}, \texttt{h2IntTab}), in the format used for the
+other one-parameter models. The first non-polar integer invariants $\Om_{2,\mu}(\hq)$ are
+\begin{equation}\label{eq:h2nonpolar}
+\begin{array}{lrrr}
+\mu & \hq=\hq^{\rm max}-6 & \hq^{\rm max}-7 & \hq^{\rm max}-8\\\hline
+0 & 3920368793650 & 905506353370750 & -41237585416574939625\\
+\pm1 & -2673876421250 & 3269173294891750 & -51806914583831031500\\
+\pm2 & 11178778392875 & 50076159409418000 & -52706942809835939125\\
+\pm3 & -94515272009500 & 350552818614281000 & 359274959602790939500\\
+\pm4 & -2927352568509250 & 683623937633209500 & 24751015331422783369250\\
+5 & 196949599100990 & -42430588124912450 & 28221665539705366750
+\end{array}
+\end{equation}
+Here $\hq^{\rm max}$ is the top value of $\hq$ in each sector, $\tfrac{35}6$, $\tfrac{347}{60}$, $\tfrac{169}{30}$,
+$\tfrac{323}{60}$, $\tfrac{151}{30}$ and $\tfrac{67}{12}$, so the first column is $\hq=-\tfrac16,-\tfrac{13}{60},
+-\tfrac{11}{30},-\tfrac{37}{60},-\tfrac{29}{30},-\tfrac5{12}$.
+
+\paragraph{Checks.}
+\begin{itemize}
+\item \emph{Integrality.} The integer invariants are $\Om=\bOm-\tfrac14\Om_1(\gamma/2)$, with the correction present
+for $\mu$ odd. All 336 coefficients up to $\q^{50}$ (56 in each sector) are integers. This is a strong test, since the coefficients
+of the modular part $h^{(0)}_2$ have denominators up to about $10^{25}$.
+\item \emph{Wall-crossing.} With the full $h_2$ as input, the rank $-1$ theorem for $Q\le44$ needs no further unknown,
+and none of its 1047 checks is violated. The non-polar coefficients are not tested by this, however: shifting all of
+them by one unit violates no relation. The 14 relations that isolate a non-polar coefficient are exactly those used to
+complete the GV table at genus $\ge84$, where no independent GV invariant is available.
+\item \emph{Non-polar coefficients.} The four non-polar coefficients computed directly by wall-crossing in
+Section~\ref{sec:nonpolar} agree exactly with~\eqref{eq:h2nonpolar}.
+\end{itemize}
+
+%======================================================================
+\section{Summary}\label{sec:checks}
+%======================================================================
+\paragraph{Status.} Of the 36 polar terms:
+\begin{itemize}
+\item 9 follow from the rank $-1$ theorem (both ranges), with internal checks, and agree with the direct formulas
+of~\cite{CYCLOPS:SFh2X5};
+\item 16 more follow from the direct formulas of~\cite{CYCLOPS:SFh2X5} alone, which use only DT/PT invariants of degree
+$\le4$ and three moduli-space Euler characteristics;
+\item 4 follow from the framed formulas of~\cite{CYCLOPS:SFh2X5}; their only large input is one PT invariant, of degree 25
+(GV table only) or 30--32 (GV table completed by the theorem with $r=1$);
+\item the remaining 7, out of reach of the GV tables (they would need GV invariants of degree 33--35 and genus
+84--94), are given by the closed formulas of~\cite{CYCLOPS:SFallpolar} (Section~\ref{sec:all36}).
+\end{itemize}
+
+\paragraph{Checks.}
+\begin{itemize}
+\item $h_1$ evaluated from its modular expression reproduces the 30 tabulated coefficients.
+\item The 220 relations with $r=1$ hold, which tests $h_1$ against the GV table, and so do the 818 non-trivial relations
+with $r=2$.
+\item The 9 values~\eqref{eq:thm9} agree with the direct formulas. Each of them is detected by at least one relation when
+shifted by one unit.
+\item The index sets and multiplicities of~\eqref{eq:group2} reproduce those printed in~\cite{CYCLOPS:SFh2X5}.
+\item The four framed values are integers after division by $N$.
+\item The GV invariants above genus 83 obtained by the completion agree with the 110 numerical ones in \texttt{X5-AI.m}.
+\item The closed formulas of~\cite{CYCLOPS:SFallpolar} reproduce all 29 values obtained from the GV tables.
+\item The 36 polar terms satisfy the linear constraint of mock modularity, and all 336 coefficients of $h_2$ up to $\q^{50}$
+give integer invariants (Section~\ref{sec:mock}).
+\item The four non-polar coefficients computed directly in~\cite{CYCLOPS:SFnonpolar} agree
+with $h_2$~\eqref{eq:nonpolarcheck}.
+\end{itemize}
+
+\paragraph{Assumptions.} The values marked T assume the BMT inequality on $U$ (input of the theorem). Those marked D
+rely only on the inequalities proven on the quintic, as stated in~\cite{CYCLOPS:SFh2X5}. Among those marked F, $(5,2)$ relies
+only on the proven inequalities and on the GV table, while $(0,5)$, $(1,5)$ and $(2,5)$ also rely on the GV invariants
+of genus $\ge84$ in degrees 30--32, obtained from the theorem with $r=1$, hence from BMT and from $h_1$. All values
+depend on the GV table, whose higher-genus part is conditional on the boundary conditions of the HAE computation.
+
+\paragraph{Outlook.} The 7 terms given only by the closed formulas could be tested independently by the GV
+invariants $\GV^{(g)}_d$ for $33\le d\le35$ and $84\le g\le94$ (a direct integration to genus 94 would suffice).
+The non-polar coefficients of $h_2$ are not tested by the rank $-1$ theorem with $Q\le44$: the relations that
+isolate them are all used to complete the GV table above genus 83 (Section~\ref{sec:mock}). Four of them agree with the
+direct wall-crossing computation~\eqref{eq:nonpolarcheck}. Conversely, $h_2$ predicts the eleven framed non-polar
+coefficients of~\cite{CYCLOPS:SFnonpolar}, and hence the PT invariants $\PT(Q,m)$, $33\le Q\le43$, that
+enter them.
+
+%======================================================================
+\appendix
+\section{Walls of the polar classes}\label{app:walls}
+%======================================================================
+This appendix lists, for each of the 36 polar classes, the walls of tilt stability crossed in the note
+\cite{CYCLOPS:SFallpolar}, from the innermost one (next to the empty chamber) out to large volume, together
+with the jump of the invariant at each wall. The script \texttt{walls.py} evaluates every jump and every total, and
+checks that the jumps add up to the closed formulas of Section~\ref{sec:polar} for all 36 classes.
+
+\paragraph{Notation.} In this appendix we write $\PT(d,m)$ and $\DT(d,m)$ for the PT and DT invariants of curve degree
+$d$ and $\chi=m$, with $\DT(0,m)$ the degree-zero DT invariants, $D(z)=\sum_m\DT(0,m)z^m=M(-z)^{\chi(X)}$ as in~\eqref{eq:Dz}, and $K_m(n_1,n_2)$ for the
+rational invariant of the $m$-Kronecker quiver with dimension vector $(n_1,n_2)$. Thus $P_{d,m}=\PT(d,m)$,
+$R_{d,m}=\DT(d,m)$, $D_m=\DT(0,m)$ and $L=\PT(1,1)$ in the notation of Section~\ref{sec:polar}. We use the Euler
+coordinates $x=(r,c,t,u)=(\ch_0,\ch_1/H,H\ch_2,\chi)$, so $v_{d,j}=(0,2,d,10-j)$. The Euler form is
+$\langle x,y\rangle=r_xu_y-r_yu_x+t_xc_y-c_xt_y$. The tilt slope on $\mathrm{Coh}^b(X)$ is $\nu_{b,w}(x)=(t/5-wr)/(c-br)$.
+We set $S=\cO_X[1]=(-1,0,0,0)$, the trivial anti-D6-brane. The walls of $v_{d,j}$ are the parallel lines
+$w=\tfrac d{10}b+h$, labelled by their intercept $h$, and large volume is $w\to+\infty$. The jump of a wall is
+$\Delta J=J(\text{above})-J(\text{below})$. The innermost chamber is empty, so the sum of the jumps is
+$J_{d,j}=J_\infty(v_{d,j})=\bOm(v_{d,j})$.
+
+\paragraph{Paths.} Each class is followed along a vertical path, chosen so that it meets every wall transversally and ends
+in an empty chamber:
+\begin{itemize}
+\item $d=0$, $j\le3$: $b=0$, down to $0<w\ll1$;
+\item $d=0$, $j=4,5$: $b=-\tfrac1{16}$, down to $w=-\tfrac1{500}$. The last wall, $w=0$, lies in the extended first tilt
+($w>\Phi_X(b)$, with $\Phi_X$ the Le Potier function), below the ordinary region $w>b^2/2$;
+\item $1\le d\le5$: $b=\tfrac1{16}$, down to $w=\tfrac d{160}-\tfrac1{500}$, just below the last wall
+$W_d:\ w=\tfrac d{10}b$ ($h=0$), and still above the ordinary parabola.
+\end{itemize}
+
+\paragraph{Two-centre walls ($h>0$).} The two factors have ranks $\pm1$:
+\begin{itemize}
+\item $A=(1,1,\tfrac52-a,5-a-m)$, a twisted ideal sheaf $I_C(H)$ with $\deg C=a$, counted by $\DT(a,m)$: a D6-brane;
+\item $B=(-1,1,z-\tfrac52,5-z-n)$, the twisted shifted derived dual of a stable pair of degree $z$, counted by
+$\PT(z,n)$: an anti-D6-brane.
+\end{itemize}
+They satisfy $z-a=d$ and $m+n=j-a-z$, and the wall has $h=\tfrac{5-a-z}{10}$. The jump is
+\[
+\Delta J=(-1)^{K-1}K\sum_{m+n=j-a-z}\DT(a,m)\,\PT(z,n),\qquad K=\langle A,B\rangle=15-j-a-z,
+\]
+as in~\eqref{eq:DM}. The possible $(a,z)$ are:
+\begin{itemize}
+\item $(0,0)$ and $(1,1)$ for $d=0$;
+\item $(0,1)$ and $(1,2)$ for $d=1$;
+\item $(0,2)$ and $(1,3)$ for $d=2$;
+\item $(0,3)$ for $d=3$, and $(0,4)$ for $d=4$;
+\item none for $d=5$.
+\end{itemize}
+The wall $(1,1)$ appears for $j\ge4$, the walls $(1,2)$ and $(1,3)$ for $j=5$, and $(0,z)$ for $j\ge0,2,3,3,2$ when
+$z=0,1,2,3,4$. These thresholds come from the minimal Euler labels $1,1,0,-2$ of curves of degree $1,\dots,4$ (plane
+genus bound).
+
+\paragraph{Last walls ($h=0$).} The last wall carries multi-centre bound states. These are factors with $c>0$
+(D6-branes with D4 charge, of rank 1, 2 or $-3$) together with copies of $S$ (of $\cO_X$ for $d=0$). Its jump is computed
+in the Hall algebra by conjugating with the rigid ray of $S$, whose multiple-cover logarithm has coefficients $1/k^2$.
+For a factor with $c>0$ and Euler label $u$, this multiplies its rank series by $(1-(-1)^uz^{-1})^u$. Half-commutators
+between two $c=1$ factors also contribute. All last walls with a non-zero jump are collected in
+Table~\ref{tab:lastwalls}.
+
+\paragraph{Subsidiary walls.} The jump at a last wall involves the invariants of its factors in the chamber just above
+the wall, such as $J_+(r,2,d,u)$. These are not yet the large-volume DT or PT invariants. To convert them, one follows
+each factor (not $v_{d,j}$ itself) in its own stability space, usually up the ray $b=0$, and applies the same rules to
+the walls it crosses. We call these walls \emph{subsidiary}. There are three kinds:
+\begin{itemize}
+\item a vertical wall of a rank-one core $(1,2,d,u)$, which binds it to a D4-brane of unit
+D4 charge, of invariant $Y(s,p)$~\eqref{eq:Ydef}, for $v_{3,5}$ and $v_{4,5}$;
+\item the single wall of an auxiliary rank $-1$ class, used to compute a primitive D4-brane invariant $Y(s,0)$ from
+$\PT(13,-19)$ or $\PT(14,-22)$;
+\item Hall-algebra (flag and kernel) calculations that express a rank-two core, or the rank $-2$ factor $Z_*$, through
+$\PT$ and $\DT$ invariants of low degree, for $v_{3,4}$, $v_{4,3}$, $v_{4,4}$, $v_{3,5}$, $v_{4,5}$ and $v_{5,4}$. For
+$v_{1,5}$ and $v_{2,5}$ the rank-two core is identified directly with a moduli space of stable pairs.
+\end{itemize}
+For the classes that need them, the subsidiary contributions are given as separate equations in terms of $\PT$, $\DT$
+and Kronecker invariants, and are kept unexpanded in the total $J_{d,j}$, so that their role is visible. The fully
+expanded totals are the closed formulas of Section~\ref{sec:polar}.
+
+\paragraph{Numerical inputs.} The values of Section~\ref{sec:sf}, together with $\DT(0,5)=2037791040$,
+$\PT(4,-1)=569250$, $\PT(3,1)=317206375$, $\PT(13,-19)=10490837623750$ and $\PT(14,-22)=40335754941625$ (from the GV
+table), and the DT invariants obtained from them by the DT/PT correspondence.
+
+\begin{small}\begin{longtable}{lll>{\raggedright\arraybackslash}p{6.3cm}r}
+\caption{The last walls ($h=0$) of the polar classes: the factors of the objects on the wall, and the jump. $^*$On $b=-\tfrac1{16}$, in the extended first tilt; otherwise on $b=\tfrac1{16}$. The quantities $T$, $T_q$, $B_r$, obtained by subsidiary calculations, are given in the subsections.}\label{tab:lastwalls}\\
+\toprule $(d,j)$ & $w$ & factors & $\Delta J$ & value\\\midrule\endfirsthead
+\toprule $(d,j)$ & $w$ & factors & $\Delta J$ & value\\\midrule\endhead
+$(0,4)$ & $0^*$ & \parbox[t]{4.3cm}{\raggedright $(-3,2,0,6)$, $\cO_X^3$} & $\chi(\mathrm{Gr}(3,6))\,\chi(X)$ & $-4000$\\[3pt]
+$(0,5)$ & $0^*$ & \parbox[t]{4.3cm}{\raggedright $(r,2,0,u)$, $r=-2,-3$, with $\cO_X^{2,3}$ or $\cO_X^2\oplus I_p$} & $20\chi(\PP^4)+30\DT(0,1)^2$ & $1200100$\\[3pt]
+$(1,5)$ & $\tfrac1{160}$ & \parbox[t]{4.3cm}{\raggedright $(2,2,1,5)$, $S^2$} & $10\PT(4,-1)$ & $5692500$\\[3pt]
+$(2,5)$ & $\tfrac1{80}$ & \parbox[t]{4.3cm}{\raggedright $(2,2,2,5)$, $S^2$} & $10\PT(3,1)$ & $3172063750$\\[3pt]
+$(3,4)$ & $\tfrac3{160}$ & \parbox[t]{4.3cm}{\raggedright $(2,2,3,6)$, $S^2$; or $(1,1,\tfrac32,3)^2$, $S^2$} & $15T-9\PT(1,1)^2$ & $-\tfrac{260964375}{4}$\\[3pt]
+$(3,5)$ & $\tfrac3{160}$ & \parbox[t]{4.3cm}{\raggedright $(r,2,3,5)$, $S^r$; or $(1,1,\tfrac32,3)$, $(1,1,\tfrac32,2)$, $S^2$} & $5B_1-15B_2-\tfrac{45}2\PT(1,1)\DT(1,2)$ & $13861683750$\\[3pt]
+$(4,3)$ & $\tfrac1{40}$ & \parbox[t]{4.3cm}{\raggedright $(2,2,4,7)$, $S^2$} & $21T_7=21\PT(1,1)$ & $60375$\\[3pt]
+$(4,4)$ & $\tfrac1{40}$ & \parbox[t]{4.3cm}{\raggedright $(2,2,4,6)$, $S^2$} & $15T_6=15(\PT(1,3)+\DT(0,1)\PT(1,2))$ & $-17120625$\\[3pt]
+$(4,5)$ & $\tfrac1{40}$ & \parbox[t]{4.3cm}{\raggedright $(r,2,4,5)$, $S^r$} & $5B_1-15B_2$ & $44384106250$\\[3pt]
+$(5,0)$ & $\tfrac1{32}$ & \parbox[t]{4.3cm}{\raggedright $\cO_X(H)^2$, $S^2$} & $K_5(2,2)$ & $-\tfrac{155}{4}$\\[3pt]
+$(5,1)$ & $\tfrac1{32}$ & \parbox[t]{4.3cm}{\raggedright $\cO_X(H)$, $I_p(H)$, $S^2$} & $-\chi(\PP^8)\chi(\mathrm{Gr}(2,4))\chi(X)=9\PT(5,-4)$ & $10800$\\[3pt]
+$(5,2)$ & $\tfrac1{32}$ & \parbox[t]{4.3cm}{\raggedright $(r,2,5,8)$, $S^r$; or $(a,1,\tfrac52,u)$, $(a',1,\tfrac52,u')$, $S^{a+a'}$} & $-8\DT(5,-3)+66\DT(0,2)+31\DT(0,1)^2$ & $-1421000$\\[3pt]
+$(5,3)$ & $\tfrac1{32}$ & \parbox[t]{4.3cm}{\raggedright $(r,2,5,7)$, $S^r$; or $(a,1,\tfrac52,u)$, $(a',1,\tfrac52,u')$, $S^{a+a'}$} & $7\DT(5,-2)-49\DT(0,3)-42\DT(0,1)\DT(0,2)$ & $460250$\\[3pt]
+$(5,4)$ & $\tfrac1{32}$ & \parbox[t]{4.3cm}{\raggedright $(r,2,5,6)$, $S^r$; or $(a,1,\tfrac52,u)$, $(a',1,\tfrac52,u')$, $S^{a+a'}$} & $-6\DT(5,-1)+\tfrac{75}{2}\DT(0,4)+\tfrac{57}{2}\DT(0,1)\DT(0,3)+\tfrac{51}{4}\DT(0,2)^2+24\DT(0,1)-18\PT(1,1)^2$ & $-439524971175$\\[3pt]
+\bottomrule\end{longtable}\end{small}
+
+\subsection{The eleven classes without walls}\label{app:nowall}
+For $(d,j)=(1,0), (1,1), (2,0), (2,1), (2,2), (3,0), (3,1), (3,2), (4,0), (4,1), (5,-1)$ the path crosses no wall, and the class is empty at large volume: $J_{d,j}=0$. For $1\le d\le4$ the first two-centre wall appears only at $j\ge2,3,3,2$, and on the last wall $W_d$ the positive-$c$ factors obey $u\le5,5,6,7$ for $d=1,2,3,4$ (second-character and evaluation-cone bounds), which is below $\chi(v_{d,j})=10-j$, so there is no semistable object on $W_d$. For $v_{5,-1}$ there is no two-centre wall, and on $W_5$ the factors obey $u_A\le5c_A$, so $u\le10<11$. The theorem of Section~\ref{sec:thm} confirms the vanishing of $(1,0)$, $(1,1)$, $(2,0)$, $(2,1)$, $(2,2)$, $(3,0)$ and $(5,-1)$.
+
+\subsection{\texorpdfstring{$v_{0,0}$ \ ($\mu=0$, $\hq=\tfrac{35}{6}$)}{v(0,0)}}\label{app:v00}
+Path: $b=0$, $w$ decreasing to $0^+$. The chamber $0<w\ll1$ on $b=0$ is empty: there $\chi\le6$ for $c=2$, $t=0$ (zero-slope bounds $h^0\le r+3$, $h^2\le3-r$), while $\chi(v_{0,0})=10$. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m=0$, $n=0$; $\langle A,B\rangle=15$. Jump $\Delta J=15$.
+\end{enumerate}
+Total: $J_{0,0}=15$.
+
+\subsection{\texorpdfstring{$v_{0,1}$ \ ($\mu=0$, $\hq=\tfrac{29}{6}$)}{v(0,1)}}\label{app:v01}
+Path: $b=0$, $w$ decreasing to $0^+$. The chamber $0<w\ll1$ on $b=0$ is empty: there $\chi\le6$ for $c=2$, $t=0$ (zero-slope bounds $h^0\le r+3$, $h^2\le3-r$), while $\chi(v_{0,1})=9$. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=1$, $0\le m\le 1$; $\langle A,B\rangle=14$. Jump $\Delta J=-14\DT(0,1)=-2800$.
+\end{enumerate}
+Total: $J_{0,1}=-14\DT(0,1)=-2800$.
+
+\subsection{\texorpdfstring{$v_{0,2}$ \ ($\mu=0$, $\hq=\tfrac{23}{6}$)}{v(0,2)}}\label{app:v02}
+Path: $b=0$, $w$ decreasing to $0^+$. The chamber $0<w\ll1$ on $b=0$ is empty: there $\chi\le6$ for $c=2$, $t=0$ (zero-slope bounds $h^0\le r+3$, $h^2\le3-r$), while $\chi(v_{0,2})=8$. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=2$, $0\le m\le 2$; $\langle A,B\rangle=13$. Jump $\Delta J=13\DT(0,2)=253500$.
+\end{enumerate}
+Total: $J_{0,2}=13\DT(0,2)=253500$.
+
+\subsection{\texorpdfstring{$v_{0,3}$ \ ($\mu=0$, $\hq=\tfrac{17}{6}$)}{v(0,3)}}\label{app:v03}
+Path: $b=0$, $w$ decreasing to $0^+$. The chamber $0<w\ll1$ on $b=0$ is empty: there $\chi\le6$ for $c=2$, $t=0$ (zero-slope bounds $h^0\le r+3$, $h^2\le3-r$), while $\chi(v_{0,3})=7$. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=3$, $0\le m\le 3$; $\langle A,B\rangle=12$. Jump $\Delta J=-12\DT(0,3)=-14808000$.
+\end{enumerate}
+Total: $J_{0,3}=-12\DT(0,3)=-14808000$.
+
+\subsection{\texorpdfstring{$v_{0,4}$ \ ($\mu=0$, $\hq=\tfrac{11}{6}$)}{v(0,4)}}\label{app:v04}
+Path: $b=-\tfrac1{16}$, $w$ decreasing to $-\tfrac1{500}$, below the last wall $w=0$ (extended first tilt). Just below $w=0$ the trivial subobject destabilizes: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=0$, last wall, Table~\ref{tab:lastwalls}): factors $F=(-3,2,0,6)$ and $\cO_X^3$, where $F$ is the shifted dual of the evaluation kernel of $I_p(H)$, $p\in X$. Above the wall the three extension classes in $\mathrm{Ext}^1(F,\cO_X)=\mathbb C^6$ form a $\mathrm{Gr}(3,6)$-bundle over $X$, smooth of dimension 12. Jump $\Delta J=\chi(\mathrm{Gr}(3,6))\,\chi(X)=-20\DT(0,1)=-4000$.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{3}{10}$), two-centre wall, $(a,z)=(1,1)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m=1$, $n=1$; $\langle A,B\rangle=9$. Jump $\Delta J=9\PT(1,1)^2=74390625$.
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=4$, $0\le m\le 4$; $\langle A,B\rangle=11$. Jump $\Delta J=11\DT(0,4)=626163450$.
+\end{enumerate}
+Total: $J_{0,4}=11\DT(0,4)+9\PT(1,1)^2-20\DT(0,1)=700550075$.
+
+\subsection{\texorpdfstring{$v_{0,5}$ \ ($\mu=0$, $\hq=\tfrac{5}{6}$)}{v(0,5)}}\label{app:v05}
+Path: $b=-\tfrac1{16}$, $w$ decreasing to $-\tfrac1{500}$, below the last wall $w=0$ (extended first tilt). In $-\tfrac1{390}<w<0$ a semistable object $E$ would have $h^0(E)\ge2$, and a map $\cO_X\to E$ destabilizes it: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=0$, last wall, Table~\ref{tab:lastwalls}): one factor $F=(r,2,0,u)$, $(r,u)=(-2,5)$, $(-3,5)$ or $(-3,6)$, with $\cO_X^2$, $\cO_X^3$ or $\cO_X^2\oplus I_p$. Conjugation by the rigid $\cO_X$-ray gives $\sum_rU_r(5)z^r=(1+z)^5(\alpha z^{-3}+\beta z^{-2})$, $U_r(u)$ being the upper invariant of $(r,2,0,u)$, so $\Delta J=10(U_{-3}(5)+U_3(5))$. By shifted duality $U_{-3}(5)=T_3(5)$, the rank-3 pair invariant of $(3,2,0,5)$, whose moduli space is $\PP^4$ (pairs $H^0(I_a(1))\otimes\cO_X(H)\to\cO_X(2H)$, $a\in\PP^4$), and $U_3(5)=T_3(5)+3\DT(0,1)T_3(6)$ with $T_3(6)=-\chi(X)=\DT(0,1)$. Jump $\Delta J=20\chi(\PP^4)+30\DT(0,1)^2=1200100$.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{3}{10}$), two-centre wall, $(a,z)=(1,1)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=3$, $1\le m\le 2$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\PT(1,1)(\PT(1,2)+\DT(1,2))=-12960500000$.
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=5$, $0\le m\le 5$; $\langle A,B\rangle=10$. Jump $\Delta J=-10\DT(0,5)=-20377910400$.
+\end{enumerate}
+Total: $J_{0,5}=100+30\DT(0,1)^2-10\DT(0,5)-8\PT(1,1)(\PT(1,2)+\DT(1,2))=-33337210300$.
+
+\subsection{\texorpdfstring{$v_{1,2}$ \ ($\mu=1$, $\hq=\tfrac{227}{60}$)}{v(1,2)}}\label{app:v12}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{1}{160}-\tfrac1{500}$, below the last wall $W_1:\ w=\tfrac{1}{10}b$. The last wall $W_1$ does not change the class: on it $u\le5<8$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{2}{5}$ ($w=\tfrac{13}{32}$), two-centre wall, $(a,z)=(0,1)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m=0$, $n=1$; $\langle A,B\rangle=12$. Jump $\Delta J=-12\PT(1,1)=-34500$.
+\end{enumerate}
+Total: $J_{1,2}=-12\PT(1,1)=-34500$.
+
+\subsection{\texorpdfstring{$v_{1,3}$ \ ($\mu=1$, $\hq=\tfrac{167}{60}$)}{v(1,3)}}\label{app:v13}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{1}{160}-\tfrac1{500}$, below the last wall $W_1:\ w=\tfrac{1}{10}b$. The last wall $W_1$ does not change the class: on it $u\le5<7$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{2}{5}$ ($w=\tfrac{13}{32}$), two-centre wall, $(a,z)=(0,1)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=2$, $0\le m\le 1$; $\langle A,B\rangle=11$. Jump $\Delta J=11\DT(1,2)=6261750$.
+\end{enumerate}
+Total: $J_{1,3}=11\DT(1,2)=6261750$.
+
+\subsection{\texorpdfstring{$v_{1,4}$ \ ($\mu=1$, $\hq=\tfrac{107}{60}$)}{v(1,4)}}\label{app:v14}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{1}{160}-\tfrac1{500}$, below the last wall $W_1:\ w=\tfrac{1}{10}b$. The last wall $W_1$ does not change the class: on it $u\le5<6$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{2}{5}$ ($w=\tfrac{13}{32}$), two-centre wall, $(a,z)=(0,1)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=3$, $0\le m\le 2$; $\langle A,B\rangle=10$. Jump $\Delta J=-10\DT(1,3)=-549211250$.
+\end{enumerate}
+Total: $J_{1,4}=-10\DT(1,3)=-549211250$.
+
+\subsection{\texorpdfstring{$v_{1,5}$ \ ($\mu=1$, $\hq=\tfrac{47}{60}$)}{v(1,5)}}\label{app:v15}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{1}{160}-\tfrac1{500}$, below the last wall $W_1:\ w=\tfrac{1}{10}b$. Below $W_1$ the rank-two factor destabilizes: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{160}$, last wall $W_1$, Table~\ref{tab:lastwalls}): factors $F_1=(2,2,1,5)$ and $S^2$. Since $\mathrm{Ext}^1(S,F_1)=\mathbb C^5$, the upper extensions $F_1\hookrightarrow E\twoheadrightarrow S^2$ form $\mathrm{Gr}(2,5)$, of Euler characteristic 10. $F_1(-H)=\ker(\cO_X^2\to I_{p,B}(H))$ for a plane quartic $B\ni p$; duality and the spherical twist by $\cO_X$ identify these sheaves with stable pairs, $J_\infty(F_1)=\PT(4,-1)$ (subsidiary argument). Jump $\Delta J=10\PT(4,-1)=5692500$.
+\item $h=\tfrac{1}{5}$ ($w=\tfrac{33}{160}$), two-centre wall, $(a,z)=(1,2)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m=1$, $n=1$; $\langle A,B\rangle=7$. Jump $\Delta J=7\PT(1,1)\PT(2,1)=12261156250$.
+\item $h=\tfrac{2}{5}$ ($w=\tfrac{13}{32}$), two-centre wall, $(a,z)=(0,1)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=4$, $0\le m\le 3$; $\langle A,B\rangle=9$. Jump $\Delta J=9\DT(1,4)=30936046500$.
+\end{enumerate}
+Total: $J_{1,5}=9\DT(1,4)+7\PT(1,1)\PT(2,1)+10\PT(4,-1)=43202895250$.
+
+\subsection{\texorpdfstring{$v_{2,3}$ \ ($\mu=2$, $\hq=\tfrac{79}{30}$)}{v(2,3)}}\label{app:v23}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{2}{160}-\tfrac1{500}$, below the last wall $W_2:\ w=\tfrac{2}{10}b$. The last wall $W_2$ does not change the class: on it $u\le5<7$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{5}{16}$), two-centre wall, $(a,z)=(0,2)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m=0$, $n=1$; $\langle A,B\rangle=10$. Jump $\Delta J=-10\PT(2,1)=-6092500$.
+\end{enumerate}
+Total: $J_{2,3}=-10\PT(2,1)=-6092500$.
+
+\subsection{\texorpdfstring{$v_{2,4}$ \ ($\mu=2$, $\hq=\tfrac{49}{30}$)}{v(2,4)}}\label{app:v24}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{2}{160}-\tfrac1{500}$, below the last wall $W_2:\ w=\tfrac{2}{10}b$. The last wall $W_2$ does not change the class: on it $u\le5<6$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{5}{16}$), two-centre wall, $(a,z)=(0,2)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=2$, $0\le m\le 1$; $\langle A,B\rangle=9$. Jump $\Delta J=9\DT(2,2)=1122865875$.
+\end{enumerate}
+Total: $J_{2,4}=9\DT(2,2)=1122865875$.
+
+\subsection{\texorpdfstring{$v_{2,5}$ \ ($\mu=2$, $\hq=\tfrac{19}{30}$)}{v(2,5)}}\label{app:v25}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{2}{160}-\tfrac1{500}$, below the last wall $W_2:\ w=\tfrac{2}{10}b$. Below $W_2$ the rank-two factor destabilizes: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{80}$, last wall $W_2$, Table~\ref{tab:lastwalls}): factors $F_2=(2,2,2,5)$ and $S^2$, with the Grassmannian $\mathrm{Gr}(2,5)$ as for $v_{1,5}$. $F_2(-H)=\ker(\cO_X^2\to T)$ with $T$ stable of degree 3 and $\chi=2$; Cohen--Macaulay duality identifies these with stable pairs, $J_\infty(F_2)=\PT(3,1)$ (subsidiary argument). Jump $\Delta J=10\PT(3,1)=3172063750$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{9}{80}$), two-centre wall, $(a,z)=(1,3)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,\tfrac{1}{2},2-n)$, $m=1$, $n=0$; $\langle A,B\rangle=6$. Jump $\Delta J=-6\PT(1,1)\PT(3,0)=-10509562500$.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{5}{16}$), two-centre wall, $(a,z)=(0,2)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=3$, $0\le m\le 2$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(2,3)=-99585972000$.
+\end{enumerate}
+Total: $J_{2,5}=-8\DT(2,3)-6\PT(1,1)\PT(3,0)+10\PT(3,1)=-106923470750$.
+
+\subsection{\texorpdfstring{$v_{3,3}$ \ ($\mu=3$, $\hq=\tfrac{143}{60}$)}{v(3,3)}}\label{app:v33}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{3}{160}-\tfrac1{500}$, below the last wall $W_3:\ w=\tfrac{3}{10}b$. The last wall $W_3$ does not change the class: on it $u\le6<7$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{1}{5}$ ($w=\tfrac{7}{32}$), two-centre wall, $(a,z)=(0,3)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{1}{2},2-n)$, $m=0$, $n=0$; $\langle A,B\rangle=9$. Jump $\Delta J=9\PT(3,0)=5483250$.
+\end{enumerate}
+Total: $J_{3,3}=9\PT(3,0)=5483250$.
+
+\subsection{\texorpdfstring{$v_{3,4}$ \ ($\mu=3$, $\hq=\tfrac{83}{60}$)}{v(3,4)}}\label{app:v34}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{3}{160}-\tfrac1{500}$, below the last wall $W_3:\ w=\tfrac{3}{10}b$. Below $W_3$ a rank-zero object would have $u\le r+2c=4<6$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac3{160}$, last wall $W_3$, Table~\ref{tab:lastwalls}): factors $(2,2,3,6)$ and $S^2$, or two copies of $(1,1,\tfrac32,3)$ (twisted line ideals $I_\ell(H)$) and $S^2$. Conjugation by $S$ gives the rank-zero coefficient $15T$ of $Tz^2(1-z^{-1})^6$, with $T=J_+(2,2,3,6)=-\tfrac12\PT(2,2)+\tfrac14\PT(1,1)^2$, obtained from the kernels of degree-two quotients of $\cO_X^2$ by a subsidiary Hall calculation; the half-bracket of the two line ideals (pairing $-6$, rank polynomial $z\PT(1,1)(1+z^{-1})^3$) gives $-9\PT(1,1)^2$. Jump $\Delta J=15T-9\PT(1,1)^2=-\tfrac{15}{2}\PT(2,2)-\tfrac{21}{4}\PT(1,1)^2=-\tfrac{260964375}{4}$.
+\item $h=\tfrac{1}{5}$ ($w=\tfrac{7}{32}$), two-centre wall, $(a,z)=(0,3)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{1}{2},2-n)$, $m+n=1$, $0\le m\le 1$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(3,1)=-3512451000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T&=-\tfrac12\PT(2,2)+\tfrac14\PT(1,1)^2=\tfrac{2439875}{4}\label{eq:sub340}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{3,4}=-8\DT(3,1)+15T-9\PT(1,1)^2=-\tfrac{14310768375}{4}.
+\]
+
+\subsection{\texorpdfstring{$v_{3,5}$ \ ($\mu=3$, $\hq=\tfrac{23}{60}$)}{v(3,5)}}\label{app:v35}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{3}{160}-\tfrac1{500}$, below the last wall $W_3:\ w=\tfrac{3}{10}b$. Below $W_3$ the section bound and $\mathrm{Hom}(E,S)=0$ give $r\ge u-2c$, so rank zero is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac3{160}$, last wall $W_3$, Table~\ref{tab:lastwalls}): a single positive-$c$ factor $(r,2,3,5)$, $r=1,2$, with $S^r$; or $(1,1,\tfrac32,3)$, $(1,1,\tfrac32,2)$ and $S^2$. With $B_r=J_+(r,2,3,5)$ and the half-bracket of the two $c=1$ rays (rank polynomials $z\PT(1,1)(1+z^{-1})^3$ and $z\DT(1,2)(1-z^{-1})^2$), $\Delta J=5B_1-15B_2-\tfrac{45}2\PT(1,1)\DT(1,2)=13861683750$.
+\item $h=\tfrac{1}{5}$ ($w=\tfrac{7}{32}$), two-centre wall, $(a,z)=(0,3)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{1}{2},2-n)$, $m+n=2$, $0\le m\le 2$; $\langle A,B\rangle=7$. Jump $\Delta J=7\DT(3,2)=535071817000$.
+\end{enumerate}
+\emph{Subsidiary walls.} (i) $B_1$: on $b=0$ the rank-one core $(1,2,3,5)$ crosses one wall, $w=\tfrac25$, with factors $(1,1,\tfrac52,5-p)$ and $(0,1,\tfrac12,p)$, $0\le p\le2$, of pairing $p+2$. Its large-volume invariant is that of a degree-seven ideal (twist by $-2H$), so $B_1=\DT(7,-4)+2Y(\tfrac12,0)-3\DT(0,1)Y(\tfrac12,1)+4\DT(0,2)Y(\tfrac12,2)$, with $Y(s,p)$ the D4-brane invariant~\eqref{eq:Ydef}. (ii) The rigid-ray polynomials of the $c=1$ factor give $Y(\tfrac12,1)=\DT(2,2)+\PT(3,1)$ and $Y(\tfrac12,2)=-2\DT(2,1)$. (iii) The primitive $Y(\tfrac12,0)$ comes from the auxiliary rank $-1$ class $(-1,2,3,8)$ on $b=0$, of large-volume invariant $\PT(13,-19)$: it has a single wall, $w=\tfrac85$, with factors $(0,1,\tfrac{11}2,3)$ and $\cO_X(-H)[1]$ of pairing 11, and is empty below, so $Y(\tfrac12,0)=\tfrac1{11}\PT(13,-19)$. (iv) $B_2$: the rank-two core reaches large volume; twisted by $-H$ it is the kernel of a degree-two quotient of $\cO_X^2$, and the kernel Hall calculation gives $B_2$.
+Subsidiary contributions:
+\begin{align}
+Y(\tfrac12,0)&=\tfrac1{11}\PT(13,-19)=953712511250\label{eq:sub350}\\
+Y(\tfrac12,1)&=\DT(2,2)+\PT(3,1)=441969250\label{eq:sub351}\\
+Y(\tfrac12,2)&=-2\DT(2,1)=-1218500\label{eq:sub352}\\
+B_1&=\DT(7,-4)+2Y(\tfrac12,0)-3\DT(0,1)Y(\tfrac12,1)+4\DT(0,2)Y(\tfrac12,2)=9385732500\label{eq:sub353}\\
+B_2&=\DT(2,3)-\DT(0,2)\DT(2,1)-\tfrac12\PT(1,1)\DT(1,2)=-250425375\label{eq:sub354}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{3,5}=7\DT(3,2)+5B_1-15B_2-\tfrac{45}2\PT(1,1)\DT(1,2)=548933500750.
+\]
+
+\subsection{\texorpdfstring{$v_{4,2}$ \ ($\mu=4$, $\hq=\tfrac{91}{30}$)}{v(4,2)}}\label{app:v42}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{4}{160}-\tfrac1{500}$, below the last wall $W_4:\ w=\tfrac{4}{10}b$. The last wall $W_4$ does not change the class: on it $u\le7<8$, so there is no semistable object and its adjacent chambers are empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{8}$), two-centre wall, $(a,z)=(0,4)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{3}{2},1-n)$, $m=0$, $n=-2$; $\langle A,B\rangle=9$. Jump $\Delta J=9\PT(4,-2)=77625$.
+\end{enumerate}
+Total: $J_{4,2}=9\PT(4,-2)=77625$.
+
+\subsection{\texorpdfstring{$v_{4,3}$ \ ($\mu=4$, $\hq=\tfrac{61}{30}$)}{v(4,3)}}\label{app:v43}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{4}{160}-\tfrac1{500}$, below the last wall $W_4:\ w=\tfrac{4}{10}b$. Below $W_4$ there is no rank-zero (nor rank-one) object: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{40}$, last wall $W_4$, Table~\ref{tab:lastwalls}): factors $(2,2,4,7)$ and $S^2$ (a rank-one factor is excluded by the evaluation-cone bounds). Conjugation by $S$ gives $\binom{7}2T_7$ from $z^2(1-(-1)^{7}z^{-1})^{7}$, where $T_7$ is the invariant of the rank-two sheaf; twisted by $-H$ it is $(2,0,-1,-2)$, the kernel of a degree-one quotient of $\cO_X^2$, and the subsidiary flag calculation gives $T_7=\tfrac{(-1)^{1}}2\sum_{p=1}^{2}(p-1)\PT(1,p)[z^{2-p}]D(z)^2$, i.e.\ $T_7=\PT(1,1)$. Jump $\Delta J=21\PT(1,1)=60375$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{8}$), two-centre wall, $(a,z)=(0,4)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{3}{2},1-n)$, $m+n=-1$, $0\le m\le 1$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(4,-1)=-18354000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T_7&=-\tfrac12\PT(1,2)=2875\label{eq:sub430}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{4,3}=-8\DT(4,-1)+21T_7=-18293625.
+\]
+
+\subsection{\texorpdfstring{$v_{4,4}$ \ ($\mu=4$, $\hq=\tfrac{31}{30}$)}{v(4,4)}}\label{app:v44}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{4}{160}-\tfrac1{500}$, below the last wall $W_4:\ w=\tfrac{4}{10}b$. Below $W_4$ there is no rank-zero (nor rank-one) object: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{40}$, last wall $W_4$, Table~\ref{tab:lastwalls}): factors $(2,2,4,6)$ and $S^2$ (a rank-one factor is excluded by the evaluation-cone bounds). Conjugation by $S$ gives $\binom{6}2T_6$ from $z^2(1-(-1)^{6}z^{-1})^{6}$, where $T_6$ is the invariant of the rank-two sheaf; twisted by $-H$ it is $(2,0,-1,-3)$, the kernel of a degree-one quotient of $\cO_X^2$, and the subsidiary flag calculation gives $T_6=\tfrac{(-1)^{2}}2\sum_{p=1}^{3}(p-1)\PT(1,p)[z^{3-p}]D(z)^2$, i.e.\ $T_6=\PT(1,3)+\DT(0,1)\PT(1,2)$. Jump $\Delta J=15(\PT(1,3)+\DT(0,1)\PT(1,2))=-17120625$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{8}$), two-centre wall, $(a,z)=(0,4)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{3}{2},1-n)$, $m+n=0$, $0\le m\le 2$; $\langle A,B\rangle=7$. Jump $\Delta J=7\DT(4,0)=28032132625$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T_6&=\tfrac12\big(2\DT(0,1)\PT(1,2)+2\PT(1,3)\big)=-1141375\label{eq:sub440}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{4,4}=7\DT(4,0)+15T_6=28015012000.
+\]
+
+\subsection{\texorpdfstring{$v_{4,5}$ \ ($\mu=4$, $\hq=\tfrac{1}{30}$)}{v(4,5)}}\label{app:v45}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{4}{160}-\tfrac1{500}$, below the last wall $W_4:\ w=\tfrac{4}{10}b$. Below $W_4$ a rank-zero object has $u\le5$, with equality excluded by the dual section bound: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{40}$, last wall $W_4$, Table~\ref{tab:lastwalls}): a single positive-$c$ factor $(r,2,4,5)$, $r=1,2$, with $S^r$ (a split $c=1+1$ is excluded by the lattice). The rigid $S$-ray multiplies the rank polynomial by $(1+z^{-1})^5$. With $B_r=J_+(r,2,4,5)$, $\Delta J=5B_1-15B_2=44384106250$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{8}$), two-centre wall, $(a,z)=(0,4)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,\tfrac{3}{2},1-n)$, $m+n=1$, $0\le m\le 3$; $\langle A,B\rangle=6$. Jump $\Delta J=-6\DT(4,1)=-6062843358000$.
+\end{enumerate}
+\emph{Subsidiary walls.} (i) $B_1$: on $b=0$ the rank-one core $(1,2,4,5)$ crosses one wall, $w=\tfrac15$, with factors $(1,1,\tfrac52,5-p)$ and $(0,1,\tfrac32,p)$, $0\le p\le3$, of pairing $p+1$; twisted by $-2H$ it is an ideal of degree 6, so $B_1=\DT(6,-2)-\sum_{p=0}^3(-1)^p(p+1)\DT(0,p)Y(\tfrac32,p)$. (ii) The rigid-ray polynomials give $Y(\tfrac32,1)=\PT(4,0)+\DT(1,3)$, $Y(\tfrac32,2)=-2\DT(1,2)$, $Y(\tfrac32,3)=3\PT(1,1)$. (iii) The primitive $Y(\tfrac32,0)$ comes from the auxiliary rank $-1$ class $(-1,2,4,9)$ on $b=0$, of large-volume invariant $\PT(14,-22)$, with a single wall $w=\tfrac95$ (factors $(0,1,\tfrac{13}2,4)$ and $\cO_X(-H)[1]$, pairing 13): $Y(\tfrac32,0)=\tfrac1{13}\PT(14,-22)$. (iv) $B_2$: the rank-two core reaches large volume; twisted by $-H$ it is the kernel of a degree-one quotient $\cO_X^2\to\cO_\ell(k)$, and the flag calculation gives $B_2$.
+Subsidiary contributions:
+\begin{align}
+Y(\tfrac32,0)&=\tfrac1{13}\PT(14,-22)=3102750380125\label{eq:sub450}\\
+Y(\tfrac32,1)&=\PT(4,0)+\DT(1,3)=3777474000\label{eq:sub451}\\
+Y(\tfrac32,2)&=-2\DT(1,2)=-1138500\label{eq:sub452}\\
+Y(\tfrac32,3)&=3\PT(1,1)=8625\label{eq:sub453}\\
+B_1&=\DT(6,-2)-Y(\tfrac32,0)+2\DT(0,1)Y(\tfrac32,1)-3\DT(0,2)Y(\tfrac32,2)+4\DT(0,3)Y(\tfrac32,3)\nonumber\\
+&=9547898000\label{eq:sub454}\\
+B_2&=-\tfrac12\big(\PT(1,2)[z^2]D(z)^2+2\PT(1,3)[z]D(z)^2+3\PT(1,4)\big)=223692250\label{eq:sub455}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{4,5}=-6\DT(4,1)+5B_1-15B_2=-6018459251750.
+\]
+
+\subsection{\texorpdfstring{$v_{5,0}$ \ ($\mu=5$, $\hq=\tfrac{55}{12}$)}{v(5,0)}}\label{app:v50}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{5}{160}-\tfrac1{500}$, below the last wall $W_5:\ w=\tfrac{5}{10}b$. Below $W_5$ every mixed representation is destabilized: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{32}$, last wall $W_5$, Table~\ref{tab:lastwalls}): factors $\cO_X(H)^2$ and $S^2$ (discriminant zero; the defects $5c_A-u_A$ sum to $j=0$). $\mathrm{Ext}^1(S,\cO_X(H))=\mathbb C^5$ and the reverse group vanishes, so the wall category is the Kronecker quiver with 5 arrows, dimension vector $(2,2)$, of rational invariant $K_5(2,2)=\big(-\tfrac{a^3}2+a^2-\tfrac a4\big)_{a=5}$. Jump $\Delta J=K_5(2,2)=-\tfrac{155}{4}=-\tfrac{31}8\PT(5,-5)$.
+\end{enumerate}
+Total: $J_{5,0}=K_5(2,2)=-\tfrac{155}{4}$.
+
+\subsection{\texorpdfstring{$v_{5,1}$ \ ($\mu=5$, $\hq=\tfrac{43}{12}$)}{v(5,1)}}\label{app:v51}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{5}{160}-\tfrac1{500}$, below the last wall $W_5:\ w=\tfrac{5}{10}b$. Below $W_5$, $\mathrm{Hom}(E,S)=0$ and the evaluation-cone bound give $u\le8<9$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{32}$, last wall $W_5$, Table~\ref{tab:lastwalls}): factors $\cO_X(H)$, $I_p(H)$ and $S^2$, $p\in X$. The upper objects are cokernels of $\cO_X^2\to\cO_X(H)\oplus I_p(H)$; they form a $\PP^8$-bundle over the relative $\mathrm{Gr}(2,4)$ of planes through $p$, over $X$ (smooth of dimension 15, Behrend weight $-1$). Jump $\Delta J=-\chi(\PP^8)\chi(\mathrm{Gr}(2,4))\chi(X)=9\PT(5,-4)=10800=54\DT(0,1)$.
+\end{enumerate}
+Total: $J_{5,1}=9\PT(5,-4)=10800$.
+
+\subsection{\texorpdfstring{$v_{5,2}$ \ ($\mu=5$, $\hq=\tfrac{31}{12}$)}{v(5,2)}}\label{app:v52}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{5}{160}-\tfrac1{500}$, below the last wall $W_5:\ w=\tfrac{5}{10}b$. Below $W_5$ the evaluation-cone tests leave no rank-zero object: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{32}$, last wall $W_5$, Table~\ref{tab:lastwalls}): the only wall, since no curve degrees have difference 5 and sum $<5$. The factors are copies of $S$ and either one $c=2$ factor or two $c=1$ factors. The jump $\Delta J=H_0+f_0-(-1)^qq(B_1-H_1)-\binom{q+1}2B_2$, $q=8$, has three parts: (i) the rank-one core $(1,2,5,8)$ with $S$, of invariant $B_1=J_+(1,2,5,8)=\DT(5,-3)$ (twisted by $-2H$ it is a degree-five ideal), contributing $-8\DT(5,-3)=-3948000$; (ii) the rank-two core $(2,2,5,8)$ with $S^2$, of invariant $B_2=\tfrac14[z^{2}]D(-z)^2$ (point modifications of $\cO_X(H)^2$), contributing $-\binom{9}2B_2=-711000$; (iii) pairs of $c=1$ factors $(a,1,\tfrac52,u)$, through the half-brackets $H_0+(-1)^{8}8H_1=84\DT(0,2)+40\DT(0,1)^2=3238000$. Jump $\Delta J=-1421000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+B_1&=\DT(5,-3)=493500\label{eq:sub520}\\
+B_2&=\tfrac14[z^{2}]D(-z)^2=\tfrac14\big(2\DT(0,2)+\DT(0,1)^2\big)=19750\label{eq:sub521}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{5,2}=-8B_1-36B_2+84\DT(0,2)+40\DT(0,1)^2=-1421000.
+\]
+
+\subsection{\texorpdfstring{$v_{5,3}$ \ ($\mu=5$, $\hq=\tfrac{19}{12}$)}{v(5,3)}}\label{app:v53}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{5}{160}-\tfrac1{500}$, below the last wall $W_5:\ w=\tfrac{5}{10}b$. Below $W_5$ the evaluation-cone tests leave no rank-zero object: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{32}$, last wall $W_5$, Table~\ref{tab:lastwalls}): the only wall, since no curve degrees have difference 5 and sum $<5$. The factors are copies of $S$ and either one $c=2$ factor or two $c=1$ factors. The jump $\Delta J=H_0+f_0-(-1)^qq(B_1-H_1)-\binom{q+1}2B_2$, $q=7$, has three parts: (i) the rank-one core $(1,2,5,7)$ with $S$, of invariant $B_1=J_+(1,2,5,7)=\DT(5,-2)$ (twisted by $-2H$ it is a degree-five ideal), contributing $7\DT(5,-2)=224726250$; (ii) the rank-two core $(2,2,5,7)$ with $S^2$, of invariant $B_2=\tfrac14[z^{3}]D(-z)^2$ (point modifications of $\cO_X(H)^2$), contributing $-\binom{8}2B_2=71876000$; (iii) pairs of $c=1$ factors $(a,1,\tfrac52,u)$, through the half-brackets $H_0+(-1)^{7}7H_1=-63\DT(0,3)-56\DT(0,1)\DT(0,2)=-296142000$. Jump $\Delta J=460250$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+B_1&=\DT(5,-2)=32103750\label{eq:sub530}\\
+B_2&=\tfrac14[z^{3}]D(-z)^2=-\tfrac14\big(2\DT(0,3)+2\DT(0,1)\DT(0,2)\big)=-2567000\label{eq:sub531}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{5,3}=7B_1-28B_2-63\DT(0,3)-56\DT(0,1)\DT(0,2)=460250.
+\]
+
+\subsection{\texorpdfstring{$v_{5,4}$ \ ($\mu=5$, $\hq=\tfrac{7}{12}$)}{v(5,4)}}\label{app:v54}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac{5}{160}-\tfrac1{500}$, below the last wall $W_5:\ w=\tfrac{5}{10}b$. Below $W_5$ the evaluation-cone tests leave no rank-zero object: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{32}$, last wall $W_5$, Table~\ref{tab:lastwalls}): the only wall, since no curve degrees have difference 5 and sum $<5$. The factors are copies of $S$ and either one $c=2$ factor or two $c=1$ factors. The jump $\Delta J=H_0+f_0-(-1)^qq(B_1-H_1)-\binom{q+1}2B_2$, $q=6$, has three parts: (i) the rank-one core $(1,2,5,6)$ with $S$, of invariant $B_1=J_+(1,2,5,6)=\DT(5,-1)$ (twisted by $-2H$ it is a degree-five ideal), contributing $-6\DT(5,-1)=-453392830350$; (ii) the rank-two core $(2,2,5,6)$ with $S^2$, of invariant $B_2=\tfrac14[z^{4}]D(-z)^2$ (point modifications of $\cO_X(H)^2$), contributing $-\binom{7}2B_2=-5185413975$; (iii) pairs of $c=1$ factors $(a,1,\tfrac52,u)$, through the half-brackets $H_0+(-1)^{6}6H_1=48\DT(0,4)+39\DT(0,1)\DT(0,3)+18\DT(0,2)^2-3Z_*=19127661375$, and the lower ordered pair $(1,1,\tfrac52,5)$, $(-1,1,\tfrac52,1)$ of pairing 6, which gives $f_0=-3Z_*=-74388225$. Here $Z_*=J_\infty(-2,1,\tfrac52,1)=3\PT(1,1)^2-4\DT(0,1)$ is obtained by a subsidiary argument: the punctual sector cancels between $u=1$ and $u=4$ by duality, and the degree-one sector, a rank-two bundle $R$ with $R[1]$ counted by $\PT(1,1)$, extended by $\cO_\ell(-3)$, gives $3\PT(1,1)^2$; so $Z_*=A_{-2}(4)+3\PT(1,1)^2$, where $A_a(u)=J_+(a,1,\tfrac52,u)$. The rigid-ray polynomial at $u=4$ gives $A_{-2}(4)=6A_0(4)+20A_1(4)$, with $A_0(4)=-4\DT(0,1)$ (hyperplanes through a point) and $A_1(4)=\DT(0,1)$ (the twisted point ideals $I_p(H)$). Jump $\Delta J=-439524971175$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+B_1&=\DT(5,-1)=75565471725\label{eq:sub540}\\
+B_2&=\tfrac14[z^{4}]D(-z)^2=\tfrac14\big(2\DT(0,4)+2\DT(0,1)\DT(0,3)+\DT(0,2)^2\big)\nonumber\\
+&=246924475\label{eq:sub541}\\
+A_{-2}(4)&=6A_0(4)+20A_1(4)=-24\DT(0,1)+20\DT(0,1)=-800\label{eq:sub542}\\
+Z_*&=A_{-2}(4)+3\PT(1,1)^2=24796075\label{eq:sub543}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\[
+J_{5,4}=-6B_1-21B_2+48\DT(0,4)+39\DT(0,1)\DT(0,3)+18\DT(0,2)^2-6Z_*=-439524971175.
+\]
+
+%======================================================================
+\section{Walls of the four non-polar classes}\label{app:nonpolar}
+%======================================================================
+This appendix does for the four non-polar classes of Section~\ref{sec:nonpolar} what Appendix~\ref{app:walls} does for
+the polar ones, following the note~\cite{CYCLOPS:SFnonpolar}. The script \texttt{nonpolar\_walls.py}
+evaluates every layer below and checks that the totals agree with the expanded PT formulas of that note
+(\texttt{nonpolar.py}) and with $h_2$. Notation and conventions are those of Appendix~\ref{app:walls}.
+
+\paragraph{Structure.} For $v_{d,j}$, $u=10-j$, the two-centre walls ($h>0$) are as in Appendix~\ref{app:walls}, with one
+new wall at $d=0$: $h=\tfrac1{10}$, $(a,z)=(2,2)$, between a D6 and an anti-D6 each carrying a conic, present for
+$j\ge6$. Below them, write $B_r(d,u)=J_{b=0,w=0^+}(r,2,d,u)$ for the invariant on the small positive vertical ray, so that
+$J_{d,j}=A_{d,j}+B_0(d,u)$, with $A_{d,j}$ the sum of the two-centre jumps. The last wall ($h=0$) expresses $B_0$, through
+the rigid-ray identity, in terms of the cores $U_r=B_r(d,u)$ of non-zero rank. For these four classes only $U_{\pm1}$
+and the rank-three term $T(u)=5[z^{5-u}]D(z)^3+\DT(0,1)[z^{6-u}]D(z)^3$ enter.
+
+\paragraph{Subsidiary walls of the rank $\pm1$ cores.} $U_1$ and $U_{-1}$ are followed up the ray $b=0$ to large volume,
+where twisting by $\mp2H$ makes them an ideal sheaf and a stable pair. The walls they cross bind them to a D4-brane of
+unit charge, of invariant $Y(s,p)$, eq.~\eqref{eq:Ydef}:
+\begin{itemize}
+\item $U_1$: walls at $w=\tfrac{5-d-2a}5$, factors $(1,1,\tfrac52-a,5-a-m)$ and $(0,1,d-\tfrac52+a,p)$, $p=u-5+a+m$, so
+\begin{equation}\label{eq:B1np}
+B_1(d,u)=\DT(10-d,2d-u-5)-\sum_{2a<5-d}\sum_m\epsilon(p+5-d-2a)\,\DT(a,m)\,Y(d-\tfrac52+a,p);
+\end{equation}
+\item $U_{-1}$: walls at $w=\tfrac{5+d-2k}5$, factors $(0,1,d+\tfrac52-k,p)$ and $(-1,1,k-\tfrac52,5-k-n)$, $p=u-5+k+n$, so
+\begin{equation}\label{eq:Bm1np}
+B_{-1}(d,u)=\PT(10+d,-u-5-2d)-\sum_{2k<5+d}\sum_n\epsilon(p+d+5-2k)\,Y(d+\tfrac52-k,p)\,\PT(k,n),
+\end{equation}
+\end{itemize}
+with $\epsilon(k)=(-1)^{k-1}k$. Each $Y(s,p)$ is reduced, by twisting by $H$ and charge conjugation, to
+$s\in\{\tfrac12,\tfrac32,\tfrac52\}$, and written below in this normalized form.
+
+\paragraph{Subsidiary walls of the D4-branes.} $Y(s,p)$ is obtained from the auxiliary rank $-1$ class $y=(-1,2,T,Q)$
+on $b=0$, $T=s+\tfrac52$, $Q=T+5+p$, whose large-volume invariant is $\PT(10+T,-10-3T-p)$ (twist by $2H$). Descending
+from large volume, $y$ crosses the walls $w=\tfrac{T+5-2k}5$, $k\ge0$, with factors $(0,1,T+\tfrac52-k,p'+T-k)$ and
+$(-1,1,k-\tfrac52,5+p-p'+k)$ of pairing $K=p'+2T+5-3k$. The wall $k=0$ (vacuum) gives the term $(-1)^{a-1}aY(s,p)$, the
+others products $Y(s-k,p')\PT(k,p'-p-2k)$. At $T=4$ there is one more wall, $w=\tfrac1{15}$, with factors a point ideal and
+$(-2,1,\tfrac32,3)$ of invariant $\PT(1,1)$, which gives $E_4(Q)$. Below the lowest wall, the invariant $V_T(Q)$ at small
+height is a proper-factor invariant of the polar walls. Hence the triangular recursion
+\begin{equation}\label{eq:Yrec}
+\begin{aligned}
+Y(s,p)=\frac{(-1)^{a-1}}a\Big[&\PT(10+T,-10-3T-p)-V_T(Q)-E_T(Q)\\
+&-\sum_{k\ge1,\,2k<T+5}\ \sum_{p'}\epsilon(K)\,Y(s-k,p')\,\PT(k,p'-p-2k)\Big],
+\end{aligned}
+\end{equation}
+$a=2T+5+p$, solved from the upper cutoffs downwards. All values used are in Table~\ref{tab:Y}. Every input is a PT or DT
+invariant of degree at most 15; none of the non-polar coefficients being tested enters. The entries $Y(\tfrac12,p)$,
+$0\le p\le2$, and $Y(\tfrac32,p)$, $0\le p\le3$, coincide with the values obtained for $v_{3,5}$ and $v_{4,5}$ in
+Appendix~\ref{app:walls} (where the recursion reduces to its vacuum term or to the rigid-ray polynomials).
+
+\begin{small}\begin{longtable}{rrl>{\raggedright\arraybackslash}p{4.3cm}lr}
+\caption{The hyperplane invariants $Y(s,p)=J_\infty(0,1,s,p)$ entering the four non-polar classes, from the recursion~\eqref{eq:Yrec}: $T=s+\tfrac52$, $Q=T+5+p$, $a=2T+5+p$, leading input $\PT(10+T,-10-3T-p)$, and the small-height and extra terms $V_T(Q)$, $E_T(Q)$ (zero when not shown). $Y(s,p)=0$ for $p>2,3,5$ at $s=\tfrac12,\tfrac32,\tfrac52$.}\label{tab:Y}\\
+\toprule $s$ & $p$ & leading input & $V_T(Q)$ & $E_T(Q)$ & $Y(s,p)$\\\midrule\endfirsthead
+\toprule $s$ & $p$ & leading input & $V_T(Q)$ & $E_T(Q)$ & $Y(s,p)$\\\midrule\endhead
+$\tfrac{1}{2}$ & $-3$ & $\PT(13,-16)$ & $V_3(5)$ &  & $1374043315791020500$\\
+$\tfrac{1}{2}$ & $-2$ & $\PT(13,-17)$ & $10\PT(2,2)+13\PT(1,1)^2$ &  & $22258695264509625$\\
+$\tfrac{1}{2}$ & $-1$ & $\PT(13,-18)$ &  &  & $217571250023750$\\
+$\tfrac{1}{2}$ & $0$ & $\PT(13,-19)$ &  &  & $953712511250$\\
+$\tfrac{1}{2}$ & $1$ & $\PT(13,-20)$ &  &  & $441969250$\\
+$\tfrac{1}{2}$ & $2$ & $\PT(13,-21)$ &  &  & $-1218500$\\
+$\tfrac{3}{2}$ & $-2$ & $\PT(14,-20)$ & $35\PT(1,1)$ & $-12\DT(0,1)\PT(1,1)$ & $52559194851824125$\\
+$\tfrac{3}{2}$ & $-1$ & $\PT(14,-21)$ &  & $-14\PT(1,1)$ & $577727215123000$\\
+$\tfrac{3}{2}$ & $0$ & $\PT(14,-22)$ &  &  & $3102750380125$\\
+$\tfrac{3}{2}$ & $1$ & $\PT(14,-23)$ &  &  & $3777474000$\\
+$\tfrac{3}{2}$ & $2$ & $\PT(14,-24)$ &  &  & $-1138500$\\
+$\tfrac{3}{2}$ & $3$ & $\PT(14,-25)$ &  &  & $8625$\\
+$\tfrac{5}{2}$ & $-2$ & $\PT(15,-23)$ & $28\DT(5,-3)-248\DT(0,2)-110\DT(0,1)^2$ &  & $277591744202815875$\\
+$\tfrac{5}{2}$ & $-1$ & $\PT(15,-24)$ & $36\DT(5,-4)-370\DT(0,1)$ &  & $3756542229485475$\\
+$\tfrac{5}{2}$ & $0$ & $\PT(15,-25)$ & $45\PT(5,-5)-280$ &  & $28096675153255$\\
+$\tfrac{5}{2}$ & $1$ & $\PT(15,-26)$ &  &  & $75474060100$\\
+$\tfrac{5}{2}$ & $2$ & $\PT(15,-27)$ &  &  & $5817125$\\
+$\tfrac{5}{2}$ & $3$ & $\PT(15,-28)$ &  &  & $58500$\\
+$\tfrac{5}{2}$ & $4$ & $\PT(15,-29)$ &  &  & $-800$\\
+$\tfrac{5}{2}$ & $5$ & $\PT(15,-30)$ &  &  & $5$\\
+\bottomrule\end{longtable}\end{small}
+
+The input $V_3(5)$, needed only for $Y(\tfrac12,-3)$ and hence only for $v_{2,6}$, is the small-height invariant of the rank $-1$ class $(-1,2,3,5)$, i.e.\ $B_{-1}(3,5)$ of the polar class $v_{3,5}$. The rigid-ray polynomial $(1+z^{-1})^5(f_1z+f_2z^2)$ of Appendix~\ref{app:v35} gives
+\begin{equation}\label{eq:V35}
+V_3(5)=10\big(B_1-H_1\big)-40B_2+H_{-1}=20408058750,
+\end{equation}
+where the half-brackets of the two $c=1$ rays $z\PT(1,1)(1+z^{-1})^3$ and $z\DT(1,2)(1-z^{-1})^2$ are
+\begin{equation}\label{eq:V35H}
+H_1=\tfrac{13}{2}\PT(1,1)\DT(1,2),\qquad H_{-1}=14\PT(1,1)\DT(1,2),
+\end{equation}
+with $B_1$, $B_2$ those of~\eqref{eq:sub353} and~\eqref{eq:sub354}.
+
+\subsection{\texorpdfstring{$v_{0,6}$ \ ($\mu=0$, $\hq=-\tfrac{1}{6}$)}{v(0,6)}}\label{app:np06}
+Path: $b=-\tfrac1{16}$, $w$ decreasing to $-\tfrac1{500}$, below the last wall $w=0$ (extended first tilt). Below $w=0$ a semistable object has $h^0(E)\ge u-3=1$, while $\mathrm{Hom}(\cO_X,E)=0$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=0$, negative branch): one positive-$c$ factor $(r,2,0,u)$, $-3\le r\le3$, with point modifications of trivial bundles. The rigid $\cO_X$-ray gives $\sum_rU_rz^r=(1-z)^4(\alpha z^{-3}+\beta z^{-2}+\gamma z^{-1})$, $U_r=B_r(0,4)$, hence $B_0=-\tfrac52U_{-3}+5U_3-\tfrac32U_1$. The rank-three cores reach large volume: $U_{-3}=0$ (shifted duality to rank-3 pairs of Euler label $\le4$, which do not exist) and $U_3=T(4)$ (higher-rank DT/PT with the $\PP^4$ and $X$ families of rank-3 pairs). Jump $\Delta J=B_0(0,4)=5T(4)-\tfrac32U_1=452359992900$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{10}$), two-centre wall, $(a,z)=(2,2)$: $A=(1,1,\tfrac{1}{2},3-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m=1$, $n=1$; $\langle A,B\rangle=5$. Jump $\Delta J=5\DT(2,1)\PT(2,1)=1855927812500$. This wall is absent for polar classes.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{3}{10}$), two-centre wall, $(a,z)=(1,1)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=4$, $1\le m\le 3$; $\langle A,B\rangle=7$. Jump $\Delta J=7\big(\DT(1,1)\PT(1,3)+\DT(1,2)\PT(1,2)+\DT(1,3)\PT(1,1)\big)=1082548906250$.
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=6$, $0\le m\le 6$; $\langle A,B\rangle=9$. Jump $\Delta J=9\DT(0,6)=529532082000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T(4)&=5[z^{1}]D(z)^3+\DT(0,1)[z^{2}]D(z)^3=35703000\label{eq:np060}\\
+U_{1}=B_{1}(0,4)&=\DT(10,-9)+4Y(\tfrac{5}{2},-1)-5\DT(0,1)Y(\tfrac{5}{2},0)\nonumber\\
+&\quad+6\DT(0,2)Y(\tfrac{5}{2},1)-7\DT(0,3)Y(\tfrac{5}{2},2)+8\DT(0,4)Y(\tfrac{5}{2},3)\nonumber\\
+&\quad-9\DT(0,5)Y(\tfrac{5}{2},4)+10\DT(0,6)Y(\tfrac{5}{2},5)+4\DT(1,1)Y(\tfrac{3}{2},1)\nonumber\\
+&\quad-5\DT(1,2)Y(\tfrac{3}{2},2)+6\DT(1,3)Y(\tfrac{3}{2},3)-3\DT(2,1)Y(\tfrac{1}{2},2)\nonumber\\
+&=-301454318600\label{eq:np061}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{0,6}&=9\DT(0,6)\\
+&\quad+7\big(\DT(1,1)\PT(1,3)+\DT(1,2)\PT(1,2)+\DT(1,3)\PT(1,1)\big)\\
+&\quad+5\DT(2,1)\PT(2,1)\\
+&\quad+5T(4)-\tfrac32U_1\\
+&=3920368793650.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+\subsection{\texorpdfstring{$v_{0,7}$ \ ($\mu=0$, $\hq=-\tfrac{7}{6}$)}{v(0,7)}}\label{app:np07}
+Path: $b=-\tfrac1{16}$, $w$ decreasing to $-\tfrac1{500}$, below the last wall $w=0$. Here $h^0(E)\ge u-3=0$ gives no contradiction, and the lower rank-zero coefficient is kept in the Hall identity; the extraction below determines $B_0$ whatever its value. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=0$, negative branch): as for $v_{0,6}$ with $u=3$; the polynomial is $(1+z)^3(\alpha z^{-3}+\beta z^{-2}+\gamma z^{-1}+\delta)$, hence $B_0=\tfrac34(U_{-1}+U_1)-\tfrac54(U_{-3}+U_3)$, with $U_{-3}=0$ and $U_3=T(3)$. Jump $\Delta J=B_0(0,3)=\tfrac34(U_1+U_{-1})-\tfrac54T(3)=1285324558825750$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{1}{10}$), two-centre wall, $(a,z)=(2,2)$: $A=(1,1,\tfrac{1}{2},3-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=3$, $1\le m\le 2$; $\langle A,B\rangle=4$. Jump $\Delta J=-4\big(\DT(2,1)\PT(2,2)+\DT(2,2)\PT(2,1)\big)=-311145802750000$. This wall is absent for polar classes.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{3}{10}$), two-centre wall, $(a,z)=(1,1)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=5$, $1\le m\le 4$; $\langle A,B\rangle=6$. Jump $\Delta J=-6\big(\DT(1,1)\PT(1,4)+\DT(1,2)\PT(1,3)+\DT(1,3)\PT(1,2)+\DT(1,4)\PT(1,1)\big)=-57428570625000$.
+\item $h=\tfrac{1}{2}$ ($w=\tfrac{1}{2}$), two-centre wall, $(a,z)=(0,0)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{5}{2},5-n)$, $m+n=7$, $0\le m\le 7$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(0,7)=-11243832080000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+T(3)&=5[z^{2}]D(z)^3+\DT(0,1)[z^{3}]D(z)^3=7021292500\label{eq:np070}\\
+U_{1}=B_{1}(0,3)&=\DT(10,-8)-3Y(\tfrac{5}{2},-2)+4\DT(0,1)Y(\tfrac{5}{2},-1)\nonumber\\
+&\quad-5\DT(0,2)Y(\tfrac{5}{2},0)+6\DT(0,3)Y(\tfrac{5}{2},1)-7\DT(0,4)Y(\tfrac{5}{2},2)\nonumber\\
+&\quad+8\DT(0,5)Y(\tfrac{5}{2},3)-9\DT(0,6)Y(\tfrac{5}{2},4)+10\DT(0,7)Y(\tfrac{5}{2},5)\nonumber\\
+&\quad-3\DT(1,1)Y(\tfrac{3}{2},0)+4\DT(1,2)Y(\tfrac{3}{2},1)-5\DT(1,3)Y(\tfrac{3}{2},2)\nonumber\\
+&\quad+6\DT(1,4)Y(\tfrac{3}{2},3)+2\DT(2,1)Y(\tfrac{1}{2},1)-3\DT(2,2)Y(\tfrac{1}{2},2)\nonumber\\
+&=826733308665500\label{eq:np071}\\
+U_{-1}=B_{-1}(0,3)&=\PT(10,-8)-3Y(\tfrac{5}{2},-2)-3Y(\tfrac{3}{2},0)\PT(1,1)\nonumber\\
+&\quad+4Y(\tfrac{3}{2},1)\PT(1,2)-5Y(\tfrac{3}{2},2)\PT(1,3)+6Y(\tfrac{3}{2},3)\PT(1,4)\nonumber\\
+&\quad+2Y(\tfrac{1}{2},1)\PT(2,1)-3Y(\tfrac{1}{2},2)\PT(2,2)\nonumber\\
+&=887044471923000\label{eq:np072}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{0,7}&=-8\DT(0,7)\\
+&\quad-6\big(\DT(1,1)\PT(1,4)+\DT(1,2)\PT(1,3)+\DT(1,3)\PT(1,2)+\DT(1,4)\PT(1,1)\big)\\
+&\quad-4\big(\DT(2,1)\PT(2,2)+\DT(2,2)\PT(2,1)\big)\\
+&\quad+\tfrac34(U_1+U_{-1})-\tfrac54T(3)\\
+&=905506353370750.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+\subsection{\texorpdfstring{$v_{1,6}$ \ ($\mu=1$, $\hq=-\tfrac{13}{60}$)}{v(1,6)}}\label{app:np16}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac1{160}-\tfrac1{500}$, below the last wall $W_1:\ w=\tfrac b{10}$. Below $W_1$ the section-loss bounds give $r\ge u-3=1$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{160}$, last wall $W_1$): factors $(r,2,1,4)$, $r=1,2$, with $S^r$, or two $c=1$ factors of label 2 and rank one. With $G_r=U_r-H_r$, $\sum_rG_rz^r=(1-z^{-1})^4(f_1z+f_2z^2)$, so $G_0=-G_1-\tfrac12G_{-1}$. The primitive rank series $\DT(2,1)z(1-z^{-1})^2$ at $c=1$, $u=2$ gives $H_0=-2\DT(2,1)^2$, $H_{\pm1}=2\DT(2,1)^2$, so $B_0=-U_1-\tfrac12U_{-1}+\DT(2,1)^2$. Jump $\Delta J=B_0(1,4)=-U_1-\tfrac12U_{-1}+\DT(2,1)^2=711077807875$.
+\item $h=\tfrac{1}{5}$ ($w=\tfrac{33}{160}$), two-centre wall, $(a,z)=(1,2)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=3$, $1\le m\le 2$; $\langle A,B\rangle=6$. Jump $\Delta J=-6\big(\DT(1,1)\PT(2,2)+\DT(1,2)\PT(2,1)\big)=-2131140468750$.
+\item $h=\tfrac{2}{5}$ ($w=\tfrac{13}{32}$), two-centre wall, $(a,z)=(0,1)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{3}{2},4-n)$, $m+n=5$, $0\le m\le 4$; $\langle A,B\rangle=8$. Jump $\Delta J=-8\DT(1,5)=-1253814065000$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+U_{1}=B_{1}(1,4)&=\DT(9,-7)-3Y(\tfrac{3}{2},-1)+4\DT(0,1)Y(\tfrac{3}{2},0)\nonumber\\
+&\quad-5\DT(0,2)Y(\tfrac{3}{2},1)+6\DT(0,3)Y(\tfrac{3}{2},2)-7\DT(0,4)Y(\tfrac{3}{2},3)\nonumber\\
+&\quad-3\DT(1,1)Y(\tfrac{1}{2},1)+4\DT(1,2)Y(\tfrac{1}{2},2)\nonumber\\
+&=-226591020875\label{eq:np160}\\
+U_{-1}=B_{-1}(1,4)&=\PT(11,-11)-5Y(\tfrac{3}{2},-2)-5Y(\tfrac{5}{2},1)\PT(1,1)\nonumber\\
+&\quad+6Y(\tfrac{5}{2},2)\PT(1,2)-7Y(\tfrac{5}{2},3)\PT(1,3)+8Y(\tfrac{5}{2},4)\PT(1,4)\nonumber\\
+&\quad-9Y(\tfrac{5}{2},5)\PT(1,5)+4Y(\tfrac{3}{2},2)\PT(2,1)-5Y(\tfrac{3}{2},3)\PT(2,2)\nonumber\\
+&=-226602449000\label{eq:np161}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{1,6}&=-8\DT(1,5)\\
+&\quad-6\big(\DT(1,1)\PT(2,2)+\DT(1,2)\PT(2,1)\big)\\
+&\quad-U_1-\tfrac12U_{-1}+\DT(2,1)^2\\
+&=-2673876725875.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+\subsection{\texorpdfstring{$v_{2,6}$ \ ($\mu=2$, $\hq=-\tfrac{11}{30}$)}{v(2,6)}}\label{app:np26}
+Path: $b=\tfrac1{16}$, $w$ decreasing to $\tfrac2{160}-\tfrac1{500}$, below the last wall $W_2:\ w=\tfrac b5$. Below $W_2$, $r\ge u-3=1$: the chamber is empty. Walls, from the innermost:
+\begin{enumerate}
+\item $h=0$ ($w=\tfrac1{80}$, last wall $W_2$): a single positive-$c$ factor (odd $c$ is excluded by the lattice) with copies of $S$; no half-bracket. As for $v_{1,6}$, $B_0=-U_1-\tfrac12U_{-1}$. Jump $\Delta J=B_0(2,4)=-U_1-\tfrac12U_{-1}=-755137315500$.
+\item $h=\tfrac{1}{10}$ ($w=\tfrac{9}{80}$), two-centre wall, $(a,z)=(1,3)$: $A=(1,1,\tfrac{3}{2},4-m)$, $B=(-1,1,\tfrac{1}{2},2-n)$, $m+n=2$, $1\le m\le 2$; $\langle A,B\rangle=5$. Jump $\Delta J=5\big(\DT(1,1)\PT(3,1)+\DT(1,2)\PT(3,0)\big)=6293919453125$.
+\item $h=\tfrac{3}{10}$ ($w=\tfrac{5}{16}$), two-centre wall, $(a,z)=(0,2)$: $A=(1,1,\tfrac{5}{2},5-m)$, $B=(-1,1,-\tfrac{1}{2},3-n)$, $m+n=4$, $0\le m\le 3$; $\langle A,B\rangle=7$. Jump $\Delta J=7\DT(2,4)=5639996255250$.
+\end{enumerate}
+Subsidiary contributions:
+\begin{align}
+U_{1}=B_{1}(2,4)&=\DT(8,-5)+2Y(\tfrac{1}{2},-1)-3\DT(0,1)Y(\tfrac{1}{2},0)\nonumber\\
+&\quad+4\DT(0,2)Y(\tfrac{1}{2},1)-5\DT(0,3)Y(\tfrac{1}{2},2)+2\DT(1,1)Y(\tfrac{1}{2},1)\nonumber\\
+&\quad-3\DT(1,2)Y(\tfrac{1}{2},2)\nonumber\\
+&=502478424500\label{eq:np260}\\
+U_{-1}=B_{-1}(2,4)&=\PT(12,-13)+6Y(\tfrac{1}{2},-3)+6Y(\tfrac{3}{2},0)\PT(1,1)\nonumber\\
+&\quad-7Y(\tfrac{3}{2},1)\PT(1,2)+8Y(\tfrac{3}{2},2)\PT(1,3)-9Y(\tfrac{3}{2},3)\PT(1,4)\nonumber\\
+&\quad-5Y(\tfrac{5}{2},2)\PT(2,1)+6Y(\tfrac{5}{2},3)\PT(2,2)-7Y(\tfrac{5}{2},4)\PT(2,3)\nonumber\\
+&\quad+8Y(\tfrac{5}{2},5)\PT(2,4)-3Y(\tfrac{3}{2},2)\PT(3,0)+4Y(\tfrac{3}{2},3)\PT(3,1)\nonumber\\
+&=505317782000\label{eq:np261}
+\end{align}
+Total, with the subsidiary contributions unexpanded:
+\begin{align*}
+J_{2,6}&=7\DT(2,4)\\
+&\quad+5\big(\DT(1,1)\PT(3,1)+\DT(1,2)\PT(3,0)\big)\\
+&\quad-U_1-\tfrac12U_{-1}\\
+&=11178778392875.
+\end{align*}
+This equals the coefficient of $h_2$ in~\eqref{eq:h2nonpolar}.
+
+
+%======================================================================
+\section*{Version history}
+%======================================================================
+\begin{itemize}
+\item 26 November 2026, 15:18 CET: first version (rank $-1$ theorem, formulas of~\cite{CYCLOPS:SFh2X5}, comparison with an earlier computation).
+\item 26 November 2026, 16:43 CET: all 36 polar terms from the closed formulas of~\cite{CYCLOPS:SFallpolar};
+the mock modular form $h_2$ (Sections~\ref{sec:all36} and~\ref{sec:mock}).
+\item 26 November 2026, 16:52 CET: Section~\ref{sec:all36} retitled; physical interpretation of the polar coefficients as D6-$\overline{\rm D6}$ bound states, and of $J_{4,5}$.
+\item 26 November 2026, 17:40 CET: the four direct non-polar coefficients of the note
+\cite{CYCLOPS:SFnonpolar} agree with $h_2$.
+\item 26 November 2026, 17:44 CET: Section~\ref{sec:all36} split into polar (Section~\ref{sec:polar}) and non-polar
+(Section~\ref{sec:nonpolar}) coefficients; long equations broken over lines.
+\item 27 November 2026, 06:36 CET: Appendix~\ref{app:walls}, the walls crossed by each polar class from the empty
+chamber to large volume, with their jumps, the table of last walls, and the subsidiary contributions as separate
+equations (\texttt{walls.py}).
+\item 27 November 2026, 06:45 CET: Appendix~\ref{app:nonpolar}, the walls of the four non-polar classes computed
+directly, with their subsidiary walls (\texttt{nonpolar\_walls.py}).
+\item 27 November 2026, 06:50 CET: $D(z)$ defined in terms of the MacMahon function, eq.~\eqref{eq:Dz}.
+\item 27 November 2026, 06:56 CET: new title, S.~Feyzbakhsh added as author, shorter abstract, Provenance updated, Section~\ref{sec:sf}
+renamed, $Y(s,p)$ defined in the body, eq.~\eqref{eq:Ydef}.
+\item 27 November 2026, 07:07 CET: the comparison with an earlier computation and Table~\ref{tab:all} moved into
+Section~\ref{sec:mock}, together with the two derivations of the polar terms.
+\item 27 November 2026, 07:22 CET: explicit $h^{(0)}_2$, eqs.~\eqref{eq:h20explicit}--\eqref{eq:f5}, recorded with the expansion
+of $h_2$ up to $\q^{50}$ in \texttt{GVTables\_X5.m}; Table~\ref{tab:all} caption shortened.
+\item 27 November 2026, 14:09 CET: A.~Klemm added as author; new introduction (Section~\ref{sec:intro}) reviewing earlier work.
+\item 29 November 2026, 06:45 CET: stage changed to preliminary draft.
+\item 29 November 2026, 10:35 CET: the rank $-1$ theorem and the framed formulas of~\cite{CYCLOPS:SFh2X5} merged into
+Section~\ref{sec:rk1}, which explains how the latter extend the former; the direct formulas of~\cite{CYCLOPS:SFh2X5} discussed as
+part of the D6-$\overline{\rm D6}$ picture (Section~\ref{sec:groupI}).
+\item 29 November 2026, 10:38 CET: in Section~\ref{sec:sf}, the BMS inequality and the Li--Xu bounds stated, and the
+notation $P_1$, $P_2$, $P_3$ of~\cite{Alexandrov:2023ltz} used in~\eqref{eq:group2}.
+\item 29 November 2026, 10:43 CET: the three notes of S.~Feyzbakhsh cited through the bibliography~\cite{CYCLOPS:SFh2X5,CYCLOPS:SFallpolar,CYCLOPS:SFnonpolar}; file renamed \texttt{h2-quintic}.
+\item 29 November 2026, 10:48 CET: footnote in the introduction on~\cite{Sheshmani:2026a,Sheshmani:2026hkl}.
+\item 29 November 2026, 10:50 CET: Section~\ref{sec:thm} retitled, citing~\cite{CYCLOPS:h3}; its hypothesis (H3) renamed (I7).
+\item 29 November 2026, 10:56 CET: the comparison with an earlier computation reduced to a footnote in Section~\ref{sec:mock}.
+\item 29 November 2026, 10:58 CET: separate Data availability paragraph; \cite{CYCLOPS:h3} cited through the bibliography.
+\item 29 November 2026, 11:00 CET: abstract shortened; the earlier holomorphic-anomaly computation mentioned only in a footnote.
+\item 30 November 2026, 16:10 CET: paths of the public repository for the data and the code.
+\end{itemize}
+
+\bibliographystyle{utphys}
+\bibliography{cyclops}
+
+\end{document}
