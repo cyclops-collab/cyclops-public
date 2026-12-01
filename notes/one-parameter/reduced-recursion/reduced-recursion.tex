@@ -54,7 +54,7 @@
 Calabi--Yau models: a reduced recursion with two generators}
 \author{}
 % Time stamp: update at every version that is committed.
-\date{Version of 30 November 2026, 16:10 CET}
+\date{Version of 1 December 2026, 18:52 CET}
 
 \begin{document}
 \maketitle
@@ -91,13 +91,11 @@ CYCLOPS collaboration, \url{https://github.com/cyclops-collab/cyclops-public}.
 %======================================================================
 
 The higher-genus topological string amplitudes $F^{(g)}$ of a compact Calabi--Yau threefold are governed by the
-holomorphic anomaly equations of Bershadsky, Cecotti, Ooguri and Vafa (BCOV)~\cite{Bershadsky:1993ta,
-Bershadsky:1993cx}. They determine $F^{(g)}$ recursively from the lower genera, up to a holomorphic ambiguity, which
+holomorphic anomaly equations of Bershadsky, Cecotti, Ooguri and Vafa (BCOV)~\cite{Bershadsky:1993ta,Bershadsky:1993cx}. They determine $F^{(g)}$ recursively from the lower genera, up to a holomorphic ambiguity, which
 can be fixed by boundary conditions at the special points of the moduli space. For one-parameter models this
 programme of \emph{direct integration} becomes very efficient once the amplitudes are written as polynomials in a
 finite set of non-holomorphic generators, as found by Yamaguchi and Yau for the quintic~\cite{Yamaguchi:2004bt} and
-extended to any one-parameter model by Hosono and Konishi~\cite{Hosono:2007vf}; see also~\cite{Alim:2007qj,
-Grimm:2007tm}. Combined with the gap condition at the conifold, regularity at orbifold points and the vanishing of
+extended to any one-parameter model by Hosono and Konishi~\cite{Hosono:2007vf}; see also~\cite{Alim:2007qj,Grimm:2007tm}. Combined with the gap condition at the conifold, regularity at orbifold points and the vanishing of
 Gopakumar--Vafa (GV) invariants beyond the Castelnuovo bound, it fixes the amplitudes of the quintic up to genus
 51~\cite{Huang:2006hq}, and similar ranges for the other hypergeometric models.
 
@@ -117,8 +115,7 @@ than two hours.
 
 In this note we explain how to remove this bottleneck. The anomaly equations are linear in the topological string
 partition function: this is the content of the master anomaly equation of BCOV~\cite{Bershadsky:1993cx} and of its
-interpretation as the statement that the partition function is a wave function~\cite{Witten:1993ed,
-Gunaydin:2006bz}. We show that, in the Yamaguchi--Yau polynomial ring of an arbitrary one-parameter model, the
+interpretation as the statement that the partition function is a wave function~\cite{Witten:1993ed,Gunaydin:2006bz}. We show that, in the Yamaguchi--Yau polynomial ring of an arbitrary one-parameter model, the
 coefficients $Z_n$ of the partition function obey a linear first-order system~\eqref{eq:Zeqs}, whose coefficients
 involve only genus-one data. Its $v_3$-equation integrates algebraically, so that $Z_n$ is determined by its
 restriction $\bar Z_n$ to $v_3=0$, and the two remaining equations close on these restrictions~\eqref{eq:reduced}.
@@ -127,7 +124,7 @@ variables. Only the $\bar Z_n$ are stored, and the amplitudes are reconstructed 
 special points, where the boundary conditions are imposed exactly as in the original method.
 
 The reduced recursion has been key in obtaining several of the new results of the CYCLOPS collaboration. It has
-produced the GV tables of several non-hypergeometric one-parameter models~\cite{CYCLOPS:directint}, to the maximal
+produced the GV tables of several non-hypergeometric one-parameter models~\cite{CYCLOPS:DI}, to the maximal
 genus allowed by their boundary conditions. In particular, for the double cover of the quintic del Pezzo threefold
 (AESZ \#51) it reached genus 60, the maximal genus predicted by the singularity structure. These invariants fix, through
 Theorem~1 of~\cite{Alexandrov:2023zjb}, all polar coefficients of the generating series of rank-one MSW invariants of
@@ -311,12 +308,12 @@ arithmetic genus of a curve of degree $d$ on $X$. An explicit, but in general no
 \begin{equation}\label{eq:castelnuovo}
  g_C(d)\le1+\frac d2+\frac{d^2}{2\kappa},\qquad \kappa=H^3,
 \end{equation}
-which holds assuming the Bayer--Macr\`\i--Toda (BMT) conjecture~\cite{Bayer:2011xg}; for the quintic it was proven
+which holds assuming the Bayer--Macr\`\i--Toda (BMT) conjecture~\cite{Bayer:2011xb}; for the quintic it was proven
 in~\cite{Alexandrov:2023zjb} under this assumption, and independently in~\cite{Liu:2022agh}.
 \end{itemize}
 The number of unknowns in~\eqref{eq:amb} grows linearly in $g$, as do the gap and regularity conditions, while the
 number of available vanishing conditions grows only like $\sqrt g$. Comparing the two gives a maximal genus $g_{\max}$
-up to which the ambiguity is fixed; it depends only on the singularity structure~\cite{CYCLOPS:directint}. Beyond it,
+up to which the ambiguity is fixed; it depends only on the singularity structure~\cite{CYCLOPS:DI}. Beyond it,
 further input is needed, for example from the modularity of MSW invariants.
 
 %======================================================================
@@ -550,7 +547,7 @@ fixed precision without rebuilding, or in parallel over $k$) and a more compact 
 %======================================================================
 \begin{itemize}
 \item 16 November 2026: first version, with a self-contained setup and a summary table, extracted from Appendix~A
-of the internal note~\cite{CYCLOPS:directint}.
+of the internal note~\cite{CYCLOPS:DI}.
 \item 19 November 2026: A.~Klemm added as author; CYCLOPS header with stage and validation status, as in the note
 template.
 \item 22 November 2026: rewritten. New introduction; self-contained review of the Yamaguchi--Yau formalism
@@ -560,47 +557,11 @@ the R{\o}dland pair and AESZ \#51 (Section~\ref{sec:bench}).
 preliminary draft.
 \item 30 November 2026: paths of the public repository for the data and the code; citations of CYCLOPS notes
 in the style of the collaboration.
+\item 1 December 2026: bibliography taken from the common \texttt{cyclops.bib}; CYCLOPS documents cited as
+``\dots{} for the CYCLOPS collaboration''.
 \end{itemize}
 
-\begin{thebibliography}{99}\small
-\bibitem{Bershadsky:1993ta} M.~Bershadsky, S.~Cecotti, H.~Ooguri and C.~Vafa, ``Holomorphic anomalies in topological
-field theories,'' Nucl.\ Phys.\ B \textbf{405} (1993) 279, arXiv:hep-th/9302103.
-\bibitem{Bershadsky:1993cx} M.~Bershadsky, S.~Cecotti, H.~Ooguri and C.~Vafa, ``Kodaira--Spencer theory of gravity
-and exact results for quantum string amplitudes,'' Commun.\ Math.\ Phys.\ \textbf{165} (1994) 311,
-arXiv:hep-th/9309140.
-\bibitem{Yamaguchi:2004bt} S.~Yamaguchi and S.-T.~Yau, ``Topological string partition functions as polynomials,''
-JHEP \textbf{07} (2004) 047, arXiv:hep-th/0406078.
-\bibitem{Hosono:2007vf} S.~Hosono and Y.~Konishi, ``Higher genus Gromov--Witten invariants of the Grassmannian, and
-the Pfaffian Calabi--Yau threefolds,'' Adv.\ Theor.\ Math.\ Phys.\ \textbf{13} (2009) 463, arXiv:0704.2928.
-\bibitem{Alim:2007qj} M.~Alim and J.~D.~L\"ange, ``Polynomial structure of the (open) topological string partition
-function,'' JHEP \textbf{10} (2007) 045, arXiv:0708.2886.
-\bibitem{Grimm:2007tm} T.~W.~Grimm, A.~Klemm, M.~Mari\~no and M.~Weiss, ``Direct integration of the topological
-string,'' JHEP \textbf{08} (2007) 058, arXiv:hep-th/0702187.
-\bibitem{Huang:2006hq} M.-x.~Huang, A.~Klemm and S.~Quackenbush, ``Topological string theory on compact Calabi--Yau:
-modularity and boundary conditions,'' Lect.\ Notes Phys.\ \textbf{757} (2009) 45, arXiv:hep-th/0612125.
-\bibitem{Alexandrov:2023zjb} S.~Alexandrov, S.~Feyzbakhsh, A.~Klemm, B.~Pioline and T.~Schimannek, ``Quantum
-geometry, stability and modularity,'' Compos.\ Math.\ \textbf{160} (2024) 989, arXiv:2301.08066.
-\bibitem{Bayer:2011xg} A.~Bayer, E.~Macr\`\i\ and Y.~Toda, ``Bridgeland stability conditions on threefolds I:
-Bogomolov--Gieseker type inequalities,'' J.\ Algebraic Geom.\ \textbf{23} (2014) 117, arXiv:1103.5010.
-\bibitem{Liu:2022agh} Z.~Liu and Y.~Ruan, ``Castelnuovo bound and higher genus Gromov--Witten invariants of quintic
-3-folds,'' arXiv:2210.13411.
-\bibitem{Witten:1993ed} E.~Witten, ``Quantum background independence in string theory,'' arXiv:hep-th/9306122.
-\bibitem{Gunaydin:2006bz} M.~G\"unaydin, A.~Neitzke and B.~Pioline, ``Topological wave functions and heat
-equations,'' JHEP \textbf{12} (2006) 070, arXiv:hep-th/0607200.
-\bibitem{Aganagic:2006wq} M.~Aganagic, V.~Bouchard and A.~Klemm, ``Topological strings and (almost) modular forms,''
-Commun.\ Math.\ Phys.\ \textbf{277} (2008) 771, arXiv:hep-th/0607100.
-\bibitem{Candelas:1990rm} P.~Candelas, X.~C.~de la Ossa, P.~S.~Green and L.~Parkes, ``A pair of Calabi--Yau
-manifolds as an exactly soluble superconformal theory,'' Nucl.\ Phys.\ B \textbf{359} (1991) 21.
-\bibitem{Rodland:1998} E.~A.~R{\o}dland, ``The Pfaffian Calabi--Yau, its mirror, and their link to the Grassmannian
-$G(2,7)$,'' Compos.\ Math.\ \textbf{122} (2000) 135, arXiv:math/9801092.
-\bibitem{Almkvist:2005qoo} G.~Almkvist, C.~van~Enckevort, D.~van~Straten and W.~Zudilin, ``Tables of Calabi--Yau
-equations,'' arXiv:math/0507430.
-\bibitem{CYCLOPS:directint} B.~Pioline and
-\href{https://github.com/cyclops-collab/cyclops/blob/main/notes/one-parameter/direct-integration/one-param-integrate.pdf}{the
-CYCLOPS collaboration}, ``Direct integration for non-hypergeometric one-parameter models,'' internal note (2026).
-\bibitem{CYCLOPS:aesz51} B.~Pioline and
-\href{https://github.com/cyclops-collab/cyclops-public/tree/main/notes/one-parameter/aesz51-msw}{the CYCLOPS
-collaboration}, ``Abelian D4-D2-D0 indices on the double cover of $B_5$,'' preliminary draft (2026).
-\end{thebibliography}
+\bibliographystyle{utphys}
+\bibliography{cyclops}
 
 \end{document}
