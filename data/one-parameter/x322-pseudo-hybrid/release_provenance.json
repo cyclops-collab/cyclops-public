@@ -39,6 +39,10 @@
   "scope": "Data, manuscript and exact finite checks; direct-integration solver and conditional genus-43\u201345 runs are outside this release.",
   "scientific_assumptions": "See the manuscript and gv_invariants.json. In particular, higher-genus entries use the proposed infinity boundary law and genus 42 uses a modularly predicted input.",
   "prepared_by": "Thorsten Schimannek with OpenAI Codex assistance",
-  "public_manuscript_version": "30 November 2026, 11:13 CET",
-  "public_manuscript_sha256": "35f81c8dd6673044e25bbeebd14d96a7c51c04b16f7ccf7d61a98d14cb5a5ee0"
+  "public_manuscript_version": "1 December 2026, 13:44 CET",
+  "public_manuscript_sha256": "1c0e49e3a5dcfd843e94e2cc13f7d3723206e38680dfe81b23dc4a46380a45d4",
+  "manuscript_updated": "2026-12-01; precise Douaud\u2013Kashani-Poor attribution and current collaboration bibliography; numerical data unchanged",
+  "current_source_manuscript": "x322.tex, version of 1 December 2026, 13:44 CET",
+  "current_source_manuscript_sha256": "6cc378545500638c0d6db0a1d8643ff004c8a37acd37277eee566e9a6aecb834",
+  "source_manuscript_role": "Source identifier retained from the original 30 November data release; current_source_manuscript identifies the updated local draft."
 }
