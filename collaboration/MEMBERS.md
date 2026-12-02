@@ -20,4 +20,4 @@
 
 ## Joining
 
-Researchers interested in joining our effort are welcome to email one of the initiators.
+Researchers interested in joining our effort, with prior expertise in this research area, are welcome to email one of the initiators.

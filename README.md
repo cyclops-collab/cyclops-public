@@ -18,6 +18,8 @@ We study the invariants that count curves and D-branes on compact Calabi–Yau t
   (mock) modular forms. **Modular invariance** turns a finite number of polar terms, computable from
   Gopakumar–Vafa and Pandharipande–Thomas invariants, into infinitely many invariants, and provides stringent checks.
 
+The results released so far are listed in [`RESULTS.md`](RESULTS.md), with links to the notes and their Zenodo DOIs.
+
 ## Philosophy
 
 AI tools now produce results faster than we can check and digest them, and the fear of being scooped pushes
