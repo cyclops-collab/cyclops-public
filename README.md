@@ -47,7 +47,7 @@ Many of the results collected here were obtained with the help of AI tools. Each
 - Preliminary drafts are later developed into final papers, posted on arXiv or another channel.
 - Short progress reports appear on the blog.
 
-Researchers interested in joining our effort are welcome to email one of the initiators listed in
+Researchers interested in joining our effort, with prior expertise in this research area, are welcome to email one of the initiators listed in
 [`collaboration/MEMBERS.md`](collaboration/MEMBERS.md).
 
 **Blog:** <https://cyclops-collab.github.io/cyclops-public/>
