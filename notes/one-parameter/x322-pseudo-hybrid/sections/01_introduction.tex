@@ -1,20 +1,38 @@
 \section{Introduction}
 \label{syn:intro}
 Topological-string amplitudes on a Calabi--Yau threefold relate
-curve counting to protected gravitational couplings in four-dimensional
-string compactifications. Near a singular point of the moduli space,
-particles becoming massless can produce singularities in these
-couplings. Understanding those particles and their interactions can
-therefore provide boundary conditions for the curve-counting amplitudes.
-In the early 1990s, Bershadsky,
+curve counting to protected higher-derivative gravitational couplings in
+four-dimensional string compactifications. The gravitational
+interpretation was established by Antoniadis, Gava, Narain and Taylor
+\cite{Antoniadis:1993ze}. To calculate the amplitudes in the B-model,
+Bershadsky,
 Cecotti, Ooguri and Vafa (BCOV) established the holomorphic anomaly equations
 \cite{Bershadsky:1993cx}. These recursive differential equations determine
 how higher-genus topological-string amplitudes depend on the
 complex-conjugate moduli, using amplitudes at lower genus. They leave
 an undetermined holomorphic contribution, called the holomorphic
-ambiguity, which must be fixed by boundary conditions. Antoniadis,
-Gava, Narain and Taylor identified the amplitudes with higher-derivative
-gravitational couplings \cite{Antoniadis:1993ze}.
+ambiguity, which must be fixed by boundary conditions.
+
+For compact Calabi--Yau threefolds, the polynomial formulation of
+Yamaguchi and Yau makes these equations a practical higher-genus
+algorithm \cite{Yamaguchi:2004bt}. At each genus it expresses the
+amplitude as a finite polynomial in auxiliary functions of the moduli,
+turning the recursive integration into algebraic operations. Huang,
+Klemm and Quackenbush developed direct integration by combining this
+formulation with boundary conditions and curve-vanishing constraints
+that fix the holomorphic ambiguity \cite{Huang:2006hq}. For example,
+the known contribution of constant maps, which send the entire
+worldsheet to a point, fixes the degree-zero term at large volume.
+The reach of the calculation depends on whether enough independent
+conditions are available at each genus.
+
+The gravitational interpretation provides a physical way to obtain
+singular boundary conditions. Near a singular point of moduli space,
+particles can become massless. Integrating them out produces corrections
+to the gravitational couplings, called gravitational thresholds, which
+can become singular as their masses vanish. Identifying the light
+particles and their interactions can therefore determine the singular
+terms needed in direct integration.
 
 The conifold shows how the physics of a massless particle fixes the
 singular boundary behavior of topological-string amplitudes.
@@ -27,7 +45,9 @@ produces one leading pole and no further negative powers in the local
 flat coordinate, which vanishes with the particle's central charge.
 The coefficient of this pole and the absence of further poles---the
 \emph{conifold gap}---give explicit conditions on the holomorphic
-ambiguity. Gopakumar and Vafa subsequently
+ambiguity.
+
+Gopakumar and Vafa subsequently
 gave a broader M-theory interpretation of topological-string amplitudes
 as a Schwinger calculation: a one-loop effective-action calculation
 in which wrapped M2-branes circulate as particles in a background
@@ -36,22 +56,6 @@ graviphoton field, the vector field in the supergravity multiplet
 (GV) invariants are signed supersymmetric particle counts. Denoted by
 $\GV_{d}^{(g)}$ for curve degree $d$ and genus $g$, they
 organize the curve-counting expansion.
-
-For compact Calabi--Yau threefolds, the holomorphic anomaly equations
-become a practical higher-genus algorithm through the polynomial formulation of Yamaguchi
-and Yau \cite{Yamaguchi:2004bt}. At each genus it expresses the amplitude
-as a finite polynomial in auxiliary functions of the moduli, turning
-the recursive integration into algebraic operations. Huang, Klemm and
-Quackenbush developed direct integration by combining this formulation
-with boundary conditions and curve-vanishing constraints that fix the
-holomorphic ambiguity \cite{Huang:2006hq}. The known contribution of
-constant maps, which send the entire worldsheet to a point, fixes the
-degree-zero term at large volume. The conifold gap fixes the singular
-expansion at the ordinary conifold. At other
-boundaries, however, the required information depends on the light
-sector of the particular compactification. An incomplete understanding
-of that sector leaves ambiguity coefficients undetermined and eventually
-prevents the calculation from reaching higher genus.
 
 These curve counts also enter a second problem: determining the
 protected indices of D4--D2--D0 bound states, also called
@@ -65,6 +69,8 @@ transforms under changes of the torus cycles, leading to modular
 transformation laws for the D4 generating series. Together with
 restrictions on the allowed poles, these laws constrain the series to
 a finite-dimensional space, so finitely many coefficients can determine it.
+The coefficients of negative Fourier powers, called the polar
+coefficients, specify the singular part of this modular series.
 
 Wall crossing relates this D4 problem to curve counting. As the moduli
 vary, bound states may become unstable,
@@ -76,11 +82,7 @@ sheaf with no point-supported subsheaves, together with a section
 that generates it away from finitely many points. A finite set of curve
 counts can thus determine enough D4 coefficients to fix the modular
 series. Its remaining coefficients then predict further curve counts,
-which provide new conditions for direct integration. For $X_{3,2,2}$,
-the GV data available in \cite{Alexandrov:2023zjb} were insufficient to
-determine the D4 series. Understanding
-its boundary amplitudes would therefore help determine both its
-higher-genus curve counts and its D4 index.
+which provide new conditions for direct integration.
 
 The work in progress of Alexandrov, Collinucci and Pioline
 \cite{CYCLOPS:Dconstructing} develops a complementary D6--anti-D6
@@ -108,21 +110,26 @@ lies at finite distance in the moduli-space metric and is usually
 called the pseudo-hybrid point, after its worldsheet phase combining
 a base space with interacting Landau--Ginzburg fibers.
 
-This boundary already stood out in the direct-integration analysis of
-\cite[\S4.2]{Huang:2006hq}. The mirror periods are integrals of the
-mirror's holomorphic three-form over three-cycles. Continuing them around this
-point produces finite-order phase rotations, while a pair of periods also
-exhibits the logarithmic behavior familiar from the conifold. Taking
-the sixth root of a coordinate vanishing there gives a sixfold branched cover:
-the phase rotations disappear, while the logarithm remains. The
-surviving logarithmic pair suggests a description of the singular
-couplings in terms of light particles, as at a conifold. This period structure alone
-does not imply a gap for the higher-genus amplitudes. For the related
+The point at infinity already posed a boundary-condition problem in
+the direct-integration analysis of \cite[\S4.2]{Huang:2006hq}. For the related
 complete intersection $X_{4,2}\subset\PP^5$, the infinity expansion in
 the local period coordinate has only its leading pole. For $X_{3,2,2}$,
 additional singular terms appear from genus five onward, and their
 number grows with genus. Their coefficients are boundary data that the
 ordinary conifold calculation does not supply.
+The GV data available in \cite{Alexandrov:2023zjb} were also insufficient
+to determine the D4 series of $X_{3,2,2}$. Additional information about
+its infinity boundary could therefore advance both the higher-genus
+calculation and the determination of its D4 index.
+
+The mirror periods are integrals of the mirror's holomorphic three-form over
+three-cycles. Continuing them around infinity produces finite-order
+phase rotations, while a pair of periods also exhibits the logarithmic
+behavior familiar from the conifold. Taking the sixth root of a
+coordinate vanishing there gives a sixfold branched cover: the phase
+rotations disappear, while the logarithm remains. The logarithmic pair
+suggests a description of the singular couplings in terms of light
+particles, but does not determine the additional boundary coefficients.
 
 Aspinwall and Plesser studied the massless branes at the pseudo-hybrid
 point and proposed an $SU(2)$ gauge sector whose couplings are tied to
@@ -134,20 +141,18 @@ nonperturbative singularities to brane central charges and BPS indices
 \cite{Gu:2023mgf}. For $X_{3,2,2}$, Douaud and Kashani-Poor reported
 Stokes constants $14$ and $-2$ at a primitive electric charge and twice
 that charge \cite[\S4.4, eqs.~(4.45)--(4.47); \S6.8, Table~13]{Douaud:2024khu}.
-These constants govern jumps of the resummed free energy across its
-singular directions. The geometric construction below reproduces this
+These constants govern the difference between Borel resummations whose
+integration contours pass on opposite sides of a ray containing
+singularities. The geometric construction below reproduces this
 unrefined pattern and provides a spin refinement. To compute the
 subleading singularities, we also need the light states' interactions.
-Integrating out the light sector corrects the
-gravitational couplings; we call these corrections \emph{gravitational
-thresholds}. Their singular behavior as the particle masses approach
-zero is the quantity we seek to calculate.
 
-We compute them using an effective theory motivated by the brane geometry and periods.
-We integrate out its interacting light sector, matching the regular
-couplings to Calabi--Yau amplitudes, and combine the resulting boundary
-data with geometric D4 indices and wall crossing to determine the
-modular series and extend direct integration.
+We propose an effective-theory calculation of the singular boundary
+amplitudes, motivated by the brane geometry and continued periods.
+We match its regular couplings to Calabi--Yau amplitudes and calculate
+the singular thresholds of the interacting light sector. Combining
+these boundary data with geometric D4 indices and wall crossing then
+determines the modular series and extends direct integration.
 
 \subsection{Results and their physical meaning}
 \label{cyc:sections-01-introduction:subsection:1541}
@@ -184,7 +189,9 @@ vanish whenever they are BPS (Section~\ref{syn:geometry}).
 Counting the supersymmetric states with spin signs, including the
 seven degenerate fibers, gives multiplicities $14$ at $e$ and $-2$
 at $2e$. These match seven fundamental hypermultiplets, each with two
-electric weights, and the charged vector of $SU(2)$. Their one-loop
+electric weights, and the charged vector of $SU(2)$. In the electric
+scalar normalization $a=6s$, the two charges have holomorphic masses
+$a$ and $2a$. Their one-loop
 gravitational threshold reproduces the known leading coefficient
 \begin{equation}
  c_{g,0}=\frac{B_{2g}}{2g(2g-2)}
@@ -206,8 +213,10 @@ wavefunction. Section~\ref{syn:setup} fixes this choice and its normalization.
 Localization reduces each instanton integral to a finite weighted sum
 \cite{Nekrasov:2002qd,Nakajima:2003uh}. We include higher chiral couplings,
 containing higher powers of the gauge-multiplet fields, by evaluating
-their operators on each configuration \cite{Marshakov:2006ii}. The first
-two proposed subleading families are
+their operators on each configuration \cite{Marshakov:2006ii}.
+The pole coefficient $c_{5,1}$ fixes the instanton scale, and four regular coefficients
+at genera zero through three fix the first interactions. With these
+matching inputs, the first two proposed subleading families are
 \begin{align}
  c_{g,1}&=\frac{g-3}{2^{4g}3^{2g-6}}, &&g\geq5,
  \label{syn:intro-first}\\
@@ -217,15 +226,14 @@ two proposed subleading families are
                          -\frac{31266713917}{4725}.
  \label{syn:intro-T}
 \end{align}
-The pole $c_{5,1}$ fixes the instanton scale. Four regular coefficients
-at genera zero through three fix the interactions; the constants in
-$T(g)$ record these couplings. The second formula's singular coefficients
+Matching the interactions determines the linear and constant
+coefficients of $T(g)$. The second formula's singular coefficients
 are predictions of that matching.
 
-For the general expression, set $a=6s$, $\nu=g_s/a$ and
+For the general expression, set $\nu=g_s/a$ and
 $\mathfrak q=\eta a^6$, with $\eta$ calibrated to $-1/108$ in our normalization.
-Expansion in $\nu$ records graviphoton powers relative to the light
-mass scale. Let $\mathscr Z(\mathfrak q,\nu)$ denote the instanton
+Expansion in $\nu$ separates the gravitational contributions by genus.
+Let $\mathscr Z(\mathfrak q,\nu)$ denote the instanton
 partition function divided by the common factor generated by the
 interaction values without instantons. Define
 \begin{equation}
@@ -236,7 +244,8 @@ interaction values without instantons. Define
 The brackets extract the coefficient of the indicated power.
 The logarithm retains connected contributions. Section~\ref{syn:boundary}
 constructs this sum and recursively matches its interactions to regular
-terms of known amplitudes. The proposed boundary law is
+terms of already determined lower-genus amplitudes. These interactions
+are then used to predict later poles. The proposed boundary law is
 \begin{equation}
  \boxed{c_{g,j}=\eta^j6^{6j+2-2g}
            [\nu^{2g-2}]\mathscr K_j(\nu),
@@ -320,6 +329,10 @@ support the conjecture at finite genus. Section~
 gives the inputs and numerical comparisons. The additional
 curve-family tests in Appendix~\ref{syn:app-kkv-near-bound} use the
 moduli-space and index hypotheses stated there.
+The physical interpretation of Section~\ref{syn:geometry} also assumes
+that the brane sector constructed there is the complete light electric
+sector; none of the numerical results depends on that
+interpretation.
 
 \begin{assumption}[Mirror symmetry and direct integration]
 \label{syn:ass-B-model}
@@ -350,10 +363,6 @@ places it in the twenty-dimensional space of Section~\ref{syn:d4}.
 \end{assumption}
 Here vector-valued means that modular transformations mix the generating
 functions for different flux residues by matrices fixed by the charge lattice.
-The physical interpretation of Section~\ref{syn:geometry} also assumes
-that the brane sector constructed there is the complete light electric
-sector; none of the numerical results depends on that
-interpretation.
 With Assumptions~\ref{syn:ass-boundary-law} and~\ref{syn:ass-B-model},
 direct integration supplies three higher-genus curve counts through
 genus thirty-seven. Together with independent low-genus counts in
