@@ -5,7 +5,7 @@ Author: Thorsten Schimannek, Utrecht University.
 
 - LaTeX entry point: [`x322.tex`](x322.tex)
 - Compiled manuscript: [`x322.pdf`](x322.pdf)
-- Zenodo record: [doi:10.5281/zenodo.24757106](https://doi.org/10.5281/zenodo.24757106)
+- Zenodo record: [doi:10.5281/zenodo.24757105](https://doi.org/10.5281/zenodo.24757105)
 - [Data and finite certificates](../../../data/one-parameter/x322-pseudo-hybrid/)
 - [Mathematica GV, PT, DT and MSW tables](../../../data/one-parameter/GVTables_X322.m)
 - [Verification scripts](../../../code/one-parameter/x322-pseudo-hybrid/)
