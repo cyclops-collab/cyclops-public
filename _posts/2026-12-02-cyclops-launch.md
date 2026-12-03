@@ -13,8 +13,8 @@ quintic threefold, extending the techniques developed in
 at an unprecedented level of detail, confirming the S-duality predictions of string theory with flying colors.
 
 These results are announced in the paper
-[*Pushing the boundaries: new MSW invariants for compact Calabi–Yau threefolds*](https://github.com/cyclops-collab/cyclops-public/blob/main/collaboration/cyclops-announcement.pdf),
-which will appear on arXiv in the early hours of December 3, 2026. They are documented in several preliminary drafts,
+[*Pushing the boundaries: new MSW invariants for compact Calabi–Yau threefolds*](https://arxiv.org/abs/2612.02600),
+which appeared on arXiv on December 3, 2026 as [arXiv:2612.02600](https://arxiv.org/abs/2612.02600). They are documented in several preliminary drafts,
 available in our [GitHub repository](https://github.com/cyclops-collab/cyclops-public) and on
 [Zenodo](https://zenodo.org/communities/cyclops-collab); the list of results is in
 [`RESULTS.md`](https://github.com/cyclops-collab/cyclops-public/blob/main/RESULTS.md).

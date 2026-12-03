@@ -34,7 +34,7 @@ unclear, sometimes even to its authors. We try out a different way of releasing 
 
 Many of the results collected here were obtained with the help of AI tools. Each note says how in its
 *Provenance* paragraph. The rationale is explained in the
-[principles](collaboration/cyclops-principles.pdf) and in the [announcement paper](collaboration/cyclops-announcement.pdf).
+[principles](collaboration/cyclops-principles.pdf) and in the [announcement paper](collaboration/cyclops-announcement.pdf) ([arXiv:2612.02600](https://arxiv.org/abs/2612.02600)).
 
 ## How we work
 
