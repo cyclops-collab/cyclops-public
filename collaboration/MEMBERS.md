@@ -15,6 +15,7 @@
 | Name | Affiliation | ORCID |
 |---|---|---|
 | Andrés Collinucci | Service de Physique Théorique et Mathématique, Université Libre de Bruxelles, Brussels, Belgium | [0000-0001-9781-389X](https://orcid.org/0000-0001-9781-389X) |
+| Simon Douaud | Laboratoire de Physique de l’École Normale Supérieure (LPENS), CNRS, PSL University, Paris, France | [0009-0008-0534-7093](https://orcid.org/0009-0008-0534-7093) |
 | Amir-Kian Kashani-Poor | Laboratoire de Physique de l’École Normale Supérieure (LPENS), CNRS, PSL University, Paris, France | [0000-0001-6380-459X](https://orcid.org/0000-0001-6380-459X) |
 | Pyry Kuusela | Department of Mathematical and Physical Sciences, University of Sheffield, Sheffield, United Kingdom | [0000-0003-1963-1139](https://orcid.org/0000-0003-1963-1139) |
 
