@@ -4,6 +4,7 @@ description: >-
   Notes on progress in the CYCLOPS collaboration.
 baseurl: "/cyclops-public"
 url: "https://cyclops-collab.github.io"
+timezone: Europe/Paris
 theme: minima
 permalink: /blog/:year/:month/:day/:title/
 exclude:
